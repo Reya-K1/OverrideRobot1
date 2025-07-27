@@ -50,7 +50,7 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 motor_group(RightFront, RightBackBottom, RightBackTop),
 
 //Specify the PORT NUMBER of your inertial sensor, in PORT format (i.e. "PORT1", not simply "1"):
-PORT17,
+PORT2,
 
 //Input your wheel diameter. (4" omnis are actually closer to 4.125"):
 3.25,
@@ -128,38 +128,41 @@ void pre_auton() {
     Brain.Screen.printAt(5, 80, "Chassis Heading Reading:");
     Brain.Screen.printAt(5, 100, "%f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5, 120, "Selected Auton:");
-    switch(current_auton_selection){
-      case 0:
-        Brain.Screen.printAt(5, 140, "Auton 1");
-        break;
-      case 1:
-        Brain.Screen.printAt(5, 140, "Auton 2");
-        break;
-      case 2:
-        Brain.Screen.printAt(5, 140, "Auton 3");
-        break;
-      case 3:
-        Brain.Screen.printAt(5, 140, "Auton 4");
-        break;
-      case 4:
-        Brain.Screen.printAt(5, 140, "Auton 5");
-        break;
-      case 5:
-        Brain.Screen.printAt(5, 140, "Auton 6");
-        break;
-      case 6:
-        Brain.Screen.printAt(5, 140, "Auton 7");
-        break;
-      case 7:
-        Brain.Screen.printAt(5, 140, "Auton 8");
-        break;
-    }
-    if(Brain.Screen.pressing()){
-      while(Brain.Screen.pressing()) {}
-      current_auton_selection ++;
-    } else if (current_auton_selection == 8){
-      current_auton_selection = 0;
-    }
+
+    drive_forward();
+
+    // switch(current_auton_selection){
+    //   case 0:
+    //     Brain.Screen.printAt(5, 140, "Auton 1");
+    //     break;
+    //   case 1:
+    //     Brain.Screen.printAt(5, 140, "Auton 2");
+    //     break;
+    //   case 2:
+    //     Brain.Screen.printAt(5, 140, "Auton 3");
+    //     break;
+    //   case 3:
+    //     Brain.Screen.printAt(5, 140, "Auton 4");
+    //     break;
+    //   case 4:
+    //     Brain.Screen.printAt(5, 140, "Auton 5");
+    //     break;
+    //   case 5:
+    //     Brain.Screen.printAt(5, 140, "Auton 6");
+    //     break;
+    //   case 6:
+    //     Brain.Screen.printAt(5, 140, "Auton 7");
+    //     break;
+    //   case 7:
+    //     Brain.Screen.printAt(5, 140, "Auton 8");
+    //     break;
+    // }
+    // if(Brain.Screen.pressing()){
+    //   while(Brain.Screen.pressing()) {}
+    //   current_auton_selection ++;
+    // } else if (current_auton_selection == 8){
+    //   current_auton_selection = 0;
+    // }
     task::sleep(10);
   }
 }
@@ -204,6 +207,8 @@ void usercontrol(void) {
     Controller.ButtonR1.released(intake_stop);
     Controller.ButtonR2.pressed(scoreInHigh);
     Controller.ButtonR2.released(intake_stop);
+    Controller.ButtonUp.pressed(drive_forward);
+    
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 

@@ -185,7 +185,13 @@ void AITest(){
     wait(5, msec);
   }
 }
+//Drive functions
 
+void drive_forward(){
+  chassis.drive_distance(24);
+  wait(0.5,seconds);
+  chassis.drive_stop(coast);
+}
 
 //Intake and scoring functions
 
