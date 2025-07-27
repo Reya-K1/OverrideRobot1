@@ -26,11 +26,6 @@ motor HighRoller = motor(PORT9, ratio6_1, true);
 //Pistons
 digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
 digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);
-//AI Vision
-aivision::colordesc AISensor__BLUE(1, 31, 159, 192, 19, 0.42);
-aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
-aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
-vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 //GPS
 gps GPSSensor = gps(PORT21,0.00, 0.00, inches, 180.00);
 

@@ -4,11 +4,7 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 // AI Vision Color Descriptions
-aivision::colordesc AISensor__BLUE(1, 31, 159, 192, 19, 0.42);
-aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
-aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
 // AI Vision Declaration and Variables
-vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 bool blueRingDetected = false;
 int noBlueRingTimes = 0;
 int blueRingTimes = 0;
@@ -114,7 +110,6 @@ void tank_odom_test(){
 int look_for_blue_blocks() {
   while (true) {
     // Get a snapshot of all Blue Color objects.
-    AISensor.takeSnapshot(AISensor__BLUE);
     Brain.Screen.clearScreen();
     Brain.Screen.setCursor(1, 1);
     Brain.Screen.print(AISensor.objectCount);
@@ -138,7 +133,6 @@ void AITest(){
   //Start a loop that is constantly looking for blue blocks
   while (true) {
     // Get a snapshot of all Blue Color objects.
-    AISensor.takeSnapshot(AISensor__BLUE);
     // Check to make sure an object was detected before changing a class-wide field and starting the intake to pick it up.
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
