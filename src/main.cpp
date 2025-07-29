@@ -121,15 +121,16 @@ void pre_auton() {
   default_constants();
 
   while(!auto_started){
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20, "JAR Template v1.2.0");
-    Brain.Screen.printAt(5, 40, "Battery Percentage:");
-    Brain.Screen.printAt(5, 60, "%d", Brain.Battery.capacity());
-    Brain.Screen.printAt(5, 80, "Chassis Heading Reading:");
-    Brain.Screen.printAt(5, 100, "%f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5, 120, "Selected Auton:");
+    
+    Brain.Screen.printAt(5, 20, "q JAR Template v1.2.0");
+    Brain.Screen.printAt(5, 40, "q Battery Percentage:");
+    Brain.Screen.printAt(5, 60, " q %d", Brain.Battery.capacity());
+    Brain.Screen.printAt(5, 80, "q Chassis Heading Reading:");
+    Brain.Screen.printAt(5, 100, " q %f", chassis.get_absolute_heading());
+    Brain.Screen.printAt(5, 120, " qq pre_auton - test drive fwd:");
 
-    drive_forward();
+   
+
 
     // switch(current_auton_selection){
     //   case 0:
@@ -193,6 +194,8 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
+  
+    Brain.Screen.printAt(5, 140, "user control");
   while (1) {
     // This is the main execution loop for the user control program.
     // Each time through the loop your program should update motor + servo
@@ -208,6 +211,9 @@ void usercontrol(void) {
     Controller.ButtonR2.pressed(scoreInHigh);
     Controller.ButtonR2.released(intake_stop);
     Controller.ButtonUp.pressed(drive_forward);
+
+        Brain.Screen.printAt(5, 140, "user control - assigned buttons");
+
     
     // ........................................................................
 

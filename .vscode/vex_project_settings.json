@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "robot2",
+		"name": "robot2-test",
 		"slot": 2,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",

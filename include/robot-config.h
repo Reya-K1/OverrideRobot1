@@ -13,6 +13,11 @@ extern motor RightBackTop;
 extern motor BoxIntake;
 extern motor Chain;
 extern motor HighRoller;
+//Intake motors for Robot 2
+extern motor IntakeFrontMiddle;
+extern motor IntakeFrontTop;
+extern motor IntakeBackBottom;
+extern motor IntakeBackTop;
 //Pistons
 extern digital_out IntakePiston;
 extern digital_out HighPiston;

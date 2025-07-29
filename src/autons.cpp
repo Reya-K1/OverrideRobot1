@@ -205,34 +205,33 @@ void intake_block_in(){
 }
 
 void scoreInMiddle(){
-  Chain.setVelocity(100, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(50, percent);
-  BoxIntake.spin(reverse);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(forward);
+  IntakeBackBottom.spin(forward);
+  IntakeBackTop.spin(forward);
+  IntakeFrontTop.spin(forward);
+  IntakeFrontMiddle.spin(reverse);
 }
 
 void scoreInLow(){
-  Chain.setVelocity(90, percent);
-  Chain.spin(forward);
-  BoxIntake.setVelocity(90, percent);
-  BoxIntake.spin(reverse);
+  IntakeBackBottom.spin(reverse);
+  IntakeBackTop.spin(reverse);
+  IntakeFrontTop.spin(forward);
+  IntakeFrontMiddle.spin(forward);
+
 }
 
 void scoreInHigh(){
-  Chain.setVelocity(100, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(50, percent);
-  BoxIntake.spin(reverse);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(reverse);
-}
+  IntakeBackBottom.spin(forward);
+  IntakeBackTop.spin(forward);
+  IntakeFrontTop.spin(reverse);
+  IntakeFrontMiddle.spin(reverse);
+ 
+} 
 
 void intake_stop(){
-  Chain.stop();
-  BoxIntake.stop();
-  HighRoller.stop();
+  IntakeBackBottom.stop();
+  IntakeBackTop.stop();
+  IntakeFrontTop.stop();
+  IntakeFrontMiddle.stop();
 }
 
 //Go to location functions 

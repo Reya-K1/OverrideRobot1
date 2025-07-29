@@ -20,9 +20,15 @@ motor RightFront = motor(PORT8, ratio6_1, false);
 motor RightBackBottom = motor(PORT9, ratio6_1, false);
 motor RightBackTop = motor(PORT10, ratio6_1, false);
 //Intake motors
-motor BoxIntake = motor(PORT10, ratio6_1, true);
-motor Chain = motor(PORT8, ratio6_1, true);
-motor HighRoller = motor(PORT9, ratio6_1, true);
+motor BoxIntake = motor(PORT11, ratio6_1, true);
+motor Chain = motor(PORT5, ratio6_1, true);
+motor HighRoller = motor(PORT6, ratio6_1, true);
+//Intake motors for robot 2
+motor IntakeFrontMiddle = motor(PORT1, ratio6_1, true);
+motor IntakeFrontTop = motor(PORT2, ratio6_1, true);
+motor IntakeBackBottom = motor(PORT3, ratio6_1, true);
+motor IntakeBackTop = motor(PORT4, ratio6_1, true);
+
 //Pistons
 digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
 digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);
