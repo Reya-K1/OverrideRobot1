@@ -202,15 +202,23 @@ void usercontrol(void) {
     // values based on feedback from the joysticks.
 
     // ........................................................................
+    // IntakeBackBottom.setVelocity(90, percent);
+    // IntakeFrontMiddle.setVelocity(90, percent);
+    // IntakeBackTop.setVelocity(90, percent);
+    // IntakeFrontTop.setVelocity(90, percent);
+
     Controller.ButtonL1.pressed(intake_block_in);
     Controller.ButtonL1.released(intake_stop);
-    Controller.ButtonL2.pressed(scoreInMiddle);
-    Controller.ButtonL2.released(intake_stop);
-    Controller.ButtonR1.pressed(scoreInLow);
-    Controller.ButtonR1.released(intake_stop);
-    Controller.ButtonR2.pressed(scoreInHigh);
-    Controller.ButtonR2.released(intake_stop);
+    Controller.ButtonRight.pressed(scoreInMiddle);
+    Controller.ButtonRight.released(intake_stop);
+    Controller.ButtonDown.pressed(scoreInLow);
+    Controller.ButtonDown.released(intake_stop);
+    Controller.ButtonUp.pressed(scoreInHigh);
+    Controller.ButtonUp.released(intake_stop);
     Controller.ButtonUp.pressed(drive_forward);
+    Controller.ButtonLeft.pressed(putInBasket);
+    Controller.ButtonLeft.released(intake_stop);
+
 
         Brain.Screen.printAt(5, 140, "user control - assigned buttons");
 

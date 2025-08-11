@@ -18,6 +18,7 @@ void intake_stop();
 void scoreInMiddle();
 void scoreInHigh();
 void scoreInLow();
+void putInBasket();
 void AITest();
 void go_to_red_low_goal();//
 void go_to_blue_low_goal();//

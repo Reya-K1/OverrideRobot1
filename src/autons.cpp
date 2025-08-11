@@ -204,6 +204,13 @@ void intake_block_in(){
   HighRoller.spin(reverse);
 }
 
+void putInBasket(){
+  IntakeBackBottom.spin(reverse);
+  IntakeBackTop.spin(forward);
+  IntakeFrontTop.spin(forward);
+  IntakeFrontMiddle.spin(reverse);
+}
+
 void scoreInMiddle(){
   IntakeBackBottom.spin(forward);
   IntakeBackTop.spin(forward);
