@@ -194,6 +194,10 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
+    IntakeBackBottom.setVelocity(90, percent);
+    IntakeFrontMiddle.setVelocity(90, percent);
+    IntakeBackTop.setVelocity(90, percent);
+    IntakeFrontTop.setVelocity(90, percent);
   
     Brain.Screen.printAt(5, 140, "user control");
   while (1) {
