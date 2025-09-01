@@ -119,6 +119,11 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
+  RollerFrontBottom.setVelocity(90, percent);
+  RollerFrontTop.setVelocity(90, percent);
+  RollerBackTop.setVelocity(90, percent);
+  FlexWheelAdjuster.setVelocity(90, percent);
+
 
   while(!auto_started){
     
@@ -193,12 +198,12 @@ void autonomous(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
+  RollerFrontBottom.setVelocity(90, percent);
+  RollerFrontTop.setVelocity(90, percent);
+  RollerBackTop.setVelocity(90, percent);
+  FlexWheelAdjuster.setVelocity(90, percent);
+
   // User control code here, inside the loop
-    IntakeBackBottom.setVelocity(90, percent);
-    IntakeFrontMiddle.setVelocity(90, percent);
-    IntakeBackTop.setVelocity(90, percent);
-    IntakeFrontTop.setVelocity(90, percent);
-  
     Brain.Screen.printAt(5, 140, "user control");
   while (1) {
     // This is the main execution loop for the user control program.
@@ -219,9 +224,7 @@ void usercontrol(void) {
     Controller.ButtonDown.released(intake_stop);
     Controller.ButtonUp.pressed(scoreInHigh);
     Controller.ButtonUp.released(intake_stop);
-    Controller.ButtonUp.pressed(drive_forward);
-    Controller.ButtonLeft.pressed(putInBasket);
-    Controller.ButtonLeft.released(intake_stop);
+    
 
 
         Brain.Screen.printAt(5, 140, "user control - assigned buttons");

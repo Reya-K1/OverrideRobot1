@@ -195,50 +195,42 @@ void drive_forward(){
 
 //Intake and scoring functions
 
+
+
 void intake_block_in(){
-  Chain.setVelocity(90, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(90, percent);
-  BoxIntake.spin(forward);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(reverse);
+  RollerFrontBottom.spin(forward);
+  RollerBackTop.spin(forward);
+  FlexWheelAdjuster.spin(reverse);
 }
 
-void putInBasket(){
-  IntakeBackBottom.spin(reverse);
-  IntakeBackTop.spin(forward);
-  IntakeFrontTop.spin(forward);
-  IntakeFrontMiddle.spin(reverse);
-}
 
 void scoreInMiddle(){
-  IntakeBackBottom.spin(forward);
-  IntakeBackTop.spin(forward);
-  IntakeFrontTop.spin(forward);
-  IntakeFrontMiddle.spin(reverse);
+  RollerFrontTop.spin(reverse);
+  RollerFrontBottom.spin(forward);
+  RollerBackTop.spin(reverse);
+  FlexWheelAdjuster.spin(forward);
 }
 
 void scoreInLow(){
-  IntakeBackBottom.spin(reverse);
-  IntakeBackTop.spin(reverse);
-  IntakeFrontTop.spin(forward);
-  IntakeFrontMiddle.spin(forward);
+  RollerFrontBottom.spin(reverse);
+  RollerBackTop.spin(reverse);
+  RollerFrontTop.spin(reverse);
+  FlexWheelAdjuster.spin(forward);
 
 }
 
 void scoreInHigh(){
-  IntakeBackBottom.spin(forward);
-  IntakeBackTop.spin(forward);
-  IntakeFrontTop.spin(reverse);
-  IntakeFrontMiddle.spin(reverse);
- 
+  RollerBackTop.spin(reverse);
+  RollerFrontBottom.spin(forward);
+  RollerFrontTop.spin(forward);
+  FlexWheelAdjuster.spin(forward);
 } 
 
 void intake_stop(){
-  IntakeBackBottom.stop();
-  IntakeBackTop.stop();
-  IntakeFrontTop.stop();
-  IntakeFrontMiddle.stop();
+  RollerBackTop.stop();
+  RollerFrontBottom.stop();
+  RollerFrontTop.stop();
+  FlexWheelAdjuster.stop();
 }
 
 //Go to location functions 

@@ -13,21 +13,20 @@ controller Controller = controller();
 
 //Add your devices below, and don't forget to do the same in robot-config.h:
 //Drivetrain motors
-motor LeftFront = motor(PORT19, ratio6_1, false);
-motor LeftBackTop = motor(PORT17, ratio6_1, false);
-motor LeftBackBottom = motor(PORT18, ratio6_1, false);
-motor RightFront = motor(PORT8, ratio6_1, false);
-motor RightBackBottom = motor(PORT9, ratio6_1, false);
-motor RightBackTop = motor(PORT10, ratio6_1, false);
-//Intake motors
-motor BoxIntake = motor(PORT11, ratio6_1, true);
-motor Chain = motor(PORT5, ratio6_1, true);
-motor HighRoller = motor(PORT6, ratio6_1, true);
-//Intake motors for robot 2
-motor IntakeFrontMiddle = motor(PORT1, ratio6_1, true);
-motor IntakeFrontTop = motor(PORT2, ratio6_1, true);
-motor IntakeBackBottom = motor(PORT3, ratio6_1, true);
-motor IntakeBackTop = motor(PORT4, ratio6_1, true);
+motor LeftFront = motor(PORT11, ratio6_1, false);
+motor LeftBackTop = motor(PORT19, ratio6_1, false);
+motor LeftBackBottom = motor(PORT15, ratio6_1, false);
+motor RightFront = motor(PORT14, ratio6_1, false);
+motor RightBackBottom = motor(PORT17, ratio6_1, false);
+motor RightBackTop = motor(PORT16, ratio6_1, false);
+//Intake motors 
+motor RollerBackTop = motor(PORT13, ratio6_1, true);
+motor RollerFrontBottom = motor(PORT2, ratio6_1, true);
+motor RollerFrontTop = motor(PORT1, ratio6_1, true);
+
+//Support Motors
+motor FlexWheelAdjuster = motor(PORT, ratio6_1, true);
+
 
 //Pistons
 digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
