@@ -22,7 +22,7 @@ motor RightBackTop = motor(PORT16, ratio6_1, false);
 //Intake motors 
 motor RollerBackTop = motor(PORT13, ratio6_1, false);
 motor RollerFrontBottom = motor(PORT2, ratio6_1, false);
-motor RollerFrontTop = motor(PORT1, ratio6_1, false);
+motor RollerFrontTop = motor(PORT4, ratio6_1, false);
 
 //Support Motors
 motor FlexWheelAdjuster = motor(PORT3, ratio6_1, true);
