@@ -20,12 +20,12 @@ motor RightFront = motor(PORT14, ratio6_1, false);
 motor RightBackBottom = motor(PORT17, ratio6_1, false);
 motor RightBackTop = motor(PORT16, ratio6_1, false);
 //Intake motors 
-motor RollerBackTop = motor(PORT13, ratio6_1, true);
-motor RollerFrontBottom = motor(PORT2, ratio6_1, true);
-motor RollerFrontTop = motor(PORT1, ratio6_1, true);
+motor RollerBackTop = motor(PORT13, ratio6_1, false);
+motor RollerFrontBottom = motor(PORT2, ratio6_1, false);
+motor RollerFrontTop = motor(PORT1, ratio6_1, false);
 
 //Support Motors
-motor FlexWheelAdjuster = motor(PORT, ratio6_1, true);
+motor FlexWheelAdjuster = motor(PORT3, ratio6_1, true);
 
 
 //Pistons
