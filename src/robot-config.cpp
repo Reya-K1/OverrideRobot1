@@ -25,7 +25,7 @@ motor RollerFrontBottom = motor(PORT2, ratio6_1, false);
 motor RollerFrontTop = motor(PORT4, ratio6_1, false);
 
 //Support Motors
-motor FlexWheelAdjuster = motor(PORT3, ratio6_1, true);
+motor FlexWheelAdjuster = motor(PORT10, ratio6_1, true);
 
 
 //Pistons
