@@ -33,6 +33,7 @@ digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
 digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);
 //GPS
 gps GPSSensor = gps(PORT21,0.00, 0.00, inches, 180.00);
+optical VisionSensor = optical(PORT11);
 
 void vexcodeInit( void ) {
   // nothing to initialize

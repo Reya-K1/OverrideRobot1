@@ -21,6 +21,7 @@ extern digital_out HighPiston;
 //AI Vision
 extern aivision AISensor;
 extern gps GPSSensor;
+extern optical VisionSensor;
 
 //To set up a motor called LeftFront here, you'd use
 //extern motor LeftFront;

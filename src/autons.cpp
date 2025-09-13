@@ -116,7 +116,7 @@ int look_for_blue_blocks() {
     // Check to make sure an object was detected in the snapshot before starting intake.
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
-      intake_block_in();
+      intake_block_in(1);
     }
     else
     {
@@ -136,7 +136,7 @@ void AITest(){
     // Check to make sure an object was detected before changing a class-wide field and starting the intake to pick it up.
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
-      intake_block_in();
+      intake_block_in(1);
     }
     //If no object is detected, set the boolean to false 
     else
@@ -174,7 +174,7 @@ void AITest(){
       }
       //THEN, if we are CERTAIN that there is a block, go for it with the intake
       if (blockCertaintyLevel > 22){
-        intake_block_in();
+        intake_block_in(1);
         chassis.drive_with_voltage(6,6);
         wait(0.5,seconds);
         chassis.drive_stop(coast);
@@ -197,10 +197,39 @@ void drive_forward(){
 
 
 
-void intake_block_in(){
-  RollerFrontBottom.spin(forward);
-  RollerBackTop.spin(forward);
-  FlexWheelAdjuster.spin(reverse);
+void intake_block_in(int color){
+  //1 = blue, 0 = red
+  if(color == 1){
+    if ((VisionSensor.hue() > 200 && VisionSensor.hue() < 220)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+    }
+    else if  ((VisionSensor.hue() > 0 && VisionSensor.hue() < 15)){
+      eject_block();
+    }
+    else{
+      RollerBackTop.setVelocity(20,percent);
+      RollerBackTop.spin(reverse);
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(reverse);
+      RollerFrontBottom.spin(forward);
+    }
+
+  }
+  if(color == 0){
+    if (!(VisionSensor.hue() > 200 && VisionSensor.hue() < 220)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+    }
+    else{
+      eject_block();
+    }
+  }
 }
 
 
@@ -233,6 +262,13 @@ void intake_stop(){
   FlexWheelAdjuster.stop();
 }
 
+void eject_block(){
+  RollerBackTop.setVelocity(50,percent);
+  RollerBackTop.spin(reverse);
+  RollerFrontTop.spin(reverse);
+  RollerFrontBottom.spin(forward);
+}
+
 //Go to location functions 
 
 void park_in_red(){
@@ -256,6 +292,7 @@ void go_to_RL_loader(){
 }
 
 void go_to_BR_loader(){
+ 
   
 }
 
@@ -298,7 +335,6 @@ void go_to_red_low_goal(){
   chassis.drive_to_point(-24, 24);//values to tune for kalman
   chassis.turn_to_angle(135); //+180 GPS Heading
   chassis.drive_distance(12); //tested one
-  
 }
 void go_to_blue_low_goal(){
   odom_constants();
@@ -306,5 +342,4 @@ void go_to_blue_low_goal(){
   chassis.drive_to_point(24,-24);//values to tune for kalman
   chassis.turn_to_angle(315);//+180 GPS Heading
   chassis.drive_distance(12); //tested
-  
 }

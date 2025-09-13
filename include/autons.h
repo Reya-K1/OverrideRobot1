@@ -13,12 +13,13 @@ void turn_test();
 void swing_test();
 void full_test();
 void tank_odom_test();
-void intake_block_in();
+void intake_block_in(int color);
 void intake_stop();
 void scoreInMiddle();
 void scoreInHigh();
 void scoreInLow();
 void AITest();
+void eject_block();
 void go_to_red_low_goal();//
 void go_to_blue_low_goal();//
 void go_to_blue_mid_goal();//
