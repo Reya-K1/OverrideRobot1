@@ -200,14 +200,14 @@ void drive_forward(){
 void intake_block_in(int color){
   //1 = blue, 0 = red
   if(color == 1){
-    if ((VisionSensor.hue() > 200 && VisionSensor.hue() < 220)){
+    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
       RollerBackTop.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
       RollerBackTop.spin(forward);
       FlexWheelAdjuster.spin(reverse);
       wait(1,seconds);
     }
-    else if  ((VisionSensor.hue() > 0 && VisionSensor.hue() < 15)){
+    else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
       eject_block();
     }
     else{
@@ -220,14 +220,22 @@ void intake_block_in(int color){
 
   }
   if(color == 0){
-    if (!(VisionSensor.hue() > 200 && VisionSensor.hue() < 220)){
+    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
       RollerBackTop.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
       RollerBackTop.spin(forward);
       FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+    }
+    else if ((VisionSensor.isNearObject() && VisionSensor.hue() >200 && VisionSensor.hue() < 240)){
+      eject_block();
     }
     else{
-      eject_block();
+      RollerBackTop.setVelocity(20,percent);
+      RollerBackTop.spin(reverse);
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(reverse);
+      RollerFrontBottom.spin(forward);
     }
   }
 }
@@ -342,4 +350,12 @@ void go_to_blue_low_goal(){
   chassis.drive_to_point(24,-24);//values to tune for kalman
   chassis.turn_to_angle(315);//+180 GPS Heading
   chassis.drive_distance(12); //tested
+}
+
+void unloader_down(){
+  UnloadPiston.set(true);
+}
+
+void unloader_up(){
+  UnloadPiston.set(false);
 }

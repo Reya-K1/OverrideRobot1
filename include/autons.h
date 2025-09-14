@@ -36,3 +36,5 @@ void go_to_RL_loader();//
 void go_to_BR_loader();//
 void go_to_BL_loader();//
 void go_to_RR_loader();//
+void unloader_up();
+void unloader_down();

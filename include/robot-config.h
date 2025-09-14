@@ -16,8 +16,7 @@ extern motor RollerFrontTop;
 //Support Motors
 extern motor FlexWheelAdjuster;
 //Pistons
-extern digital_out IntakePiston;
-extern digital_out HighPiston;
+extern digital_out UnloadPiston;
 //AI Vision
 extern aivision AISensor;
 extern gps GPSSensor;

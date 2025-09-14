@@ -28,8 +28,7 @@ motor RollerFrontTop = motor(PORT4, ratio6_1, false);
 motor FlexWheelAdjuster = motor(PORT10, ratio6_1, true);
 
 //Pistons
-digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
-digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);
+digital_out UnloadPiston = digital_out(Brain.ThreeWirePort.H);
 //GPS
 gps GPSSensor = gps(PORT21,0.00, 0.00, inches, 180.00);
 optical VisionSensor = optical(PORT11);

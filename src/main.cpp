@@ -224,6 +224,8 @@ void usercontrol(void) {
     // Controller.ButtonDown.released(intake_stop);
     // Controller.ButtonUp.pressed(scoreInHigh);
     // Controller.ButtonUp.released(intake_stop);
+    Controller.ButtonA.pressed(unloader_down);
+    Controller.ButtonB.pressed(unloader_up);
     intake_block_in(1);
 
 
