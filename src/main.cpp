@@ -216,20 +216,20 @@ void usercontrol(void) {
     // IntakeBackTop.setVelocity(90, percent);
     // IntakeFrontTop.setVelocity(90, percent);
 
-    // Controller.ButtonL1.pressed();
-    // Controller.ButtonL1.released(intake_stop);
-    // Controller.ButtonRight.pressed(scoreInMiddle);
-    // Controller.ButtonRight.released(intake_stop);
-    // Controller.ButtonDown.pressed(scoreInLow);
-    // Controller.ButtonDown.released(intake_stop);
-    // Controller.ButtonUp.pressed(scoreInHigh);
-    // Controller.ButtonUp.released(intake_stop);
+    //Controller.ButtonL1.pressed();
+    Controller.ButtonL1.released(intake_stop);
+    Controller.ButtonRight.pressed(scoreInMiddle);
+    Controller.ButtonRight.released(intake_stop);
+    Controller.ButtonDown.pressed(scoreInLow);
+    Controller.ButtonDown.released(intake_stop);
+    Controller.ButtonUp.pressed(scoreInHigh);
+    Controller.ButtonUp.released(intake_stop);
     Controller.ButtonA.pressed(unloader_down);
     Controller.ButtonB.pressed(unloader_up);
-    intake_block_in(1);
+    // intake_block_in(1);
 
 
-        Brain.Screen.printAt(5, 140, "user control - assigned buttons");
+     Brain.Screen.printAt(5, 140, "user control - assigned buttons");
 
     
     // ........................................................................
