@@ -259,7 +259,7 @@ void scoreInLow(){
 void scoreInHigh(){
   RollerBackTop.spin(reverse);
   RollerFrontBottom.spin(forward);
-  RollerFrontTop.spin(forward);
+  RollerFrontTop.spin(forward,90,percent);
   FlexWheelAdjuster.spin(forward);
 } 
 
