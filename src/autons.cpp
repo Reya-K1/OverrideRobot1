@@ -259,7 +259,7 @@ void scoreInLow(){
 void scoreInHigh(){
   RollerBackTop.spin(reverse);
   RollerFrontBottom.spin(forward);
-  RollerFrontTop.spin(forward,90,percent);
+  RollerFrontTop.spin(forward,50,percent);
   FlexWheelAdjuster.spin(forward);
 } 
 
@@ -358,4 +358,99 @@ void unloader_down(){
 
 void unloader_up(){
   UnloadPiston.set(false);
+}
+
+void step_1(){
+  chassis.drive_distance(-24);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(60);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(60);
+  chassis.turn_to_angle(195);
+  chassis.drive_distance(30);
+  chassis.turn_to_angle(180);
+  unloader_down();
+  chassis.drive_distance(10);
+  //now in front of the loader
+  wait(5,sec);
+  chassis.drive_distance(-20);
+  unloader_up();
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-72);
+  chassis.turn_to_angle(180);
+  unloader_down();
+  chassis.drive_distance(24);
+  wait(5,sec);
+  //done unloading both
+}
+
+void step_2(){
+  //turn off color sorting task here
+  FlexWheelAdjuster.spin(forward);
+  chassis.drive_distance(-20);
+  unloader_up();
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(40);
+  //in front of middle goal
+  scoreInMiddle();
+  wait(5,seconds);
+  intake_stop();
+  FlexWheelAdjuster.spin(forward);
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(40);
+  chassis.turn_to_angle(30);
+  chassis.drive_distance(72);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(5);
+  //in front of high goal
+  scoreInHigh();
+  wait(3,seconds);
+  intake_stop();
+  FlexWheelAdjuster.spin(forward);
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(0);
+  unloader_down();
+  chassis.drive_distance(25);
+}
+
+void step_3(){
+  //start color sorting task here
+  wait(5,sec);
+  chassis.drive_distance(-10);
+  unloader_up();
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(-60);
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(8);
+  //in front of middle goal, stop color sorting task here
+  scoreInMiddle();
+  wait(5,seconds);
+  chassis.drive_distance(-60);
+  chassis.turn_to_angle(0);
+  unloader_down();
+  chassis.drive_distance(10);
+  //start color sorting task here
+  wait(5,sec);
+  chassis.drive_distance(-10);
+  unloader_up();
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(-60);
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(8);
+  //in front of middle goal, stop color sorting task here
+  scoreInMiddle();
+  wait(5,seconds);
+  chassis.drive_distance(-60);
+  chassis.turn_to_angle(0);
+  unloader_down();
+  chassis.drive_distance(10);
+  //start color sorting task here
+  wait(5,sec);
+  chassis.drive_distance(-10);
+  unloader_up();
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(30);
+  //stop task'
+  score
 }

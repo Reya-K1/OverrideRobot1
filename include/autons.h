@@ -38,3 +38,6 @@ void go_to_BL_loader();//
 void go_to_RR_loader();//
 void unloader_up();
 void unloader_down();
+void step_1();
+void step_2();
+void step_3();
