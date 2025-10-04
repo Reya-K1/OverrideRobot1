@@ -195,6 +195,12 @@ void drive_forward(){
 
 //Intake and scoring functions
 
+void intakeBlockIn(){
+  RollerBackTop.setVelocity(100,percent);
+  RollerFrontBottom.spin(forward);
+  RollerBackTop.spin(forward);
+  FlexWheelAdjuster.spin(reverse);
+}
 
 
 void intake_block_in(int color){
@@ -259,7 +265,7 @@ void scoreInLow(){
 void scoreInHigh(){
   RollerBackTop.spin(reverse);
   RollerFrontBottom.spin(forward);
-  RollerFrontTop.spin(forward,50,percent);
+  RollerFrontTop.spin(forward,100,percent);
   FlexWheelAdjuster.spin(forward);
 } 
 
@@ -434,23 +440,16 @@ void step_3(){
   wait(5,sec);
   chassis.drive_distance(-10);
   unloader_up();
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(-60);
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(8);
-  //in front of middle goal, stop color sorting task here
-  scoreInMiddle();
-  wait(5,seconds);
-  chassis.drive_distance(-60);
-  chassis.turn_to_angle(0);
-  unloader_down();
-  chassis.drive_distance(10);
-  //start color sorting task here
-  wait(5,sec);
-  chassis.drive_distance(-10);
-  unloader_up();
   chassis.turn_to_angle(180);
   chassis.drive_distance(30);
-  //stop task'
-  score
+  //stop color sorting task here
+  scoreInHigh();
+  wait(3,seconds);
+  chassis.drive_distance(-30);
+  chassis.turn_to_angle(200);
+  chassis.drive_distance(30);
+  chassis.turn_to_angle(160);
+  chassis.drive_distance(60);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(-30);
 }

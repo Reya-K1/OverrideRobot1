@@ -216,8 +216,8 @@ void usercontrol(void) {
     // IntakeBackTop.setVelocity(90, percent);
     // IntakeFrontTop.setVelocity(90, percent);
 
-    //Controller.ButtonL1.pressed();
-    Controller.ButtonL1.released(intake_stop);
+    Controller.ButtonLeft.pressed(intakeBlockIn);
+    Controller.ButtonLeft.released(intake_stop);
     Controller.ButtonRight.pressed(scoreInMiddle);
     Controller.ButtonRight.released(intake_stop);
     Controller.ButtonDown.pressed(scoreInLow);
