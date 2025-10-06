@@ -6,25 +6,18 @@ competition Competition;
 //JAR-Template Config
 
 Drive chassis(
-
 //Drive Setup:
 ZERO_TRACKER_ODOM,
-
 //Left Motors:
 motor_group(LeftFront, LeftBackBottom, LeftBackTop),
-
 //Right Motors:
 motor_group(RightFront, RightBackBottom, RightBackTop),
-
 //Inertial Sensor Port
 PORT2,
-
 //Wheel Diameter:
 3.25,
-
 //Gear Ratio:
 0.667,
-
 //Gyro Scale:
 360,
 
@@ -36,27 +29,20 @@ PORT2,
 PORT1,     -PORT2,
 //LB:      //RB: 
 PORT3,     -PORT4,
-
 //Forward Tracker Port
 3,
-
 //Forward Tracker Diameter:
 2.75,
-
 //Input Forward Tracker center distance (a positive distance corresponds to a tracker on the right side of the robot, negative is left.)
 //For a zero tracker tank drive with odom, put the positive distance from the center of the robot to the right side of the drive.
 //This distance is in inches:
 6.25,
-
 //Sideways Tracker Port
 1,
-
 //Sideways Tracker Diameter:
 -2.75,
-
 //Sideways Tracker Center Distance
 5.5
-
 );
 
 int current_auton_selection = 0;
@@ -76,7 +62,6 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   //Auton code here
-
 }
 
 void usercontrol(void) {

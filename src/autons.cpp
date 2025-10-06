@@ -4,7 +4,10 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
-//Resets the constants for auton movement.
+//--------------------------------------------------------------------------------------------------
+//Scoring functions:
+//--------------------------------------------------------------------------------------------------
+
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
   chassis.set_drive_constants(10, 1.5, 2, 10, 0);
@@ -42,21 +45,12 @@ void kalman_test(){
   }
 }
 
-//Drive functions
-void drive_forward(){
-  chassis.drive_distance(24);
-  wait(0.5,seconds);
-  chassis.drive_stop(coast);
-}
-
-//Intake and scoring functions
-void intakeBlockIn(){
+void intake_block_in(){
   RollerBackTop.setVelocity(100,percent);
   RollerFrontBottom.spin(forward);
   RollerBackTop.spin(forward);
   FlexWheelAdjuster.spin(reverse);
 }
-
 
 void intake_block_in(int color){
   //1 = blue, 0 = red
@@ -75,7 +69,7 @@ void intake_block_in(int color){
       RollerBackTop.setVelocity(20,percent);
       RollerBackTop.spin(reverse);
       FlexWheelAdjuster.spin(forward);
-      RollerFrontTop.spin(reverse);
+      RollerFrontTop.spin(forward);
       RollerFrontBottom.spin(forward);
     }
 
@@ -101,23 +95,45 @@ void intake_block_in(int color){
   }
 }
 
+//--------------------------------------------------------------------------------------------------
+//Task functions:
+//--------------------------------------------------------------------------------------------------
 
-void scoreInMiddle(){
+int color_sort_red(){
+while(true){
+  intake_block_in(0);
+  wait(10,msec);
+}
+return 0;
+}
+
+int color_sort_blue(){
+while(true){
+  intake_block_in(1);
+  wait(10,msec);
+}
+return 1;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Scoring functions:
+//--------------------------------------------------------------------------------------------------
+
+void score_in_middle(){
   RollerFrontTop.spin(reverse);
   RollerFrontBottom.spin(forward);
   RollerBackTop.spin(reverse);
   FlexWheelAdjuster.spin(forward);
 }
 
-void scoreInLow(){
+void score_in_low(){
   RollerFrontBottom.spin(reverse);
   RollerBackTop.spin(reverse);
   RollerFrontTop.spin(reverse);
   FlexWheelAdjuster.spin(forward);
-
 }
 
-void scoreInHigh(){
+void score_in_high(){
   RollerBackTop.spin(reverse);
   RollerFrontBottom.spin(forward);
   RollerFrontTop.spin(forward,100,percent);
@@ -133,13 +149,12 @@ void intake_stop(){
 
 void eject_block(){
   RollerBackTop.setVelocity(50,percent);
-  RollerBackTop.spin(reverse);
-  RollerFrontTop.spin(reverse);
+  RollerBackTop.spin(forward);
+  RollerFrontTop.spin(forward);
   RollerFrontBottom.spin(forward);
 }
 
 //Go to location functions 
-
 void park_in_red(){
 
 }
