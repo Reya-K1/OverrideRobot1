@@ -9,7 +9,7 @@ controller Controller = controller();
 
 //Drivetrain motors
 motor LeftFront = motor(PORT5, ratio6_1, true);
-motor LeftBackTop = motor(PORT19, ratio6_1, false);
+motor LeftBackTop = motor(PORT20, ratio6_1, false);
 motor LeftBackBottom = motor(PORT15, ratio6_1, true);
 motor RightFront = motor(PORT14, ratio6_1, false);
 motor RightBackBottom = motor(PORT17, ratio6_1, false);

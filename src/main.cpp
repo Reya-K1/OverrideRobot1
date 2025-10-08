@@ -13,7 +13,7 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 //Right Motors:
 motor_group(RightFront, RightBackBottom, RightBackTop),
 //Inertial Sensor Port
-PORT2,
+PORT3,
 //Wheel Diameter:
 3.25,
 //Gear Ratio:
@@ -61,19 +61,20 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
+  step_1();
   //Auton code here
 }
 
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-    Controller.ButtonLeft.pressed(intakeBlockIn);
+    Controller.ButtonLeft.pressed(intake_block_in);
     Controller.ButtonLeft.released(intake_stop);
-    Controller.ButtonRight.pressed(scoreInMiddle);
+    Controller.ButtonRight.pressed(score_in_middle);
     Controller.ButtonRight.released(intake_stop);
-    Controller.ButtonDown.pressed(scoreInLow);
+    Controller.ButtonDown.pressed(score_in_low);
     Controller.ButtonDown.released(intake_stop);
-    Controller.ButtonUp.pressed(scoreInHigh);
+    Controller.ButtonUp.pressed(score_in_high);
     Controller.ButtonUp.released(intake_stop);
     Controller.ButtonA.pressed(unloader_down);
     Controller.ButtonB.pressed(unloader_up);

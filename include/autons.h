@@ -14,10 +14,10 @@ void full_test();
 void tank_odom_test();
 void intake_block_in(int color);
 void intake_stop();
-void scoreInMiddle();
-void scoreInHigh();
-void scoreInLow();
-void intakeBlockIn();
+void score_in_middle();
+void score_in_high();
+void score_in_low();
+void intake_block_in();
 void AITest();
 void eject_block();
 void go_to_red_low_goal();//

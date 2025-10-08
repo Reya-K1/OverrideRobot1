@@ -198,8 +198,6 @@ void go_to_RL_high_goal(){
 }
 void go_to_red_mid_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  // chassis.turn_to_point(24, 24);
   chassis.drive_to_point(-18,-24);
   chassis.turn_to_angle(45);
   chassis.drive_distance(14); 
@@ -207,7 +205,6 @@ void go_to_red_mid_goal(){
 
 void go_to_blue_mid_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   chassis.drive_to_point(18,24);
   chassis.turn_to_angle(225);
   chassis.drive_distance(14);
@@ -215,17 +212,15 @@ void go_to_blue_mid_goal(){
 
 void go_to_red_low_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  chassis.drive_to_point(-24, 24);//values to tune for kalman
-  chassis.turn_to_angle(135); //+180 GPS Heading
-  chassis.drive_distance(12); //tested one
+  chassis.drive_to_point(-24, 24);
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(12); 
 }
 void go_to_blue_low_goal(){
   odom_constants();
-// chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  chassis.drive_to_point(24,-24);//values to tune for kalman
-  chassis.turn_to_angle(315);//+180 GPS Heading
-  chassis.drive_distance(12); //tested
+  chassis.drive_to_point(24,-24);
+  chassis.turn_to_angle(315);
+  chassis.drive_distance(12); 
 }
 
 void unloader_down(){
@@ -237,14 +232,19 @@ void unloader_up(){
 }
 
 void step_1(){
-  chassis.drive_distance(-24);
+  //chassis.drive_distance(-54);
   chassis.turn_to_angle(90);
   chassis.drive_distance(60);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(60);
-  chassis.turn_to_angle(195);
-  chassis.drive_distance(30);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(360);
+  unloader_down();
+  chassis.drive_distance(15);
+  //now in front of the loader
+  wait(3,sec);
+  chassis.drive_distance(-15);
+  unloader_up();
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(120);
+  chassis.turn_to_angle(30); 
   unloader_down();
   chassis.drive_distance(10);
   //now in front of the loader
@@ -268,7 +268,7 @@ void step_2(){
   chassis.turn_to_angle(45);
   chassis.drive_distance(40);
   //in front of middle goal
-  scoreInMiddle();
+  score_in_middle();
   wait(5,seconds);
   intake_stop();
   FlexWheelAdjuster.spin(forward);
@@ -280,7 +280,7 @@ void step_2(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(5);
   //in front of high goal
-  scoreInHigh();
+  score_in_high();
   wait(3,seconds);
   intake_stop();
   FlexWheelAdjuster.spin(forward);
@@ -300,7 +300,7 @@ void step_3(){
   chassis.turn_to_angle(135);
   chassis.drive_distance(8);
   //in front of middle goal, stop color sorting task here
-  scoreInMiddle();
+  score_in_middle();
   wait(5,seconds);
   chassis.drive_distance(-60);
   chassis.turn_to_angle(0);
@@ -313,7 +313,7 @@ void step_3(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(30);
   //stop color sorting task here
-  scoreInHigh();
+  score_in_high();
   wait(3,seconds);
   chassis.drive_distance(-30);
   chassis.turn_to_angle(200);
