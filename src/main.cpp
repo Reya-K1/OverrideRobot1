@@ -61,8 +61,10 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  step_1();
-  //Auton code here
+  for(int i = 0; i < 10; i++){
+    chassis.drive_distance(20);
+    chassis.drive_distance(-20);
+  }
 }
 
 void usercontrol(void) {

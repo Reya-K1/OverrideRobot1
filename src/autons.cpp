@@ -10,9 +10,9 @@ extern const float skills_drive_settle_time = 150;
 
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
-  chassis.set_drive_constants(10, 1.5, 2, 10, 0);
-  chassis.set_heading_constants(6, .4, 0.03, 1, 0);
-  chassis.set_turn_constants(12, .4, .03, 3.95, 15);
+  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
+  chassis.set_heading_constants(6, .4, 0.002, 1, 0);
+  chassis.set_turn_constants(12, .4, .03, 3, 15);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).

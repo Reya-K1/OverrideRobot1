@@ -25,7 +25,7 @@ motor FlexWheelAdjuster = motor(PORT10, ratio6_1, false);
 digital_out UnloadPiston = digital_out(Brain.ThreeWirePort.H);
 
 //Sensors
-gps GPSSensor = gps(PORT21,0.00, 0.00, inches, 180.00);
+gps GPSSensor = gps(PORT21, 0.00, -7.00, inches, 180.00);
 optical VisionSensor = optical(PORT11);
 
 void vexcodeInit( void ) {
