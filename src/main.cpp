@@ -61,10 +61,14 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  for(int i = 0; i < 10; i++){
-    chassis.drive_distance(20);
-    chassis.drive_distance(-20);
-  }
+  //turn test:
+  chassis.turn_to_angle(45);
+  wait(2,sec);
+  chassis.turn_to_angle(135);
+  wait(2,sec);
+  chassis.turn_to_angle(360);
+  wait(2,sec);
+  //chassis.turn(180, degrees);
 }
 
 void usercontrol(void) {
