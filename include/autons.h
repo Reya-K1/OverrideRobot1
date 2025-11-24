@@ -6,7 +6,8 @@ class Drive;
 extern Drive chassis;
 void default_constants();
 
-void drive_forward();
+void drive_distance_pid(float distance);
+void turn_to_angle_pid(float angle);
 void drive_test();
 void turn_test();
 void swing_test();
