@@ -9,11 +9,14 @@ extern const float skills_drive_settle_time = 150;
 //--------------------------------------------------------------------------------------------------
 
 void turn_to_angle_pid(float angle){
+  //if turning more than 90 degrees, turn slower and more precise
   if(abs(angle - chassis.get_absolute_heading()) > 90 && angle <= 180){
-    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3.2, 15);
+    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3.3, 15); 
+    //4th value is kp, 5th value ki, 6th value kd
   }
+  //from 0-90 degrees, turn faster and less precise
   else{
-    chassis.turn_to_angle(angle,11,0.8,270,2500,.37, .03, 3.3, 15);
+    chassis.turn_to_angle(angle,11,0.8,270,2500,.37, .03, 3.4, 15);
   }
 }
 
