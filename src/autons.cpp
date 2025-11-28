@@ -9,11 +9,13 @@ extern const float skills_drive_settle_time = 150;
 //--------------------------------------------------------------------------------------------------
 
 void turn_to_angle_pid(float angle){
-  if(abs(angle - chassis.get_absolute_heading()) > 90 && angle <= 180){
-    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3.2, 15);
+  //if angle > 
+  if(abs(angle - chassis.get_absolute_heading()) > 90 && abs(angle - chassis.get_absolute_heading()) <= 180){
+    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3, 15);
   }
   else{
-    chassis.turn_to_angle(angle,11,0.8,270,2500,.37, .03, 3.3, 15);
+    intake_block_in();
+    chassis.turn_to_angle(angle,10,1,250,2500, 0.35, 0.03, 3, 12.5);
   }
 }
 
