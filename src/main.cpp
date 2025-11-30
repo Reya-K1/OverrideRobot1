@@ -61,13 +61,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  //turn test:
-  turn_to_angle_pid(45);
-  wait(2,sec);
-  turn_to_angle_pid(135);
-  wait(2,sec);
-  turn_to_angle_pid(180);
-  wait(2,sec);
+  step_1();
 //   // turn_to_angle_pid(0);
 //   // wait(2,sec);
  }

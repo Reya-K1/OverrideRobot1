@@ -247,21 +247,28 @@ void unloader_up(){
 }
 
 void step_1(){
-  //chassis.drive_distance(-54);
+  chassis.drive_distance(-26);
   chassis.turn_to_angle(90);
   chassis.drive_distance(60);
-  chassis.turn_to_angle(360);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(76);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(12);
+  chassis.turn_to_angle(180);
   unloader_down();
-  chassis.drive_distance(15);
+  chassis.drive_distance(16);
+  chassis.drive_distance(7,chassis.get_absolute_heading(),6,6);
+  intake_block_in();
   //now in front of the loader
-  wait(3,sec);
+  wait(5,sec);
   chassis.drive_distance(-15);
   unloader_up();
   chassis.turn_to_angle(270);
-  chassis.drive_distance(120);
-  chassis.turn_to_angle(30); 
+  chassis.drive_distance(96);
+  chassis.turn_to_angle(180); 
   unloader_down();
-  chassis.drive_distance(10);
+  chassis.drive_distance(16);
+  chassis.drive_distance(11,chassis.get_absolute_heading(),6,6);
   //now in front of the loader
   wait(5,sec);
   chassis.drive_distance(-20);
