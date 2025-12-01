@@ -61,6 +61,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
+  unload_from_loader();
 }
 
 void usercontrol(void) {

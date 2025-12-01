@@ -251,7 +251,21 @@ void unloader_up(){
 //utility functions:
 //--------------------------------------------------------------------------------------------------
 
+/**
+ * Unload a block from a loader and move away from it.
+ * This function assumes that the robot is currently in front of the loader  1 tile away.
+ * It first lowers the unloader, then drives forward to the distance of the block,
+ * then turns to face the loader, intakes the block, waits for 5 seconds, and finally
+ * drives backwards to get away from the loader and raises the unloader.
+ */
 void unload_from_loader() {
+  unloader_down();
+  intake_block_in();
+  chassis.drive_distance(16);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6); //reduce delay timer to 0 to move on  //now in front of the loader
+  wait(5,sec);
+  chassis.drive_distance(-15);
+  unloader_up();
 }
 void score_on_long_goal(){
 }
