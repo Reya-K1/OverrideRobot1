@@ -88,8 +88,8 @@ void intake_block_in(int color){
       RollerFrontTop.spin(forward);
       RollerFrontBottom.spin(forward);
     }
-
   }
+
   if(color == 0){
     if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
       RollerBackTop.setVelocity(100,percent);
@@ -102,8 +102,8 @@ void intake_block_in(int color){
       eject_block();
     }
     else{
-      RollerBackTop.setVelocity(20,percent);
-      RollerBackTop.spin(reverse);
+      //RollerBackTop.setVelocity(20,percent);
+      //RollerBackTop.spin(reverse);
       FlexWheelAdjuster.spin(forward);
       RollerFrontTop.spin(reverse);
       RollerFrontBottom.spin(forward);
@@ -165,7 +165,7 @@ void intake_stop(){
 
 void eject_block(){
   RollerBackTop.setVelocity(50,percent);
-  RollerBackTop.spin(forward);
+  RollerBackTop.spin(reverse);
   RollerFrontTop.spin(forward);
   RollerFrontBottom.spin(forward);
 }
@@ -247,22 +247,46 @@ void unloader_up(){
   UnloadPiston.set(false);
 }
 
+//--------------------------------------------------------------------------------------------------
+//utility functions:
+//--------------------------------------------------------------------------------------------------
+
+void unload_from_loader() {
+}
+void score_on_long_goal(){
+}
+void score_on_central_top_goal(){
+}
+void score_on_central_bottom_goal(){
+}
+
+//--------------------------------------------------------------------------------------------------
+//Skills functions:
+//--------------------------------------------------------------------------------------------------
+
 void step_1(){
-  //chassis.drive_distance(-54);
+  chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
   chassis.drive_distance(60);
-  chassis.turn_to_angle(360);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(76);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(12);
+  chassis.turn_to_angle(180);
   unloader_down();
-  chassis.drive_distance(15);
+  chassis.drive_distance(16);
+  chassis.drive_distance(7.5,chassis.get_absolute_heading(),6,6);
+  intake_block_in();
   //now in front of the loader
-  wait(3,sec);
+  wait(5,sec);
   chassis.drive_distance(-15);
   unloader_up();
   chassis.turn_to_angle(270);
-  chassis.drive_distance(120);
-  chassis.turn_to_angle(30); 
+  chassis.drive_distance(96);
+  chassis.turn_to_angle(180); 
   unloader_down();
-  chassis.drive_distance(10);
+  chassis.drive_distance(16);
+  chassis.drive_distance(11.5,chassis.get_absolute_heading(),6,6);
   //now in front of the loader
   wait(5,sec);
   chassis.drive_distance(-20);
@@ -339,3 +363,26 @@ void step_3(){
   chassis.turn_to_angle(270);
   chassis.drive_distance(-30);
 }
+
+//--------------------------------------------------------------------------------------------------
+//isolation functions:
+//--------------------------------------------------------------------------------------------------
+
+void isolation(int color){
+  //start with wheel touching corner of parking zone
+
+  grab_from_stack(color);
+  
+  // TODO: Add code to go to loader 1
+
+}
+
+  void grab_from_stack(int color) {
+    vex:: task color_sort_task = task(color_sort_red);
+  //chassis.drive_distance(48,chassis.get_absolute_heading(),5,5);
+ // color_sort_task.stop();
+    
+
+
+  }
+  
