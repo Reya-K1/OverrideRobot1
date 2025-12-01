@@ -42,3 +42,7 @@ void unloader_down();
 void step_1();
 void step_2();
 void step_3();
+int color_sort_red();
+int color_sort_blue();
+void isolation(int color);
+void grab_from_stack(int color);

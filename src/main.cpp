@@ -61,9 +61,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  step_1();
-//   // turn_to_angle_pid(0);
-//   // wait(2,sec);
+ isolation(0);
  }
 
 void usercontrol(void) {
@@ -80,7 +78,8 @@ void usercontrol(void) {
     Controller.ButtonA.pressed(unloader_down);
     Controller.ButtonB.pressed(unloader_up);
     chassis.control_tank();
-    wait(20, msec); 
+    // intake_block_in(0);
+    wait(10, msec); 
   }
 }
 
