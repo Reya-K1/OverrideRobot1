@@ -9,13 +9,14 @@ extern const float skills_drive_settle_time = 150;
 //--------------------------------------------------------------------------------------------------
 
 void turn_to_angle_pid(float angle){
-  //if angle > 
-  if(abs(angle - chassis.get_absolute_heading()) > 90 && abs(angle - chassis.get_absolute_heading()) <= 180){
-    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3, 15);
+  //if turning more than 90 degrees, turn slower and more precise
+  if(abs(angle - chassis.get_absolute_heading()) > 90 && angle <= 180){
+    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3.3, 15); 
+    //4th value is kp, 5th value ki, 6th value kd
   }
+  //from 0-90 degrees, turn faster and less precise
   else{
-    intake_block_in();
-    chassis.turn_to_angle(angle,10,1,250,2500, 0.35, 0.03, 3, 12.5);
+    chassis.turn_to_angle(angle,11,0.8,270,2500,.37, .03, 3.4, 15);
   }
 }
 
@@ -248,7 +249,21 @@ void unloader_up(){
 //utility functions:
 //--------------------------------------------------------------------------------------------------
 
+/**
+ * Unload a block from a loader and move away from it.
+ * This function assumes that the robot is currently in front of the loader  1 tile away.
+ * It first lowers the unloader, then drives forward to the distance of the block,
+ * then turns to face the loader, intakes the block, waits for 5 seconds, and finally
+ * drives backwards to get away from the loader and raises the unloader.
+ */
 void unload_from_loader() {
+  unloader_down();
+  intake_block_in();
+  chassis.drive_distance(16);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6); //reduce delay timer to 0 to move on  //now in front of the loader
+  wait(5,sec);
+  chassis.drive_distance(-15);
+  unloader_up();
 }
 void score_on_long_goal(){
 }

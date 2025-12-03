@@ -62,7 +62,8 @@ void pre_auton() {
 void autonomous(void) {
   //chassis.set_heading(180);
   move_in_square();
- }
+
+}
 
 void usercontrol(void) {
   // User control code here, inside the loop
