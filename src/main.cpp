@@ -60,8 +60,8 @@ void pre_auton() {
 }
 
 void autonomous(void) {
-  auto_started = true;
- isolation(0);
+  //chassis.set_heading(180);
+  move_in_square();
  }
 
 void usercontrol(void) {

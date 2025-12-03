@@ -67,7 +67,7 @@ void intake_block_in(){
   FlexWheelAdjuster.spin(reverse);
 }
 
-void intake_block_in(int color){
+void intake_block_in(int color){ //if vision sensor is near an object and is blue object
   //1 = blue, 0 = red
   if(color == 1){
     if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
@@ -76,33 +76,30 @@ void intake_block_in(int color){
       RollerBackTop.spin(forward);
       FlexWheelAdjuster.spin(reverse);
       wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
     }
-    else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
-      eject_block();
-    }
-    else{
-      RollerBackTop.setVelocity(20,percent);
-      RollerBackTop.spin(reverse);
+    else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       FlexWheelAdjuster.spin(forward);
-      RollerFrontTop.spin(forward);
+      RollerFrontTop.spin(reverse);
       RollerFrontBottom.spin(forward);
     }
   }
 
-  if(color == 0){
-    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
+  if(color == 0){ //if vision sensor is near an object and is red object
+    if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+      //intake into basket for 1 sec, then stop
       RollerBackTop.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
       RollerBackTop.spin(forward);
       FlexWheelAdjuster.spin(reverse);
       wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
     }
-    else if ((VisionSensor.isNearObject() && VisionSensor.hue() >200 && VisionSensor.hue() < 240)){
-      eject_block();
-    }
-    else{
-      //RollerBackTop.setVelocity(20,percent);
-      //RollerBackTop.spin(reverse);
+    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       FlexWheelAdjuster.spin(forward);
       RollerFrontTop.spin(reverse);
       RollerFrontBottom.spin(forward);
@@ -117,7 +114,8 @@ void intake_block_in(int color){
 int color_sort_red(){
 while(true){
   intake_block_in(0);
-  wait(10,msec);
+  wait(100,msec);
+  Brain.Screen.clearScreen();
 }
 return 0;
 }
@@ -259,6 +257,19 @@ void score_on_central_top_goal(){
 void score_on_central_bottom_goal(){
 }
 
+//function for accuracy checking
+
+void move_in_square(){
+  chassis.drive_distance(48);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(48);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(48);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(48);
+  chassis.turn_to_angle(0);
+}
+
 //--------------------------------------------------------------------------------------------------
 //Skills functions:
 //--------------------------------------------------------------------------------------------------
@@ -270,11 +281,11 @@ void step_1(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(76);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(12);
+  chassis.drive_distance(14);
   chassis.turn_to_angle(180);
   unloader_down();
   chassis.drive_distance(16);
-  chassis.drive_distance(7.5,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(8,chassis.get_absolute_heading(),5,5);
   intake_block_in();
   //now in front of the loader
   wait(5,sec);
@@ -285,27 +296,17 @@ void step_1(){
   chassis.turn_to_angle(180); 
   unloader_down();
   chassis.drive_distance(16);
-  chassis.drive_distance(11.5,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(11.5,chassis.get_absolute_heading(),5,5);
   //now in front of the loader
-  wait(5,sec);
-  chassis.drive_distance(-20);
-  unloader_up();
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(-72);
-  chassis.turn_to_angle(180);
-  unloader_down();
-  chassis.drive_distance(24);
-  wait(5,sec);
-  //done unloading both
-}
+  wait(5,sec); }
 
 void step_2(){
   //turn off color sorting task here
   FlexWheelAdjuster.spin(forward);
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-15);
   unloader_up();
   chassis.turn_to_angle(45);
-  chassis.drive_distance(40);
+  chassis.drive_distance(45);
   //in front of middle goal
   score_in_middle();
   wait(5,seconds);
@@ -313,11 +314,13 @@ void step_2(){
   FlexWheelAdjuster.spin(forward);
   chassis.drive_distance(-20);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(40);
-  chassis.turn_to_angle(30);
+  chassis.drive_distance(50);
+  chassis.turn_to_angle(0);
   chassis.drive_distance(72);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(28);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(5);
+  chassis.drive_distance(17);
   //in front of high goal
   score_in_high();
   wait(3,seconds);
@@ -326,7 +329,7 @@ void step_2(){
   chassis.drive_distance(-10);
   chassis.turn_to_angle(0);
   unloader_down();
-  chassis.drive_distance(25);
+  chassis.drive_distance(12);
 }
 
 void step_3(){
@@ -378,10 +381,20 @@ void isolation(int color){
 
   void grab_from_stack(int color) {
     vex:: task color_sort_task = task(color_sort_red);
-  //chassis.drive_distance(48,chassis.get_absolute_heading(),5,5);
- // color_sort_task.stop();
+  // chassis.drive_distance(48,chassis.get_absolute_heading(),5,5);
+  //  color_sort_task.stop();
     
 
 
   }
-  
+  void auton_1(){
+    //start at corner right side
+    intake_block_in();
+    chassis.drive_distance(50);
+    chassis.drive_distance(-18);
+    chassis.turn_to_angle(-90);
+    unload_from_loader();
+    chassis.drive_distance(-10);
+    chassis.turn_to_angle(180);
+    score_in_high();
+  }
