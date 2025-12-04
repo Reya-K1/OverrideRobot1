@@ -46,5 +46,6 @@ void step_3();
 int color_sort_red();
 int color_sort_blue();
 void isolation(int color);
+void auton_1();
 void grab_from_stack(int color);
 void unload_from_loader();

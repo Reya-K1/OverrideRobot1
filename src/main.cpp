@@ -61,7 +61,7 @@ void pre_auton() {
 
 void autonomous(void) {
   //chassis.set_heading(180);
-  move_in_square();
+  auton_1();
 
 }
 
