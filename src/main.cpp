@@ -61,7 +61,8 @@ void pre_auton() {
 
 void autonomous(void) {
   //chassis.set_heading(180);
-  auton_1();
+  step_1();
+  step_2();
 
 }
 
