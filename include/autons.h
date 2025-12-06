@@ -8,4 +8,3 @@ void default_constants();
 
 void AITest();
 void kalman_test();
-void auton_1();
