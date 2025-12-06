@@ -1,0 +1,2 @@
+
+void isolation(int color);

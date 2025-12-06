@@ -24,6 +24,9 @@
 #include "JAR-Template/util.h"
 #include "JAR-Template/PID.h"
 #include "autons.h"
+#include "gg_utils.h"
+#include "skills.h"
+#include "isolation.h"
 
 #define waitUntil(condition)                                                   \
   do {                                                                         \
