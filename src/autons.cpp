@@ -5,14 +5,13 @@
 //--------------------------------------------------------------------------------------------------
 
 void turn_to_angle_pid(float angle){
-  //if turning more than 90 degrees, turn slower and more precise
-  if(abs(angle - chassis.get_absolute_heading()) > 90 && angle <= 180){
-    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3.3, 15); 
-    //4th value is kp, 5th value ki, 6th value kd
+  //if angle > 
+  if(abs(angle - chassis.get_absolute_heading()) > 90 && abs(angle - chassis.get_absolute_heading()) <= 180){
+    chassis.turn_to_angle(angle,9,1,300,3000,.38, .03, 3, 15);
   }
-  //from 0-90 degrees, turn faster and less precise
   else{
-    chassis.turn_to_angle(angle,11,0.8,270,2500,.37, .03, 3.4, 15);
+    intake_block_in();
+    chassis.turn_to_angle(angle,10,1,250,2500, 0.35, 0.03, 3, 12.5);
   }
 }
 
@@ -48,6 +47,195 @@ void kalman_test(){
   }
 }
 
+<<<<<<< HEAD
+void intake_block_in(){
+  RollerBackTop.setVelocity(100,percent);
+  RollerFrontBottom.spin(forward);
+  RollerBackTop.spin(forward);
+  FlexWheelAdjuster.spin(reverse);
+}
+
+void intake_block_in(int color){
+  //1 = blue, 0 = red
+  if(color == 1){
+    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+    }
+    else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
+      eject_block();
+    }
+    else{
+      RollerBackTop.setVelocity(20,percent);
+      RollerBackTop.spin(reverse);
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(forward);
+      RollerFrontBottom.spin(forward);
+    }
+
+  }
+  if(color == 0){
+    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+    }
+    else if ((VisionSensor.isNearObject() && VisionSensor.hue() >200 && VisionSensor.hue() < 240)){
+      eject_block();
+    }
+    else{
+      RollerBackTop.setVelocity(20,percent);
+      RollerBackTop.spin(reverse);
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(reverse);
+      RollerFrontBottom.spin(forward);
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Task functions:
+//--------------------------------------------------------------------------------------------------
+
+int color_sort_red(){
+while(true){
+  intake_block_in(0);
+  wait(10,msec);
+}
+return 0;
+}
+
+int color_sort_blue(){
+while(true){
+  intake_block_in(1);
+  wait(10,msec);
+}
+return 1;
+}
+
+//--------------------------------------------------------------------------------------------------
+//Scoring functions:
+//--------------------------------------------------------------------------------------------------
+
+void score_in_middle(){
+  RollerFrontTop.spin(reverse);
+  RollerFrontBottom.spin(forward);
+  RollerBackTop.spin(reverse);
+  FlexWheelAdjuster.spin(forward);
+}
+
+void score_in_low(){
+  RollerFrontBottom.spin(reverse);
+  RollerBackTop.spin(reverse);
+  RollerFrontTop.spin(reverse);
+  FlexWheelAdjuster.spin(forward);
+}
+
+void score_in_high(){
+  RollerBackTop.spin(reverse);
+  RollerFrontBottom.spin(forward);
+  RollerFrontTop.spin(forward,100,percent);
+  FlexWheelAdjuster.spin(forward);
+} 
+
+void intake_stop(){
+  RollerBackTop.stop();
+  RollerFrontBottom.stop();
+  RollerFrontTop.stop();
+  FlexWheelAdjuster.stop();
+}
+
+void eject_block(){
+  RollerBackTop.setVelocity(50,percent);
+  RollerBackTop.spin(forward);
+  RollerFrontTop.spin(forward);
+  RollerFrontBottom.spin(forward);
+}
+
+//Go to location functions 
+void park_in_red(){
+
+}
+
+void park_in_blue(){
+
+}
+
+void go_to_BL_loader(){
+  
+}
+
+void go_to_RR_loader(){
+  
+}
+
+void go_to_RL_loader(){
+  
+}
+
+void go_to_BR_loader(){
+ 
+  
+}
+
+void go_to_BR_high_goal(){
+
+
+}
+
+void go_to_BL_high_goal(){
+  
+}
+
+void go_to_RR_high_goal(){
+  
+}
+
+void go_to_RL_high_goal(){
+  
+}
+void go_to_red_mid_goal(){
+  odom_constants();
+  chassis.drive_to_point(-18,-24);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(14); 
+}
+
+void go_to_blue_mid_goal(){
+  odom_constants();
+  chassis.drive_to_point(18,24);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(14);
+}
+
+void go_to_red_low_goal(){
+  odom_constants();
+  chassis.drive_to_point(-24, 24);
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(12); 
+}
+void go_to_blue_low_goal(){
+  odom_constants();
+  chassis.drive_to_point(24,-24);
+  chassis.turn_to_angle(315);
+  chassis.drive_distance(12); 
+}
+
+void unloader_down(){
+  UnloadPiston.set(true);
+}
+
+void unloader_up(){
+  UnloadPiston.set(false);
+}
+
+
+=======
 //function for accuracy checking
 
 void move_in_square(){
@@ -65,39 +253,43 @@ void move_in_square(){
 //Skills functions:
 //--------------------------------------------------------------------------------------------------
 
+>>>>>>> 9cc3e4a84e80d1644115fcbe06a644024bfbde92
 void step_1(){
-  chassis.drive_distance(-25);
+  chassis.drive_distance(-54);
   chassis.turn_to_angle(90);
   chassis.drive_distance(60);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(76);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(14);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(360);
   unloader_down();
-  chassis.drive_distance(16);
-  chassis.drive_distance(8,chassis.get_absolute_heading(),5,5);
-  intake_block_in();
+  chassis.drive_distance(15);
   //now in front of the loader
-  wait(5,sec);
+  wait(3,sec);
   chassis.drive_distance(-15);
   unloader_up();
   chassis.turn_to_angle(270);
-  chassis.drive_distance(96);
-  chassis.turn_to_angle(180); 
+  chassis.drive_distance(120);
+  chassis.turn_to_angle(30); 
   unloader_down();
-  chassis.drive_distance(16);
-  chassis.drive_distance(11.5,chassis.get_absolute_heading(),5,5);
+  chassis.drive_distance(10);
   //now in front of the loader
-  wait(5,sec); }
+  wait(5,sec);
+  chassis.drive_distance(-20);
+  unloader_up();
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-72);
+  chassis.turn_to_angle(180);
+  unloader_down();
+  chassis.drive_distance(24);
+  wait(5,sec);
+  //done unloading both
+}
 
 void step_2(){
   //turn off color sorting task here
   FlexWheelAdjuster.spin(forward);
-  chassis.drive_distance(-15);
+  chassis.drive_distance(-20);
   unloader_up();
   chassis.turn_to_angle(45);
-  chassis.drive_distance(45);
+  chassis.drive_distance(40);
   //in front of middle goal
   score_in_middle();
   wait(5,seconds);
@@ -105,13 +297,11 @@ void step_2(){
   FlexWheelAdjuster.spin(forward);
   chassis.drive_distance(-20);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(50);
-  chassis.turn_to_angle(0);
+  chassis.drive_distance(40);
+  chassis.turn_to_angle(30);
   chassis.drive_distance(72);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(28);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(17);
+  chassis.drive_distance(5);
   //in front of high goal
   score_in_high();
   wait(3,seconds);
@@ -120,7 +310,7 @@ void step_2(){
   chassis.drive_distance(-10);
   chassis.turn_to_angle(0);
   unloader_down();
-  chassis.drive_distance(12);
+  chassis.drive_distance(25);
 }
 
 void step_3(){
@@ -171,3 +361,4 @@ void step_3(){
     chassis.turn_to_angle(180);
     score_in_high();
   }
+

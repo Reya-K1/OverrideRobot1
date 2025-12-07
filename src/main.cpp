@@ -60,10 +60,9 @@ void pre_auton() {
 }
 
 void autonomous(void) {
-  //chassis.set_heading(180);
-  step_1();
-
-}
+  auto_started = true;
+  unload_from_loader();
+ }
 
 void usercontrol(void) {
   // User control code here, inside the loop
@@ -79,8 +78,7 @@ void usercontrol(void) {
     Controller.ButtonA.pressed(unloader_down);
     Controller.ButtonB.pressed(unloader_up);
     chassis.control_tank();
-    // intake_block_in(0);
-    wait(10, msec); 
+    wait(20, msec); 
   }
 }
 
