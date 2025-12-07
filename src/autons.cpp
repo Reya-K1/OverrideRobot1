@@ -158,16 +158,4 @@ void step_3(){
 }
 
 
-  void auton_1(){
-    //start at corner right side
-    intake_block_in();
-    chassis.drive_distance(50);
-    chassis.drive_distance(-15);
-    chassis.turn_to_angle(-90);
-    chassis.drive_distance(4,chassis.get_absolute_heading(),5,5);
-    unload_from_loader();
-    wait(4,sec);
-    chassis.drive_distance(-10);
-    chassis.turn_to_angle(180);
-    score_in_high();
-  }
+  

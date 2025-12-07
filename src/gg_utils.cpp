@@ -202,13 +202,21 @@ void unloader_up(){
   UnloadPiston.set(false);
 }
 
+void start_color_sort_red(){
+  vex::task colorSort = vex::task(color_sort_red);
+}
+
+void start_color_sort_blue(){
+  vex::task colorSort = vex::task(color_sort_blue);
+}
+
 //--------------------------------------------------------------------------------------------------
 //utility functions:
 //--------------------------------------------------------------------------------------------------
 
 /**
  * Unload a block from a loader and move away from it.
- * This function assumes that the robot is currently in front of the loader  1 tile away.
+ * This function assumes that the robot is currently in front of the loader 10 inches away.
  * It first lowers the unloader, then drives forward to the distance of the block,
  * then turns to face the loader, intakes the block, waits for 5 seconds, and finally
  * drives backwards to get away from the loader and raises the unloader.
@@ -216,10 +224,15 @@ void unloader_up(){
 void unload_from_loader() {
   unloader_down();
   intake_block_in();
-  chassis.drive_distance(16);
-  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6); //reduce delay timer to 0 to move on  //now in front of the loader
+  //drive into the loader
+  chassis.drive_distance(10,chassis.get_absolute_heading(),4,4); //reduce delay timer to 0 to move on  //now in front of the loader
+  //shake the blocks so that they all get intaked
+  chassis.drive_distance(1);
+  chassis.drive_distance(-1);
+  chassis.drive_distance(1);
   wait(5,sec);
-  chassis.drive_distance(-15);
+  //move back from the loader
+  chassis.drive_distance(-10);
   unloader_up();
 }
 void score_on_long_goal(){
