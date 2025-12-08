@@ -7,23 +7,22 @@ void isolation_red(){
 
     //start at corner right side
     intake_block_in();
-    vex::task ColorSort = vex::task(color_sort_red);
+    // vex::task ColorSort = vex::task(color_sort_red);
 
-    //make the stack of 2 fall and go untill the edge and pickup blocks
-    chassis.drive_distance(49,chassis.get_absolute_heading(),5,5);
-    wait(2,seconds);
-    ColorSort.stop();
+    //make the stack of 2 fall
+    chassis.drive_distance(34);
+    // wait(2,seconds);
+    // ColorSort.stop();
 
     //drive backwards and unload from loader
-    chassis.drive_distance(-16);
+    // chassis.drive_distance(-15);
     chassis.turn_to_angle(-90);
     unloader_down();
-    chassis.drive_distance(4);
+    chassis.drive_distance(10);
     unload_from_loader();
-    wait(3,sec);
-
+    Brain.Screen.print("Going to score in high goal");
     //score in high goal
-    chassis.turn_to_angle(180);
+    chassis.turn_to_angle(90);
     chassis.drive_distance(20);
     score_in_high();
   }
