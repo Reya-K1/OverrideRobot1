@@ -1,3 +1,3 @@
 
 void isolation(int color);
-void auton_1();
+void isolation_red();

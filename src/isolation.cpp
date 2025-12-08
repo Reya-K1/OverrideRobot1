@@ -3,21 +3,28 @@
 //--------------------------------------------------------------------------------------------------
 //isolation functions:
 //--------------------------------------------------------------------------------------------------
-void auton_1(){
+void isolation_red(){
+
     //start at corner right side
     intake_block_in();
     vex::task ColorSort = vex::task(color_sort_red);
-    chassis.drive_distance(47,chassis.get_absolute_heading(),5,5);
+
+    //make the stack of 2 fall and go untill the edge and pickup blocks
+    chassis.drive_distance(49,chassis.get_absolute_heading(),5,5);
     wait(2,seconds);
     ColorSort.stop();
-    chassis.drive_distance(-14);
+
+    //drive backwards and unload from loader
+    chassis.drive_distance(-16);
     chassis.turn_to_angle(-90);
+    unloader_down();
     chassis.drive_distance(4);
     unload_from_loader();
     wait(3,sec);
-    chassis.drive_distance(-10);
+
+    //score in high goal
     chassis.turn_to_angle(180);
-    chassis.drive_distance(10);
+    chassis.drive_distance(20);
     score_in_high();
   }
 
