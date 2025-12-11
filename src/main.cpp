@@ -62,7 +62,7 @@ void pre_auton() {
 void autonomous(void) {
 
   auto_started = true;
-  isolation_red();
+  step_1();
  }
 
 void usercontrol(void) {
