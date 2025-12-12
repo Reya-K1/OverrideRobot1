@@ -7,23 +7,23 @@ extern const float skills_drive_settle_time = 150;
 void step_1() {
   chassis.drive_distance(-30);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(52);
+  chassis.drive_distance(47);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(10);
+  chassis.drive_distance(13);
   unload_from_loader();
   //in front of the first loader
-  wait(3, sec);
+  //wait(3, sec);
   //finished unloading from first loader
 
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-11);
   unloader_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(96);
+  chassis.drive_distance(94);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(10);
+  chassis.drive_distance(9);
   unload_from_loader();
   //in front of the second loader
-  wait(3, sec);
+  //wait(3, sec);
     //finished unloading from second loader
 }
 
