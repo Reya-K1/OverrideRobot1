@@ -17,14 +17,20 @@ void isolation_red(){
     //drive backwards and unload from loader
     // chassis.drive_distance(-15);
     chassis.turn_to_angle(-90);
-    unloader_down();
-    chassis.drive_distance(10);
     unload_from_loader();
     Brain.Screen.print("Going to score in high goal");
     //score in high goal
-    chassis.turn_to_angle(90);
-    chassis.drive_distance(20);
+    chassis.turn_to_angle(88);
+    chassis.drive_distance(16, chassis.get_absolute_heading(), 1000);
     score_in_high();
+    wait(2,seconds);
+    intake_stop();
+    chassis.drive_distance(-16);
+    chassis.turn_to_angle(135);
+    chassis.drive_distance(49);
+    score_in_middle();
+
+    
   }
 
 void isolation(int color){

@@ -241,9 +241,9 @@ void unload_from_loader() {
   chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1000);
    //reduce delay timer to 0 to move on  //now in front of the loader
   //shake the blocks so that they all get intaked
-  for (int i = 0; i < 10; i++) {
-    chassis.drive_distance(-2, chassis.get_absolute_heading(), 100);
-    chassis.drive_distance(2, chassis.get_absolute_heading(), 100);
+  for (int i = 0; i < 5; i++) {
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+    chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
     wait(0.4,sec);
   }
   //move back from the loader
