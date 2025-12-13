@@ -73,18 +73,93 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
 //Task functions:
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_red(){
+int color_sort_red_mid(){
 while(true){
-  intake_block_in(0);
+   if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+      //intake into basket for 1 sec, then stop
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
+    }
+    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(reverse);
+      RollerFrontBottom.spin(forward);
+    }
   wait(10,msec);
   Brain.Screen.clearScreen();
 }
 return 0;
 }
 
-int color_sort_blue(){
+int color_sort_blue_mid(){
 while(true){
-  intake_block_in(1);
+  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
+    }
+  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(reverse);
+      RollerFrontBottom.spin(forward);
+  }
+  wait(10,msec);
+}
+return 1;
+}
+
+int color_sort_red_high(){
+while(true){
+   if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+      //intake into basket for 1 sec, then stop
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
+    }
+    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(forward);
+      RollerFrontBottom.spin(forward);
+    }
+  wait(10,msec);
+  Brain.Screen.clearScreen();
+}
+return 0;
+}
+
+int color_sort_blue_high(){
+while(true){
+   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+      RollerBackTop.setVelocity(100,percent);
+      RollerFrontBottom.spin(forward);
+      RollerBackTop.spin(forward);
+      FlexWheelAdjuster.spin(reverse);
+      wait(1,seconds);
+      RollerFrontBottom.stop(coast);
+      RollerBackTop.stop(coast);
+      FlexWheelAdjuster.stop(coast);
+    }
+  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      FlexWheelAdjuster.spin(forward);
+      RollerFrontTop.spin(forward);
+      RollerFrontBottom.spin(forward);
+  }
   wait(10,msec);
 }
 return 1;
