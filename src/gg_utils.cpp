@@ -76,7 +76,7 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
 int color_sort_red(){
 while(true){
   intake_block_in(0);
-  wait(100,msec);
+  wait(10,msec);
   Brain.Screen.clearScreen();
 }
 return 0;
