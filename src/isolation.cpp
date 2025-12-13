@@ -23,7 +23,7 @@ void isolation_red(){
     chassis.turn_to_angle(88);
     chassis.drive_distance(16, chassis.get_absolute_heading(), 1000);
     score_in_high();
-    wait(2,seconds);
+    wait(4,seconds);
     intake_stop();
     chassis.drive_distance(-16);
     chassis.turn_to_angle(135);
