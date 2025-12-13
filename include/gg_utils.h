@@ -34,10 +34,11 @@ void unloader_up();
 void unloader_down();
 void move_in_square();
 
-int color_sort_red();
-void start_color_sort_red();
-int color_sort_blue();
-void start_color_sort_blue();
+int color_sort_red_mid();
+int color_sort_blue_mid();
+int color_sort_red_high();
+int color_sort_blue_high();
+
 
 void grab_from_stack(int color);
 void unload_from_loader();

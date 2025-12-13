@@ -124,10 +124,11 @@ while(true){
    if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
       //intake into basket for 1 sec, then stop
       RollerBackTop.setVelocity(100,percent);
+      RollerFrontTop.setVelocity(100,percent);
+      RollerFrontBottom.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
       RollerBackTop.spin(forward);
       FlexWheelAdjuster.spin(reverse);
-      wait(1,seconds);
       RollerFrontBottom.stop(coast);
       RollerBackTop.stop(coast);
       FlexWheelAdjuster.stop(coast);
@@ -137,7 +138,7 @@ while(true){
       RollerFrontTop.spin(forward);
       RollerFrontBottom.spin(forward);
     }
-  wait(10,msec);
+  wait(5,msec);
   Brain.Screen.clearScreen();
 }
 return 0;
@@ -165,14 +166,11 @@ while(true){
 return 1;
 }
 
-  void grab_from_stack(int color) {
-    vex:: task color_sort_task = task(color_sort_red);
-  // chassis.drive_distance(48,chassis.get_absolute_heading(),5,5);
-  //  color_sort_task.stop();
+
     
 
 
-  }
+
 //--------------------------------------------------------------------------------------------------
 //Scoring functions:
 //--------------------------------------------------------------------------------------------------
@@ -287,14 +285,6 @@ void unloader_down(){
 
 void unloader_up(){
   UnloadPiston.set(false);
-}
-
-void start_color_sort_red(){
-  vex::task colorSort = vex::task(color_sort_red);
-}
-
-void start_color_sort_blue(){
-  vex::task colorSort = vex::task(color_sort_blue);
 }
 
 //--------------------------------------------------------------------------------------------------

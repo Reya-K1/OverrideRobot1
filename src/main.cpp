@@ -61,9 +61,9 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex::task colorSort = vex::task(color_sort_red);
- 
-  chassis.drive_distance(40,chassis.get_absolute_heading(),4,4);
+  // vex::task colorSort = vex::task(color_sort_red_high);
+  //chassis.turn_to_angle(180);
+  isolation_red();
  }
 
 void usercontrol(void) {
