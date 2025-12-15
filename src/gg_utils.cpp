@@ -32,7 +32,7 @@ void intake_block_in(){
 void intake_block_in(int color){ //if vision sensor is near an object and is blue object
   //1 = blue, 0 = red
   if(color == 1){
-    if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+    if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
       RollerBackTop.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
       RollerBackTop.spin(forward);
@@ -50,7 +50,7 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
   }
 
   if(color == 0){ //if vision sensor is near an object and is red object
-    if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
       //intake into basket for 1 sec, then stop
       RollerBackTop.setVelocity(100,percent);
       RollerFrontBottom.spin(forward);
@@ -75,7 +75,7 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
 
 int color_sort_red_mid(){
 while(true){
-   if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -95,7 +95,7 @@ return 0;
 
 int color_sort_blue_mid(){
 while(true){
-  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+  if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -114,7 +114,7 @@ return 1;
 
 int color_sort_red_high(){
 while(true){
-   if ((VisionSensor.isNearObject() && (VisionSensor.hue() > 350 || VisionSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
@@ -135,7 +135,7 @@ return 0;
 
 int color_sort_blue_high(){
 while(true){
-   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+   if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);

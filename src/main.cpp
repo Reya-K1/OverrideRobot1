@@ -61,8 +61,9 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  unloader_down();
-  vex::task colorSort = vex::task(color_sort_red_high);
+  // unloader_down();
+  // vex::task colorSort = vex::task(color_sort_red_high);
+
   //chassis.turn_to_angle(180);
   //isolation_red();
  }
@@ -82,6 +83,8 @@ void usercontrol(void) {
     Controller.ButtonB.pressed(unloader_up);
     chassis.control_tank();
     wait(20, msec); 
+
+    test_HighAIVisionSensor();
   }
 }
 

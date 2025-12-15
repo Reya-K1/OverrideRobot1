@@ -26,7 +26,8 @@ digital_out UnloadPiston = digital_out(Brain.ThreeWirePort.H);
 
 //Sensors
 gps GPSSensor = gps(PORT21, 0.00, -7.00, inches, 180.00);
-optical VisionSensor = optical(PORT11);
+optical LowOpticalSensor = optical(PORT11);
+aivision HighAIVisionSensor = aivision(PORT6, aivision::ALL_AIOBJS);
 
 void vexcodeInit( void ) {
   RollerFrontBottom.setVelocity(90, percent);

@@ -28,6 +28,7 @@
 #include "gg_utils.h"
 #include "skills.h"
 #include "isolation.h"
+#include "test.h"
 
 #define waitUntil(condition)                                                   \
   do {                                                                         \

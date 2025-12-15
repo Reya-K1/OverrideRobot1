@@ -21,8 +21,8 @@ extern motor FlexWheelAdjuster;
 extern digital_out UnloadPiston;
 
 //Sensors
-extern aivision AISensor;
+extern aivision HighAIVisionSensor;
 extern gps GPSSensor;
-extern optical VisionSensor;
+extern optical LowOpticalSensor;
 
 void  vexcodeInit(void);
