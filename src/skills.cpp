@@ -28,16 +28,45 @@ void step_1() {
 }
 
 void step_2() {
-  chassis.drive_distance(-35);
-  unloader_up();
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(84);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(12);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
+chassis.drive_distance(-10);
+chassis.turn_to_angle(225);
+chassis.drive_distance(49);
+score_in_middle();
+wait(5,sec);
+//scores in middle goal
+
+
+chassis.drive_distance(-15);
+chassis.turn_to_angle(180);
+chassis.drive_distance(72);
+chassis.turn_to_angle(90);
+chassis.drive_distance(24);
+chassis.turn_to_angle(0);
+chassis.drive_distance(20);
+score_in_high;
+wait(5, sec);
+//scores in high goal
+
+chassis.drive_distance(-10);
+chassis.turn_to_angle(-90);
+chassis.drive_distance(48);
+chassis.turn_to_angle(0);
+chassis.drive_distance(-20);
+//bot is parked
+
+
+
+  //ORIGINAL PATH
+  // chassis.drive_distance(-35);
+  // unloader_up();
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(10);
+  // chassis.turn_to_angle(180);
+  // chassis.drive_distance(84);
+  // chassis.turn_to_angle(270);
+  // chassis.drive_distance(12);
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(10);
   // unload_from_loader();
   // in front of the third loader
   // wait(3, sec);
@@ -47,26 +76,28 @@ void step_2() {
 }
 
 void step_3() {
-  chassis.turn_to_angle(-45);
-  chassis.drive_distance(60);
-  //in front of the low goal
-  score_in_low();
-  wait(3, sec);
 
-  chassis.drive_distance(-15);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(75);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(5);
-  score_in_high;
-  //scores in high goal
-  wait (1, sec);
+  //ORIGINAL PATH
+  // chassis.turn_to_angle(-45);
+  // chassis.drive_distance(60);
+  // //in front of the low goal
+  // score_in_low();
+  // wait(3, sec);
 
-  chassis.drive_distance(-10);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(48);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(-30);
+  // chassis.drive_distance(-15);
+  // chassis.turn_to_angle(270);
+  // chassis.drive_distance(75);
+  // chassis.turn_to_angle(0);
+  // chassis.drive_distance(5);
+  // score_in_high;
+  // //scores in high goal
+  // wait (1, sec);
+
+  // chassis.drive_distance(-10);
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(48);
+  // chassis.turn_to_angle(0);
+  // chassis.drive_distance(-30);
 
 }
 
