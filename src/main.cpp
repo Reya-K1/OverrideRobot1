@@ -62,6 +62,7 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   step_1();
+  step_2();
   //chassis.turn_to_angle(180);
   //isolation_red();
  }

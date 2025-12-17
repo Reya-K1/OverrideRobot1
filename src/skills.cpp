@@ -28,9 +28,9 @@ void step_1() {
 }
 
 void step_2() {
-chassis.drive_distance(-10);
+chassis.drive_distance(-8);
 chassis.turn_to_angle(225);
-chassis.drive_distance(49);
+chassis.drive_distance(45);
 score_in_middle();
 wait(5,sec);
 //scores in middle goal
@@ -40,7 +40,7 @@ chassis.drive_distance(-15);
 chassis.turn_to_angle(180);
 chassis.drive_distance(72);
 chassis.turn_to_angle(90);
-chassis.drive_distance(24);
+chassis.drive_distance(26);
 chassis.turn_to_angle(0);
 chassis.drive_distance(20);
 score_in_high;
@@ -51,7 +51,7 @@ chassis.drive_distance(-10);
 chassis.turn_to_angle(-90);
 chassis.drive_distance(48);
 chassis.turn_to_angle(0);
-chassis.drive_distance(-20);
+chassis.drive_distance(-30);
 //bot is parked
 
 
