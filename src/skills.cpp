@@ -5,22 +5,22 @@ extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
 void step_1() {
-  chassis.drive_distance(-28);
+  chassis.drive_distance(-26);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(48);
+  chassis.drive_distance(49);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(13);
+  chassis.drive_distance(14);
   unload_from_loader();
   //in front of the first loader
   //wait(3, sec);
   //finished unloading from first loader
 
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-11);
   unloader_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(93);
+  chassis.drive_distance(92);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(9);
+  chassis.drive_distance(10);
   unload_from_loader();
   //in front of the second loader
   //wait(3, sec);
@@ -30,17 +30,16 @@ void step_1() {
 void step_2() {
 chassis.drive_distance(-8);
 chassis.turn_to_angle(225);
-chassis.drive_distance(45);
+chassis.drive_distance(50);
 score_in_middle();
 wait(5,sec);
 //scores in middle goal
 
-
-chassis.drive_distance(-15);
+chassis.drive_distance(-20);
 chassis.turn_to_angle(180);
 chassis.drive_distance(72);
 chassis.turn_to_angle(90);
-chassis.drive_distance(26);
+chassis.drive_distance(20);
 chassis.turn_to_angle(0);
 chassis.drive_distance(20);
 score_in_high;
