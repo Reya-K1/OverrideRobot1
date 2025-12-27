@@ -11,7 +11,6 @@ enum gameElementsPushBack {
 };
 
 void test_HighAIVisionSensor() {
- 
     if (HighAIVisionSensor.installed()) {
         Brain.Screen.clearScreen();
         Brain.Screen.print("Installed!");
@@ -42,12 +41,8 @@ void test_HighAIVisionSensor() {
             */
         }
         wait(0.5, seconds);
-    }  
-
-
-
+    } 
 }
-
 
 void test_LowOpticalSensor() {
     LowOpticalSensor.setLightPower(50, percent);
@@ -61,6 +56,5 @@ void test_LowOpticalSensor() {
     Brain.Screen.printAt(5,80, "isNearObject: %d", LowOpticalSensor.isNearObject());
     optical::rgbc data = LowOpticalSensor.getRgb(false);
     Brain.Screen.printAt(5,100, "getRgb: %f, %f, %f", data.red, data.green, data.blue);
-
 }
 
