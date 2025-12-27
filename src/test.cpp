@@ -23,7 +23,7 @@ void test_HighAIVisionSensor() {
         
         if (HighAIVisionSensor.objectCount > 0) {
             for (int i = 0; i < HighAIVisionSensor.objectCount; ++i) {
-                Brain.Screen.printAt(6,40, HighAIVisionSensor.objects[i].id);
+             //   Brain.Screen.printAt(6,40, HighAIVisionSensor.objects[i].id);
             }
             /*
             if (HighAIVisionSensor.objects[0].id == blueBlock) {
@@ -47,3 +47,20 @@ void test_HighAIVisionSensor() {
 
 
 }
+
+
+void test_LowOpticalSensor() {
+    LowOpticalSensor.setLightPower(50, percent);
+    LowOpticalSensor.setLight(ledState::on);
+
+    Brain.Screen.clearScreen();
+
+    Brain.Screen.printAt(5,20, "Installed: %d, hue: %f", LowOpticalSensor.installed(), LowOpticalSensor.hue());
+    Brain.Screen.printAt(5,40, "brightness: %f", LowOpticalSensor.brightness());
+    Brain.Screen.printAt(5,60, "color.hue: %f", LowOpticalSensor.color().hue());
+    Brain.Screen.printAt(5,80, "isNearObject: %d", LowOpticalSensor.isNearObject());
+    optical::rgbc data = LowOpticalSensor.getRgb(false);
+    Brain.Screen.printAt(5,100, "getRgb: %f, %f, %f", data.red, data.green, data.blue);
+
+}
+
