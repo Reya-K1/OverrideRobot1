@@ -222,12 +222,12 @@ void go_to_BL_loader(){
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-2),270);
+  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-0.5),270);
 }
 
 void go_to_RL_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-1,270);
+  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
 }
 
 void go_to_BR_loader(){
@@ -305,7 +305,7 @@ void unloader_up(){
  */
 void unload_from_loader() {
   unloader_down();
-  intake_block_in();
+  //intake_block_in();
   //drive into the loader
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
   chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1000);
@@ -320,6 +320,25 @@ void unload_from_loader() {
   chassis.drive_distance(-10);
   unloader_up();
 }
+
+void unload_from_loader_skills() {
+  unloader_down();
+  //intake_block_in();
+  //drive into the loader
+  //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
+  chassis.drive_distance(25,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1000);
+   //reduce delay timer to 0 to move on  //now in front of the loader
+  //shake the blocks so that they all get intaked
+  for (int i = 0; i < 3; i++) {
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+    chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
+    wait(0.75, seconds);
+  }
+  //move back from the loader
+  chassis.drive_distance(-10);
+  unloader_up();
+}
+
 void score_on_long_goal(){
 }
 void score_on_central_top_goal(){

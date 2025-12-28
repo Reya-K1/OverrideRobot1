@@ -5,14 +5,16 @@ extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
 void step_1() {
-  chassis.drive_distance(-25);
-  chassis.set_coordinates(-38,0,270);
+  // chassis.drive_distance(-25);
+  // chassis.turn_to_angle(0);
+  chassis.set_coordinates(-41,0,270);
+  wait(0.1,seconds);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(47);
-  chassis.turn_to_angle(270);
+  chassis.drive_distance(40);
   go_to_RR_loader();
-  unload_from_loader();
-  kalman_test();
+  //vex::task colorSort1 = vex::task(color_sort_red_high);
+  intake_block_in();
+  unload_from_loader_skills();
   //in front of the first loader
   //wait(3, sec);
   //finished unloading from first loader
@@ -22,7 +24,8 @@ void step_1() {
   chassis.drive_distance(94);
   chassis.turn_to_angle(270);
   go_to_RL_loader();
-  unload_from_loader();
+  unload_from_loader_skills();
+  //colorSort1.stop();
   //in front of the second loader
   //wait(3, sec);
     //finished unloading from second loader
@@ -35,6 +38,7 @@ void step_2() {
   chassis.drive_distance(10);
   chassis.turn_to_angle(180);
   chassis.drive_distance(84);
+  wait(40,sec);
   chassis.turn_to_angle(270);
   chassis.drive_distance(12);
   chassis.turn_to_angle(90);
@@ -53,7 +57,6 @@ void step_3() {
   //in front of the low goal
   score_in_low();
   wait(3, sec);
-
   chassis.drive_distance(-15);
   chassis.turn_to_angle(270);
   chassis.drive_distance(75);
@@ -62,13 +65,11 @@ void step_3() {
   score_in_high;
   //scores in high goal
   wait (1, sec);
-
   chassis.drive_distance(-10);
   chassis.turn_to_angle(90);
   chassis.drive_distance(48);
   chassis.turn_to_angle(0);
   chassis.drive_distance(-30);
-
 }
 
 

@@ -42,3 +42,4 @@ int color_sort_blue_high();
 
 void grab_from_stack(int color);
 void unload_from_loader();
+void unload_from_loader_skills();

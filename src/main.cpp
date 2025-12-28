@@ -48,7 +48,7 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
-  kalman_test();
+  step_2();
  }
 
 void usercontrol(void) {
