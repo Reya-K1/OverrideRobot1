@@ -1,4 +1,8 @@
 #include "vex.h"
+const float MAP_LOADER_Y_ABS = 48;
+const float MAP_HG_Y_ABS = 48;
+const float MAP_LOADER_x_ABS = 43;
+const float MAP_HG_X_ABS = 36;
 
 //Sets constants to be more effective for odom movements.
 void odom_constants(){
@@ -192,73 +196,93 @@ void eject_block(){
 }
 
 //Go to location functions 
-void park_in_red(){
+void go_to_pos(float x, float y, float heading){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading);
+}
 
+void park_in_red(){
+  odom_constants();
+  go_to_pos(-40,0,90);
+  chassis.drive_distance(-30);
 }
 
 void park_in_blue(){
-
+  odom_constants();
+  go_to_pos(40,0,90);
+  chassis.drive_distance(-30);
 }
 
+//subtract 1 from abs val because loaders are closer to the center than they should be
 void go_to_BL_loader(){
-  
+  odom_constants();
+  go_to_pos(MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-1),90);
 }
 
 void go_to_RR_loader(){
-  
+  odom_constants();
+  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-2),270);
 }
 
 void go_to_RL_loader(){
-  
+  odom_constants();
+  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-1,270);
 }
 
 void go_to_BR_loader(){
- 
-  
+  odom_constants();
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-1,90);
 }
 
 void go_to_BR_high_goal(){
-
-
+  odom_constants();
+  go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
+  chassis.drive_distance(2);
 }
 
 void go_to_BL_high_goal(){
-  
+  odom_constants();
+  go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
+  chassis.drive_distance(2);
 }
 
 void go_to_RR_high_goal(){
-  
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
+  chassis.drive_distance(2);
 }
 
 void go_to_RL_high_goal(){
-  
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
+  chassis.drive_distance(2);
 }
+
 void go_to_red_mid_goal(){
   odom_constants();
-  chassis.drive_to_point(-18,-24);
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(14); 
+  go_to_pos(-24,24,135);
+  chassis.drive_distance(13);
 }
 
 void go_to_blue_mid_goal(){
   odom_constants();
-  chassis.drive_to_point(18,24);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(14);
+  go_to_pos(24,-24,315);
+  chassis.drive_distance(13);
 }
 
 void go_to_red_low_goal(){
   odom_constants();
-  chassis.drive_to_point(-24, 24);
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(12); 
+  go_to_pos(-24,-24,45);
+  chassis.drive_distance(13); //tested 
 }
+
 void go_to_blue_low_goal(){
   odom_constants();
-  chassis.drive_to_point(24,-24);
-  chassis.turn_to_angle(315);
-  chassis.drive_distance(12); 
+  go_to_pos(24,24,225);
+  chassis.drive_distance(13);
 }
+
 
 void unloader_down(){
   UnloadPiston.set(true);

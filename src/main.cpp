@@ -48,9 +48,7 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
-  step_2();
-  //chassis.turn_to_angle(180);
-  //isolation_red();
+  kalman_test();
  }
 
 void usercontrol(void) {
