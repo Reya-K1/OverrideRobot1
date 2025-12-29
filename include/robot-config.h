@@ -24,5 +24,8 @@ extern digital_out UnloadPiston;
 extern aivision HighAIVisionSensor;
 extern gps GPSSensor;
 extern optical LowOpticalSensor;
+extern distance FrontDistance;
+extern distance LeftDistance;
+extern distance RightDistance;
 
 void  vexcodeInit(void);

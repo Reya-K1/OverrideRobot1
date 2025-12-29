@@ -48,12 +48,12 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
-  step_2();
  }
 
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
+    set_robot_dist_pos();
     Controller.ButtonLeft.pressed(intake_block_in);
     Controller.ButtonLeft.released(intake_stop);
     Controller.ButtonRight.pressed(score_in_middle);

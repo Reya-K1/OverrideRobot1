@@ -5,26 +5,36 @@ extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
 void step_1() {
-  // chassis.drive_distance(-25);
-  // chassis.turn_to_angle(0);
-  chassis.set_coordinates(-41,0,270);
-  wait(0.1,seconds);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(40);
+  float startAngle = 270;
+  chassis.set_heading(startAngle);
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(startAngle);
+  chassis.set_coordinates(-44,0,startAngle);
+  set_robot_dist_pos();
+  wait(10,seconds);
+  chassis.turn_to_angle(startAngle-90);
+  chassis.drive_distance(35);
+  chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
+  chassis.drive_distance(-3);
   go_to_RR_loader();
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
-  unload_from_loader_skills();
+  unload_from_loader();
   //in front of the first loader
   //wait(3, sec);
   //finished unloading from first loader
+  set_robot_dist_pos();
+  wait(0.1,sec);
   chassis.drive_distance(-6);
   unloader_up();
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(94);
-  chassis.turn_to_angle(270);
+  chassis.turn_to_angle(startAngle+90);
+  // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
+  //wait(0.1, seconds);
+  chassis.drive_distance(85);
+  chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
+  chassis.drive_distance(-3);
   go_to_RL_loader();
-  unload_from_loader_skills();
+  unload_from_loader();
   //colorSort1.stop();
   //in front of the second loader
   //wait(3, sec);
@@ -32,14 +42,17 @@ void step_1() {
 }
 
 void step_2() {
-  chassis.drive_distance(-35);
+  float startAngle = 270; //same as step 1
+  chassis.drive_distance(-10);
   unloader_up();
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(startAngle + 90);
+  // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
+  //wait(0.1, seconds);
+  chassis.drive_distance(12);
+  chassis.turn_to_angle(startAngle -180);
   chassis.drive_distance(84);
   wait(40,sec);
-  chassis.turn_to_angle(270);
+  chassis.turn_to_angle(startAngle);
   chassis.drive_distance(12);
   chassis.turn_to_angle(90);
   chassis.drive_distance(10);

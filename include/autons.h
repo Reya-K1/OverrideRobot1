@@ -7,5 +7,5 @@ extern Drive chassis;
 void default_constants();
 
 void AITest();
-void kalman_test();
+void distance_test();
 
