@@ -11,11 +11,12 @@ void step_1() {
   chassis.turn_to_angle(startAngle);
   chassis.set_coordinates(-44,0,startAngle);
   set_robot_dist_pos();
-  wait(10,seconds);
+  wait(0.1,seconds);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(35);
   chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-3);
+  unloader_down();
   go_to_RR_loader();
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
@@ -33,6 +34,7 @@ void step_1() {
   chassis.drive_distance(85);
   chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-3);
+  unloader_down();
   go_to_RL_loader();
   unload_from_loader();
   //colorSort1.stop();

@@ -1,7 +1,7 @@
 #include "vex.h"
 const float MAP_LOADER_Y_ABS = 48;
 const float MAP_HG_Y_ABS = 48;
-const float MAP_LOADER_x_ABS = 43;
+const float MAP_LOADER_x_ABS = 45;
 const float MAP_HG_X_ABS = 36;
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 6.8;
