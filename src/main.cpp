@@ -48,7 +48,7 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
- }
+}
 
 void usercontrol(void) {
   // User control code here, inside the loop
