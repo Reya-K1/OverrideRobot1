@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "Skills",
+		"name": "odomSkills",
 		"slot": 2,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",

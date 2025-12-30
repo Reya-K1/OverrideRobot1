@@ -3,6 +3,7 @@
 using namespace vex;
 competition Competition;
 
+ai::jetson  jetson_comms;
 //JAR-Template Config
 
 Drive chassis(
@@ -45,31 +46,14 @@ PORT3,     -PORT4,
 5.5
 );
 
-int current_auton_selection = 0;
-bool auto_started = false;
-
-void pre_auton() {
-  // Initializing Robot Configuration. DO NOT REMOVE!
-  vexcodeInit();
-  default_constants();
-  
-  while(!auto_started){
-    //Print battery values, etc. here
-    task::sleep(10);
-  }
-}
-
 void autonomous(void) {
-  auto_started = true;
   step_1();
-  step_2();
-  //chassis.turn_to_angle(180);
-  //isolation_red();
- }
+}
 
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
+    set_robot_dist_pos();
     Controller.ButtonLeft.pressed(intake_block_in);
     Controller.ButtonLeft.released(intake_stop);
     Controller.ButtonRight.pressed(score_in_middle);
@@ -85,11 +69,59 @@ void usercontrol(void) {
   }
 }
 
+
+/*----------------------------------------------------------------------------*/
+// Create a robot_link on PORT1 using the unique name robot_32456_1
+// The unique name should probably incorporate the team number
+// and be at least 12 characters so as to generate a good hash
+//
+// The Demo is symetrical, we send the same data and display the same status on both
+// manager and worker robots
+// Comment out the following definition to build for the worker robot
+#define  MANAGER_ROBOT    1
+
+#if defined(MANAGER_ROBOT)
+#pragma message("building for the manager")
+ai::robot_link       link( PORT15, "robot_32456_1", linkType::manager );
+#else
+#pragma message("building for the worker")
+ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
+#endif
+
+
 int main() {
+  
+  // local storage for latest data from the Jetson Nano
+  static AI_RECORD local_map;
+
+  // Run at about 15Hz
+  int32_t loop_time = 33;
+
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
-  pre_auton();
-  while (true) {
-    wait(100, msec);
+  
+  
+  this_thread::sleep_for(loop_time);
+
+  // set default constants here
+  vexcodeInit();
+  default_constants();
+
+ while(1) {
+      // get last map data
+      //jetson_comms.get_data( &local_map );
+      Brain.Screen.clearScreen();
+      wait(1,sec);
+      // set our location to be sent to partner robot
+      link.set_remote_location( local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
+ 
+      //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
+
+      // request new data    
+      // NOTE: This request should only happen in a single task.    
+      jetson_comms.request_map();
+
+      // Allow other tasks to run
+      this_thread::sleep_for(loop_time);
   }
 }
