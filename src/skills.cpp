@@ -38,6 +38,7 @@ void step_1() {
   chassis.drive_distance(-5);
   go_to_RL_loader();
   unload_from_loader();
+  go_to_pos(-48,48,270);
   //colorSort1.stop();
   //in front of the second loader
   //finished unloading from second loader
@@ -52,7 +53,6 @@ void step_2() {
   go_to_red_mid_goal();
   colorsorts2.stop();
   intake_stop();
-  wait(0.5, sec);
   score_in_middle();
   wait(3.5, sec);
   intake_stop();
@@ -66,9 +66,10 @@ void step_2() {
   colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(3, sec);
+  wait(5, sec);
   chassis.drive_distance(-20);
-  score_in_low();
+  score_in_low(); //bullseye
+  park_in_blue();
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
 }
