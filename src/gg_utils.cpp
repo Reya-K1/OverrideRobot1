@@ -217,7 +217,7 @@ void park_in_red(){
 
 void park_in_blue(){
   odom_constants();
-  go_to_pos(40,0,90);
+  go_to_pos(40,0,270);
   chassis.drive_distance(-30);
 }
 
