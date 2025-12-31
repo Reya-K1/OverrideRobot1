@@ -281,13 +281,13 @@ void go_to_blue_mid_goal(){
 void go_to_red_low_goal(){
   odom_constants();
   go_to_pos(-24,-24,45);
-  chassis.drive_distance(14); //tested 
+  chassis.drive_distance(16); //tested 
 }
 
 void go_to_blue_low_goal(){
   odom_constants();
   go_to_pos(24,24,225);
-  chassis.drive_distance(14); // used to be 13
+  chassis.drive_distance(16); // used to be 13
 }
 
 
@@ -315,7 +315,7 @@ void unload_from_loader() {
   //intake_block_in();
   //drive into the loader
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),11,11,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),8,8,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
    //reduce delay timer to 0 to move on  //now in front of the loader
   //shake the blocks so that they all get intaked
   for (int i = 0; i < 3; i++) {
@@ -443,7 +443,6 @@ void set_robot_dist_pos() {
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-3 && sumY / countY < chassis.get_Y_position()+3) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
-    Brain.Screen.clearScreen();
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
@@ -452,6 +451,7 @@ void set_robot_dist_pos() {
     Brain.Screen.printAt(5,120, "count x: %f", countX);
     Brain.Screen.printAt(5,140, "count y: %f", countY);
     Brain.Screen.printAt(5,160, "Cardinal: %f", cardinal);
+    wait(0.1,sec);
 }
 
 

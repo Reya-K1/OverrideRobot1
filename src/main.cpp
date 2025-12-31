@@ -48,6 +48,7 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
+  step_2();
 }
 
 void usercontrol(void) {
@@ -110,7 +111,7 @@ int main() {
  while(1) {
       // get last map data
       //jetson_comms.get_data( &local_map );
-      Brain.Screen.clearScreen();
+      // Brain.Screen.clearScreen();
       wait(1,sec);
       // set our location to be sent to partner robot
       link.set_remote_location( local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );

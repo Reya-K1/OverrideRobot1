@@ -12,7 +12,6 @@ void step_1() {
   chassis.turn_to_angle(startAngle);
   chassis.set_coordinates(-44,0,startAngle);
   set_robot_dist_pos();
-  wait(0.1,seconds);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(38);
   chassis.drive_distance(-3);
@@ -28,24 +27,23 @@ void step_1() {
   unloader_up();
   chassis.turn_to_angle(startAngle+90);
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
-  //wait(0.1, seconds);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
-  score_in_low(); //knock off single block stack
-  //set_robot_dist_pos();
   wait(0.1,sec);
-  chassis.drive_distance(20);
-  chassis.drive_distance(-5);
+  chassis.drive_distance(25);
+  chassis.drive_distance(-12);
+  set_robot_dist_pos();
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(8); //near the second loader  
   go_to_RL_loader(); //in front of the second loader
   unload_from_loader(); //finished unloading from second loader
-  chassis.drive_distance(-10);
   unloader_up();
-  set_robot_dist_pos();
+  set_robot_dist_pos(); //shd be at (-48, 48)
 }
 
 void step_2() {
   //chassis.set_coordinates(-48,48,270);
   float startAngle = 270; //same as step 1
-  unloader_up();
+  chassis.turn_to_angle(45);
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
   go_to_red_mid_goal();
   colorsorts2.stop();
@@ -55,7 +53,7 @@ void step_2() {
   intake_stop();
   chassis.drive_distance(-10);
   chassis.turn_to_angle(90);
-  colorsorts2.resume();
+  colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(50);
   set_robot_dist_pos(); //gets new distance
   chassis.drive_distance(-10);
@@ -66,40 +64,7 @@ void step_2() {
   wait(5, sec);
   chassis.drive_distance(-20);
   score_in_low(); //bullseye
-  park_in_blue();
+  park_in_blue(); //park in blue zone
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
-}
-
-void step_3() {
-  chassis.turn_to_angle(-45);
-  chassis.drive_distance(60);
-  //in front of the low goal
-  score_in_low();
-  wait(3, sec);
-  chassis.drive_distance(-15);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(75);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(5);
-  score_in_high;
-  //scores in high goal
-  wait (1, sec);
-  chassis.drive_distance(-10);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(48);
-//   chassis.turn_to_angle(30); 
-//   unloader_down();
-//   chassis.drive_distance(10);
-//   //now in front of the loader
-//   wait(5,sec);
-//   chassis.drive_distance(-20);
-//   unloader_up();
-//   chassis.turn_to_angle(90);
-//   chassis.drive_distance(-72);
-//   chassis.turn_to_angle(180);
-//   unloader_down();
-//   chassis.drive_distance(24);
-//   wait(5,sec);
-//   //done unloading both
 }
