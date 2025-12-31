@@ -48,6 +48,8 @@ PORT3,     -PORT4,
 
 void autonomous(void) {
   step_1();
+  step_2();
+  step_3();
 }
 
 void usercontrol(void) {

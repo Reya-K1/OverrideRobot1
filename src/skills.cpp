@@ -15,6 +15,7 @@ void step_1() {
   wait(0.1,seconds);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(35);
+  score_in_low();
   chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-3);
   go_to_RR_loader();
@@ -26,21 +27,18 @@ void step_1() {
   //finished unloading from first loader
   chassis.drive_distance(-6);
   unloader_up();
-  chassis.turn_to_angle(startAngle+135);
-  chassis.drive_distance(10);
-  chassis.drive_distance(10,chassis.get_absolute_heading(),5,6);
-  chassis.drive_distance(-25);
   chassis.turn_to_angle(startAngle+90);
-  set_robot_dist_pos();
-  wait(0.1,sec);
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
-  chassis.drive_distance(80);
-  go_to_RL_loader();
+  chassis.drive_distance(82);
+  set_robot_dist_pos();
+  wait(0.1,sec);
+  chassis.drive_distance(20);
+  chassis.drive_distance(-5);
+  go_to_RL_loader(); 
   unload_from_loader();
   //colorSort1.stop();
   //in front of the second loader
-  //wait(3, sec);
   //finished unloading from second loader
 }
 
