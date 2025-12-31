@@ -37,13 +37,13 @@ void step_1() {
   chassis.drive_distance(-5);
   go_to_RL_loader(); //in front of the second loader
   unload_from_loader(); //finished unloading from second loader
-  chassis.drive_distance(-2);
+  chassis.drive_distance(-10);
+  unloader_up();
   set_robot_dist_pos();
-  go_to_pos(-48,48,270);
 }
 
 void step_2() {
-  chassis.set_coordinates(-48,48,270);
+  //chassis.set_coordinates(-48,48,270);
   float startAngle = 270; //same as step 1
   unloader_up();
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
