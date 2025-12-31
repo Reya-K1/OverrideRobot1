@@ -31,11 +31,12 @@ void step_1() {
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
   chassis.drive_distance(82);
+  score_in_low();
   set_robot_dist_pos();
   wait(0.1,sec);
   chassis.drive_distance(20);
   chassis.drive_distance(-5);
-  go_to_RL_loader(); 
+  go_to_RL_loader();
   unload_from_loader();
   //colorSort1.stop();
   //in front of the second loader
@@ -43,26 +44,33 @@ void step_1() {
 }
 
 void step_2() {
+  chassis.set_coordinates(-48,48,270);
   float startAngle = 270; //same as step 1
-  chassis.drive_distance(-10);
+  //chassis.drive_distance(-8);
   unloader_up();
-  chassis.turn_to_angle(startAngle + 90);
+  vex::task colorsorts2 = vex::task(color_sort_blue_high);
+  go_to_red_mid_goal();
+  colorsorts2.stop();
+  intake_stop();
+  wait(0.5, sec);
+  score_in_middle();
+  wait(3.5, sec);
+  intake_stop();
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(90);
+  colorsorts2.resume();
+  chassis.drive_distance(50);
+  set_robot_dist_pos(); //gets new distance
+  chassis.drive_distance(-10);
+  go_to_blue_low_goal();
+  colorsorts2.stop();
+  intake_stop();
+  score_in_low();
+  wait(3, sec);
+  chassis.drive_distance(-20);
+  score_in_low();
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
-  chassis.drive_distance(12);
-  chassis.turn_to_angle(startAngle -180);
-  chassis.drive_distance(84);
-  wait(40,sec);
-  chassis.turn_to_angle(startAngle);
-  chassis.drive_distance(12);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
-  // unload_from_loader();
-  // in front of the third loader
-  // wait(3, sec);
-  // done unloading third loader
-  // chassis.drive_distance(-18);
-  // unloader_up();
 }
 
 void step_3() {
