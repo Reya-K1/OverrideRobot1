@@ -10,7 +10,7 @@ void step_1() {
   chassis.set_heading(startAngle);
   chassis.drive_distance(-22); //out of park
   chassis.turn_to_angle(startAngle);
-  chassis.set_coordinates(-44,0,startAngle);
+  chassis.set_coordinates(-44,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(38);
