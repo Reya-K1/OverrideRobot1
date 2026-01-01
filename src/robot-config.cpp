@@ -31,10 +31,12 @@ aivision HighAIVisionSensor = aivision(PORT6, aivision::ALL_AIOBJS);
 distance FrontDistance = distance(PORT7);
 distance LeftDistance = distance(PORT8);
 distance RightDistance = distance(PORT9);
+inertial InertialSensor = inertial(PORT3);
 
 void vexcodeInit( void ) {
   RollerFrontBottom.setVelocity(90, percent);
   RollerFrontTop.setVelocity(90, percent);
   RollerBackTop.setVelocity(90, percent);
   FlexWheelAdjuster.setVelocity(90, percent);
+  InertialSensor.calibrate();
 }

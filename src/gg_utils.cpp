@@ -218,7 +218,7 @@ void park_in_red(){
 void park_in_blue(){
   odom_constants();
   go_to_pos(40,0,270);
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-50);
 }
 
 //subtract 1 from abs val because loaders are closer to the center than they should be
@@ -321,24 +321,6 @@ void unload_from_loader() {
   for (int i = 0; i < 3; i++) {
     chassis.drive_distance(-4, chassis.get_absolute_heading(), 80);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 80);
-    wait(0.75, seconds);
-  }
-  //move back from the loader
-  chassis.drive_distance(-10);
-  unloader_up();
-}
-
-void unload_from_loader_skills() {
-  unloader_down();
-  //intake_block_in();
-  //drive into the loader
-  //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
-  chassis.drive_distance(25,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1000);
-   //reduce delay timer to 0 to move on  //now in front of the loader
-  //shake the blocks so that they all get intaked
-  for (int i = 0; i < 3; i++) {
-    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
-    chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
     wait(0.75, seconds);
   }
   //move back from the loader
@@ -451,9 +433,8 @@ void set_robot_dist_pos() {
     Brain.Screen.printAt(5,120, "count x: %f", countX);
     Brain.Screen.printAt(5,140, "count y: %f", countY);
     Brain.Screen.printAt(5,160, "Cardinal: %f", cardinal);
-    wait(0.1,sec);
+    wait(0.5,sec);
 }
-
 
 void score_on_long_goal(){
 }

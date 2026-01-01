@@ -17,6 +17,7 @@ void step_1() {
   chassis.drive_distance(-3);
   score_in_low(); //knock blocks away
   chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
+  set_robot_dist_pos();
   chassis.drive_distance(-3);
   go_to_RR_loader();   //in front of the first loader
   //vex::task colorSort1 = vex::task(color_sort_red_high);
@@ -29,11 +30,11 @@ void step_1() {
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
   wait(0.1,sec);
-  chassis.drive_distance(25);
-  chassis.drive_distance(-12);
+  chassis.drive_distance(21);
   set_robot_dist_pos();
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(8); //near the second loader  
+  chassis.drive_distance(-10);
+  //chassis.turn_to_angle(270);
+  //chassis.drive_distance(8); //near the second loader  
   go_to_RL_loader(); //in front of the second loader
   unload_from_loader(); //finished unloading from second loader
   unloader_up();
@@ -41,7 +42,7 @@ void step_1() {
 }
 
 void step_2() {
-  //chassis.set_coordinates(-48,48,270);
+  //chassis.set_coordinates(-48,48,270); //for testing only
   float startAngle = 270; //same as step 1
   chassis.turn_to_angle(45);
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
@@ -62,8 +63,12 @@ void step_2() {
   intake_stop();
   score_in_low();
   wait(5, sec);
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-18);
   score_in_low(); //bullseye
+  chassis.drive_distance(-2);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(24);
+  chassis.turn_to_angle(270);
   park_in_blue(); //park in blue zone
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
   //wait(0.1, seconds);
