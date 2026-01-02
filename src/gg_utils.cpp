@@ -268,25 +268,25 @@ void go_to_RL_high_goal(){
 
 void go_to_red_mid_goal(){
   odom_constants();
-  go_to_pos(-22,22,135);
+  go_to_pos(-24,24,135);
   chassis.drive_distance(12);
 }
 
 void go_to_blue_mid_goal(){
   odom_constants();
-  go_to_pos(22,-22,315);
+  go_to_pos(24,-24,315);
   chassis.drive_distance(12); //used to be 13, tweaked this 
 }
 
 void go_to_red_low_goal(){
   odom_constants();
-  go_to_pos(-22,-22,45);
+  go_to_pos(-24,-24,45);
   chassis.drive_distance(16); //tested 
 }
 
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(22,22,225);
+  go_to_pos(24,24,225);
   chassis.drive_distance(16); // used to be 13
 }
 
@@ -316,13 +316,11 @@ void unload_from_loader() {
   //drive into the loader
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
   chassis.drive_distance(20,chassis.get_absolute_heading(),8,8,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-   //reduce delay timer to 0 to move on  //now in front of the loader
-  //shake the blocks so that they all get intaked
-  for (int i = 0; i < 3; i++) {
-    chassis.drive_distance(-4, chassis.get_absolute_heading(), 80);
-    chassis.drive_distance(4, chassis.get_absolute_heading(), 80);
-    wait(0.75, seconds);
-  }
+  float currX = chassis.get_X_position();
+  float currY = chassis.get_X_position();
+  chassis.drive_with_voltage(4,4);
+  wait(3,seconds);
+  chassis.set_coordinates(currX, currY, chassis.get_absolute_heading());
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();
@@ -430,10 +428,10 @@ void set_robot_dist_pos() {
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    Brain.Screen.printAt(5,120, "count x: %f", countX);
-    Brain.Screen.printAt(5,140, "count y: %f", countY);
-    Brain.Screen.printAt(5,160, "Cardinal: %f", cardinal);
-    wait(0.5,sec);
+    Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
+    wait(10,sec);
 }
 
 void score_on_long_goal(){

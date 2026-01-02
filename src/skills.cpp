@@ -8,15 +8,15 @@ extern const float skills_drive_settle_time = 150;
 void step_1() {
   float startAngle = 270;
   chassis.set_heading(startAngle);
-  chassis.drive_distance(-22); //out of park
+  chassis.drive_distance(-30); //out of park
   chassis.turn_to_angle(startAngle);
-  chassis.set_coordinates(-44,0,chassis.get_absolute_heading());
+  chassis.set_coordinates(-35,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
+  chassis.drive_distance(8);
   chassis.turn_to_angle(startAngle-90);
-  chassis.drive_distance(38);
-  chassis.drive_distance(-3);
+  chassis.drive_distance(35);
   score_in_low(); //knock blocks away
-  chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(), 6,6);
   set_robot_dist_pos();
   chassis.drive_distance(-3);
   go_to_RR_loader();   //in front of the first loader
@@ -30,9 +30,9 @@ void step_1() {
   // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), 72-LeftDistance.objectDistance(inches), 270);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
   wait(0.1,sec);
-  chassis.drive_distance(21);
+  chassis.drive_distance(20);
   set_robot_dist_pos();
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-15);
   //chassis.turn_to_angle(270);
   //chassis.drive_distance(8); //near the second loader  
   go_to_RL_loader(); //in front of the second loader
