@@ -431,7 +431,7 @@ void set_robot_dist_pos() {
     Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
     Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
     Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
-    wait(10,sec);
+    wait(0.1,sec);
 }
 
 void score_on_long_goal(){
