@@ -62,7 +62,7 @@ void step_2() {
   colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(50);
   set_robot_dist_pos(); //gets new distance
-  wait(15,seconds);
+  //wait(15,seconds);
   chassis.drive_distance(-10);
   go_to_blue_low_goal();
   colorsorts2.stop();
