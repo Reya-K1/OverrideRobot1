@@ -532,7 +532,7 @@ void set_robot_dist_pos_loader() {
 void set_robot_dist_pos_goal() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 70.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = 68.0;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
