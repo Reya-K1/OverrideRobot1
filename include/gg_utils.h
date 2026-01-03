@@ -9,6 +9,7 @@ void tank_odom_test();
 void intake_block_in(int color);
 void intake_stop();
 void score_in_middle();
+void score_in_middle_slow();
 void score_in_high();
 void score_in_low();
 void intake_block_in();

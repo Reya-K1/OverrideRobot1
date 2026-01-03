@@ -174,6 +174,13 @@ void score_in_middle(){
   FlexWheelAdjuster.spin(forward);
 }
 
+void score_in_middle_slow(){
+  RollerFrontTop.spin(reverse,50,percent);
+  RollerFrontBottom.spin(forward, 50,percent);
+  RollerBackTop.spin(reverse, 50,percent);
+  FlexWheelAdjuster.spin(forward, 50,percent);
+}
+
 void score_in_low(){
   RollerFrontBottom.spin(reverse);
   RollerBackTop.spin(reverse);
@@ -270,7 +277,6 @@ void go_to_RL_high_goal(){
 void go_to_red_mid_goal(){
   odom_constants();
   go_to_pos(-24,24,135);
-  chassis.drive_distance(10.5);
 }
 
 void go_to_blue_mid_goal(){
