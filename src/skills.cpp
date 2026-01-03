@@ -61,8 +61,8 @@ void step_2() {
   chassis.turn_to_angle(90);
   colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(50);
-  set_robot_dist_pos(); //gets new distance
-  //wait(15,seconds);
+  chassis.turn_to_angle(90);
+  set_robot_dist_pos_goal(); //gets new distance
   chassis.drive_distance(-10);
   go_to_blue_low_goal();
   colorsorts2.stop();
@@ -71,11 +71,9 @@ void step_2() {
   wait(5, sec);
   chassis.drive_distance(-18);
   score_in_low(); //bullseye
-  chassis.drive_distance(-2);
+  chassis.drive_distance(-5);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(24);
+  chassis.drive_distance(30);
   chassis.turn_to_angle(270);
-  park_in_blue(); //park in blue zone
-  // chassis.set_coordinates(72-FrontDistance.objectDistance(inches), -72+LeftDistance.objectDistance(inches), 270);
-  //wait(0.1, seconds);
+  chassis.drive_with_voltage(-12,-12);
 }

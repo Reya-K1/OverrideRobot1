@@ -270,7 +270,7 @@ void go_to_RL_high_goal(){
 void go_to_red_mid_goal(){
   odom_constants();
   go_to_pos(-24,24,135);
-  chassis.drive_distance(11);
+  chassis.drive_distance(10.5);
 }
 
 void go_to_blue_mid_goal(){
@@ -435,7 +435,7 @@ void set_robot_dist_pos() {
 void set_robot_dist_pos_loader() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 90.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = 75.0;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -513,6 +513,103 @@ void set_robot_dist_pos_loader() {
     //if (countX > 0) chassis.odom.X_position = sumX / countX;
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
     if(countX > 0 && sumX / countX > chassis.get_X_position()-10 && sumX / countX < chassis.get_X_position()+10) {
+      chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
+    }
+    if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
+      chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
+    }
+    Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+    Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+    Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
+    Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
+    Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
+    Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
+    wait(0.1,sec);
+}
+
+void set_robot_dist_pos_goal() {
+    // --- CONSTANTS ---
+    const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
+    const double MAX_DIST = 70.0;        // Ignore readings beyond this (inches)
+    
+    // --- VARIABLES FOR AVERAGING ---
+    double sumX = 0, sumY = 0;
+    int countX = 0, countY = 0;
+
+    // 1. Get Robot Heading
+    double robotHeading = chassis.get_absolute_heading(); // 0-360 degrees
+
+    // 2. Define Sensors in a structure to loop through them easily
+    // {Raw Distance, Relative Angle (deg), Distance from Center to Sensor}
+    struct Sensor {
+        double rawDist;
+        double mountAngle;
+        double offsetDist;
+    };
+
+    Sensor sensors[] = {
+        {FrontDistance.objectDistance(inches),   0.0, FRONT_SENSOR_OFFSET}, // Front
+        {LeftDistance.objectDistance(inches),  -90.0, LEFT_SENSOR_OFFSET},  // Left points -90 relative to front
+        {RightDistance.objectDistance(inches),  90.0, RIGHT_SENSOR_OFFSET}  // Right points +90 relative to front
+    };
+    
+    // 3. Process Each Sensor
+    int cardinal;
+    for (Sensor s : sensors) {
+        // Skip invalid readings
+        if (s.rawDist <= 0 || s.rawDist > MAX_DIST) continue;
+
+        // A. Calculate Global Angle of this specific sensor
+        double globalAngle = normalizeAngle(robotHeading + s.mountAngle);
+
+        // B. Find which cardinal direction (0, 90, 180, 270) this sensor is closest to
+        // 0=North, 90=East, 180=South, 270=West
+        cardinal = (int)(round(globalAngle / 90.0) * 90) % 360;
+
+        // C. Calculate Tilt (Error) for accurate distance
+        // The difference between the actual angle and the perfect wall angle
+        double tiltDeg = globalAngle - cardinal; 
+        double tiltRad = toRadians(tiltDeg);
+
+        // D. Calculate Perpendicular Distance to the wall
+        double perpDist = s.rawDist * cos(tiltRad);
+        double totalDistFromCenter = perpDist + s.offsetDist;
+
+        // E. Update X or Y based on which wall we are hitting
+        switch (cardinal) {
+            case 0: // Facing NORTH Wall (+Y)
+                // We are below the wall, so subtract distance from wall's Y
+                sumY += (FIELD_RADIUS - totalDistFromCenter);
+                countY++;
+                break;
+
+            case 90: // Facing EAST Wall (+X)
+                // We are to the left of the wall
+                sumX += (FIELD_RADIUS - totalDistFromCenter);
+                countX++;
+                break;
+
+            case 180: // Facing SOUTH Wall (-Y)
+                // We are above the wall, so add distance to wall's Y
+                sumY += (-FIELD_RADIUS + totalDistFromCenter);
+                countY++;
+                break;
+
+            case 270: // Facing WEST Wall (-X)
+                // We are to the right of the wall
+                sumX += (-FIELD_RADIUS + totalDistFromCenter);
+                countX++;
+                break;
+        }
+    }
+
+    // 4. Apply Updates
+    // Only update if we got valid readings for that axis
+    //if (countX > 0) chassis.odom.X_position = sumX / countX;
+    //if (countY > 0) chassis.odom.Y_position = sumY / countY;
+    if(countX > 0 && sumX / countX > chassis.get_X_position()-5 && sumX / countX < chassis.get_X_position()+5) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {

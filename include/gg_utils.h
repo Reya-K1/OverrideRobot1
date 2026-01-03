@@ -45,3 +45,4 @@ void unload_from_loader();
 void unload_from_loader_skills();
 void set_robot_dist_pos();
 void set_robot_dist_pos_loader();
+void set_robot_dist_pos_goal();
