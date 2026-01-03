@@ -185,7 +185,7 @@ void score_in_low(){
   RollerFrontBottom.spin(reverse);
   RollerBackTop.spin(reverse);
   RollerFrontTop.spin(reverse);
-  FlexWheelAdjuster.spin(forward);
+  FlexWheelAdjuster.spin(forward, 80,percent);
 }
 
 void score_in_high(){
@@ -294,7 +294,7 @@ void go_to_red_low_goal(){
 
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(20,24,225); //used to be (24,24), but it was going too right
+  go_to_pos(21,24,225); //used to be (24,24), but it was going too right, sometimes it was too left, shd check on field
   chassis.drive_distance(14); // used to be 13
 }
 
@@ -325,7 +325,7 @@ void unload_from_loader() {
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
   chassis.drive_distance(20,chassis.get_absolute_heading(),8,8,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(4,4);
-  wait(2.5,seconds);
+  wait(3,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();

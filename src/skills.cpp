@@ -76,7 +76,7 @@ void step_2() {
   chassis.drive_distance(-18);
   score_in_low(); //bullseye if extra blocks
   chassis.drive_distance(-2);
-
+  manual_park();
 }
 
 void go_to_mid_goal_stack(){
@@ -85,7 +85,7 @@ void go_to_mid_goal_stack(){
 
 void manual_park(){
   chassis.turn_to_angle(180);
-  chassis.drive_distance(28); //was 30 bc (24,24) for the low goal x-value was changed.
+  chassis.drive_distance(28); //was 30 bc (24,24) for the low goal x-value was changed + middle goal changed.
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
 }
