@@ -60,7 +60,7 @@ void step_2() {
   //score_in_middle_slow();
   chassis.drive_distance(10, 135);
   score_in_middle();
-  wait(3.5, sec);
+  wait(3, sec);
   intake_stop();
   chassis.drive_distance(-15);
   chassis.turn_to_angle(90);
@@ -68,21 +68,24 @@ void step_2() {
   chassis.drive_distance(52);
   chassis.turn_to_angle(90);
   set_robot_dist_pos_goal(); //gets new distance after scoring on middle
-  chassis.drive_distance(-1);
-  go_to_blue_low_goal();
+  go_to_blue_low_goal(); //edit values based on field
   colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(5, sec);
+  wait(1, sec);
   chassis.drive_distance(-18);
-  score_in_low(); //bullseye
+  score_in_low(); //bullseye if extra blocks
   chassis.drive_distance(-2);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(30);
-  chassis.turn_to_angle(270);
-  chassis.drive_with_voltage(-12,-12);
+
 }
 
 void go_to_mid_goal_stack(){
   go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 make it line with the goal
+}
+
+void manual_park(){
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(28); //was 30 bc (24,24) for the low goal x-value was changed.
+  chassis.turn_to_angle(270);
+  chassis.drive_with_voltage(-12,-12);
 }

@@ -294,7 +294,7 @@ void go_to_red_low_goal(){
 
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(22,24,225); //used to be (24,24), but it was going too right
+  go_to_pos(20,24,225); //used to be (24,24), but it was going too right
   chassis.drive_distance(14); // used to be 13
 }
 
