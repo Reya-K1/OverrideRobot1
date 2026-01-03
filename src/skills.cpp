@@ -35,6 +35,7 @@ void step_1() {
   chassis.drive_distance(17);
   chassis.drive_distance(-17);
   set_robot_dist_pos();
+  wait(10, seconds);
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
   unload_from_loader(); //finished unloading from second loader
@@ -57,7 +58,7 @@ void step_2() {
   wait(1, sec);
   intake_stop();
   //score_in_middle_slow();
-  chassis.drive_distance(8);
+  chassis.drive_distance(9);
   score_in_middle();
   wait(4, sec);
   intake_stop();
@@ -67,8 +68,7 @@ void step_2() {
   chassis.drive_distance(52);
   chassis.turn_to_angle(90);
   set_robot_dist_pos_goal(); //gets new distance after scoring on middle
-  wait(5,sec); //0.5 normal
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-1);
   go_to_blue_low_goal();
   colorsorts2.stop();
   intake_stop();
@@ -78,7 +78,7 @@ void step_2() {
   score_in_low(); //bullseye
   chassis.drive_distance(-2);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(22);
+  chassis.drive_distance(30);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
 }
