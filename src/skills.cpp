@@ -38,25 +38,31 @@ void step_1() {
   unload_from_loader(); //finished unloading from second loader
   wait(0.5,seconds);
   chassis.drive_distance(6);
+  intake_stop();
+  wait(0.1,seconds);
+  chassis.turn_to_angle(270);
+  wait(0.1,seconds);
   set_robot_dist_pos_loader(); //shd be at (-48, 48)
+  wait(0.1,seconds);
 }
 
 void step_2() {
   //chassis.set_coordinates(-48,48,270); //for testing only
   float startAngle = 270; //same as step 1
-  chassis.turn_to_angle(45);
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
   go_to_red_mid_goal();
+  wait(1.5,seconds);
   colorsorts2.stop();
   intake_stop();
   score_in_middle();
   wait(4, sec);
   intake_stop();
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-15);
   chassis.turn_to_angle(90);
   colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(50);
   set_robot_dist_pos(); //gets new distance
+  wait(15,seconds);
   chassis.drive_distance(-10);
   go_to_blue_low_goal();
   colorsorts2.stop();

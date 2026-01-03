@@ -4,8 +4,8 @@ const float MAP_HG_Y_ABS = 48;
 const float MAP_LOADER_x_ABS = 45;
 const float MAP_HG_X_ABS = 36;
 const float FRONT_SENSOR_OFFSET = 7.5; 
-const float LEFT_SENSOR_OFFSET  = 6.8;
-const float RIGHT_SENSOR_OFFSET = 5.8;
+const float LEFT_SENSOR_OFFSET  = 7;
+const float RIGHT_SENSOR_OFFSET = 6;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
@@ -204,6 +204,7 @@ void eject_block(){
 
 //Go to location functions 
 void go_to_pos(float x, float y, float heading){
+  odom_constants();
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
   chassis.turn_to_angle(heading);
@@ -281,13 +282,13 @@ void go_to_blue_mid_goal(){
 void go_to_red_low_goal(){
   odom_constants();
   go_to_pos(-24,-24,45);
-  chassis.drive_distance(16); //tested 
+  chassis.drive_distance(14); //tested 
 }
 
 void go_to_blue_low_goal(){
   odom_constants();
   go_to_pos(24,24,225);
-  chassis.drive_distance(16); // used to be 13
+  chassis.drive_distance(14); // used to be 13
 }
 
 
@@ -317,7 +318,7 @@ void unload_from_loader() {
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
   chassis.drive_distance(20,chassis.get_absolute_heading(),8,8,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(4,4);
-  wait(3,seconds);
+  wait(2.5,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();
@@ -337,7 +338,7 @@ double normalizeAngle(double angle) {
 void set_robot_dist_pos() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 90.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = 75.0;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -514,7 +515,7 @@ void set_robot_dist_pos_loader() {
     if(countX > 0 && sumX / countX > chassis.get_X_position()-10 && sumX / countX < chassis.get_X_position()+10) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
-    if(countY > 0 && sumY / countY > chassis.get_Y_position()-4 && sumY / countY < chassis.get_Y_position()+4) {
+    if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
