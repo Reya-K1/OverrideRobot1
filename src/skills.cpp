@@ -35,7 +35,6 @@ void step_1() {
   chassis.drive_distance(17);
   chassis.drive_distance(-17);
   set_robot_dist_pos();
-  wait(10, seconds);
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
   unload_from_loader(); //finished unloading from second loader
@@ -50,17 +49,18 @@ void step_1() {
 }
 
 void step_2() {
-  //chassis.set_coordinates(-48,48,270); //for testing only
   float startAngle = 270; //same as step 1
+  go_to_mid_goal_stack();
+  wait(0.5, seconds);
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
-  go_to_red_mid_goal();
+  chassis.drive_distance(12);
   colorsorts2.stop();
   wait(1, sec);
   intake_stop();
   //score_in_middle_slow();
-  chassis.drive_distance(9);
+  chassis.drive_distance(10, 135);
   score_in_middle();
-  wait(4, sec);
+  wait(3.5, sec);
   intake_stop();
   chassis.drive_distance(-15);
   chassis.turn_to_angle(90);
@@ -81,4 +81,8 @@ void step_2() {
   chassis.drive_distance(30);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
+}
+
+void go_to_mid_goal_stack(){
+  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 make it line with the goal
 }

@@ -277,6 +277,7 @@ void go_to_RL_high_goal(){
 void go_to_red_mid_goal(){
   odom_constants();
   go_to_pos(-24,24,135);
+  chassis.drive_distance(10);
 }
 
 void go_to_blue_mid_goal(){
@@ -293,7 +294,7 @@ void go_to_red_low_goal(){
 
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(24,24,225);
+  go_to_pos(22,24,225); //used to be (24,24), but it was going too right
   chassis.drive_distance(14); // used to be 13
 }
 
