@@ -77,9 +77,9 @@ void step_2() {
   score_in_low();
   wait(2, sec);
   chassis.drive_distance(-20);
-  chassis.turn_to_angle(0);
+  chassis.turn_to_angle(180);
   chassis.drive_distance(24);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   //park_in_blue
 }
