@@ -72,13 +72,15 @@ void step_2() {
   chassis.drive_distance(5); 
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
+  //extra dist for field
+  chassis.drive_distance(1);
   //colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(2, sec);
-  chassis.drive_distance(-20);
+  wait(3, sec);
+  chassis.drive_distance(-21);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(24);
+  chassis.drive_distance(27.5);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   //park_in_blue
