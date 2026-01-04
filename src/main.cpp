@@ -70,7 +70,6 @@ void usercontrol(void) {
   }
 }
 
-
 /*----------------------------------------------------------------------------*/
 // Create a robot_link on PORT1 using the unique name robot_32456_1
 // The unique name should probably incorporate the team number
@@ -91,7 +90,6 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 
 
 int main() {
-  
   // local storage for latest data from the Jetson Nano
   static AI_RECORD local_map;
 

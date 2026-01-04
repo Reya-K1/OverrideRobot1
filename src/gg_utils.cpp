@@ -32,7 +32,6 @@ void turn_to_angle_pid(float angle){
   }
 }
 
-
 void intake_block_in(){
   RollerBackTop.setVelocity(100,percent);
   RollerFrontBottom.spin(forward);
@@ -225,8 +224,8 @@ void park_in_red(){
 
 void park_in_blue(){
   odom_constants();
-  go_to_pos(40,0,270);
-  chassis.drive_distance(-50);
+  go_to_pos(32,0,270);
+  chassis.drive_with_voltage(-12,-12);
 }
 
 //subtract 1 from abs val because loaders are closer to the center than they should be
@@ -294,10 +293,9 @@ void go_to_red_low_goal(){
 
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(21,24,225); //used to be (24,24), but it was going too right, sometimes it was too left, shd check on field
+  go_to_pos(23,24,225); //used to be (24,24), but it was going too right, sometimes it was too left, shd check on field
   chassis.drive_distance(14); // used to be 13
 }
-
 
 void unloader_down(){
   UnloadPiston.set(true);

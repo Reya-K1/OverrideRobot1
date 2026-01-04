@@ -1,4 +1,3 @@
-
 void drive_distance_pid(float distance);
 void turn_to_angle_pid(float angle);
 void drive_test();
@@ -39,7 +38,6 @@ int color_sort_red_mid();
 int color_sort_blue_mid();
 int color_sort_red_high();
 int color_sort_blue_high();
-
 
 void grab_from_stack(int color);
 void unload_from_loader();
