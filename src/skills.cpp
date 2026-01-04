@@ -75,12 +75,13 @@ void step_2() {
   //colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(3, sec);
-  chassis.drive_distance(-18);
-  score_in_low(); //bullseye if extra blocks
-  chassis.drive_distance(-2);
+  wait(2, sec);
+  chassis.drive_distance(-20);
   chassis.turn_to_angle(0);
-  park_in_blue();
+  chassis.drive_distance(24);
+  chassis.turn_to_angle(90);
+  chassis.drive_with_voltage(-12,-12);
+  //park_in_blue
 }
 
 void go_to_mid_goal_stack(){
