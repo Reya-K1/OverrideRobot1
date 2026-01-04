@@ -52,9 +52,9 @@ void step_2() {
   float startAngle = 270; //same as step 1
   go_to_mid_goal_stack();
   wait(0.5, seconds);
-  vex::task colorsorts2 = vex::task(color_sort_blue_high);
+  //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
   chassis.drive_distance(12);
-  colorsorts2.stop();
+  //colorsorts2.stop();
   wait(1, sec);
   intake_stop();
   //score_in_middle_slow();
@@ -64,14 +64,15 @@ void step_2() {
   intake_stop();
   chassis.drive_distance(-15);
   chassis.turn_to_angle(90);
-  colorsorts2.resume(); //will pick blocks on way to low goal
+  intake_block_in();
+  //colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(52);
   chassis.turn_to_angle(90);
   set_robot_dist_pos_goal(); //gets new distance after scoring on middle
   chassis.drive_distance(5); 
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
-  colorsorts2.stop();
+  //colorsorts2.stop();
   intake_stop();
   score_in_low();
   wait(3, sec);
