@@ -51,11 +51,11 @@ void step_1() {
 void step_2() {
   float startAngle = 270; //same as step 1
   go_to_mid_goal_stack();
-  wait(0.5, seconds);
+  wait(0.1, seconds);
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
   chassis.drive_distance(12);
   //colorsorts2.stop();
-  wait(1, sec);
+  //wait(1, sec);
   intake_stop();
   //score_in_middle_slow();
   chassis.drive_distance(10, 135);
