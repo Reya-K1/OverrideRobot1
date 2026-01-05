@@ -181,7 +181,7 @@ void score_in_middle_slow(){
 }
 
 void score_in_low(){
-  RollerFrontBottom.spin(reverse);
+  RollerFrontBottom.spin(reverse,70,percent);
   RollerBackTop.spin(reverse);
   RollerFrontTop.spin(reverse);
   FlexWheelAdjuster.spin(forward, 80,percent);
