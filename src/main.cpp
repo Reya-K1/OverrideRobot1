@@ -47,8 +47,7 @@ PORT3,     -PORT4,
 );
 
 void autonomous(void) {
-  step_1();
-  //step_2();
+  new_isolation_red();
 }
 
 void usercontrol(void) {

@@ -56,3 +56,17 @@ void test_isolation_red(){
 
     
   }
+
+  void new_isolation_red(){
+chassis.set_coordinates(-49, 16, 0);
+    intake_block_in();
+    go_to_RL_loader();
+    vex::task colorSort1 = vex::task(color_sort_red_high);
+    unload_from_loader();
+
+    go_to_RL_high_goal();
+    score_in_high();
+    
+
+    
+  }
