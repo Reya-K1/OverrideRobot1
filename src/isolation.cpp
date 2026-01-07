@@ -66,7 +66,7 @@ chassis.set_coordinates(-49, 16, 0);
 
     go_to_RL_high_goal();
     score_in_high();
-    
 
-    
+    go_to_red_mid_goal();
+    score_in_middle();
   }
