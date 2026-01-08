@@ -291,10 +291,22 @@ void go_to_red_mid_goal(){
   chassis.drive_distance(10);
 }
 
+void go_to_red_mid_goal_no_turn(){
+  odom_constants();
+  chassis.turn_to_point(-15,15);
+  chassis.drive_distance(hypot(-15-chassis.get_kalman_x_pos(),15-chassis.get_kalman_y_pos()));
+}
+
 void go_to_blue_mid_goal(){
   odom_constants();
   go_to_pos(24,-24,315);
   chassis.drive_distance(11); //used to be 13, tweaked this 
+}
+
+void go_to_blue_mid_goal_no_turn(){
+  odom_constants();
+  chassis.turn_to_point(15,-15);
+  chassis.drive_distance(hypot(15-chassis.get_kalman_x_pos(),-15-chassis.get_kalman_y_pos()));
 }
 
 void go_to_red_low_goal(){
@@ -303,10 +315,22 @@ void go_to_red_low_goal(){
   chassis.drive_distance(14); //tested 
 }
 
+void go_to_red_low_goal_no_turn(){
+  odom_constants();
+  chassis.turn_to_point(-15,-15);
+  chassis.drive_distance(hypot(-15-chassis.get_kalman_x_pos(),-15-chassis.get_kalman_y_pos()));
+}
+
 void go_to_blue_low_goal(){
   odom_constants();
   go_to_pos(23,24,225); //used to be (24,24), but it was going too right, sometimes it was too left, shd check on field
   chassis.drive_distance(14); // used to be 13
+}
+
+void go_to_blue_low_goal_no_turn(){
+  odom_constants();
+  chassis.turn_to_point(15,15);
+  chassis.drive_distance(hypot(15-chassis.get_kalman_x_pos(),15-chassis.get_kalman_y_pos()));
 }
 
 void unloader_down(){

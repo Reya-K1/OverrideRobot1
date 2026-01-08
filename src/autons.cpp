@@ -81,49 +81,59 @@ void red_left_interaction() {
   }
 }
 
+bool get_nearest_block(){
+  DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
+      if (nearestblock.depth < 5 && abs(nearestblock.mapLocation.x) > 15 && abs(nearestblock.mapLocation.y) > 15){
+        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
+        wait(1,seconds);
+        chassis.drive_distance(-1*nearestblock.depth);
+        return true;
+      }
+      return false;
+}
+
 void blue_left_interaction() {
   int blockCounter = 0;
-  vex::task colorSort = vex::task(color_sort_blue_mid);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  wait(60,sec);
   //check if isolation ended well, if not go to mid goal
   if(!(robot_in_range(13,-13, 4))) {
     go_to_blue_mid_goal();
   }
+  score_in_middle();
   wait(2,sec);
+  intake_stop();
+  vex::task colorSort = vex::task(color_sort_blue_mid);
   chassis.drive_distance(-4);
   chassis.turn_to_angle(10,11);
   chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
-  go_to_pos(18,18,135);
   while(true) {
-    chassis.drive_distance(25,225,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-    chassis.drive_distance(-25,135,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-      }
-    }
-    if(blockCounter > 0){
-      go_to_blue_mid_goal();
-      colorSort.stop();
-      intake_stop();
-      score_in_middle();
-      wait(2,sec);
-      intake_stop();
-      colorSort.resume();
-      chassis.drive_distance(-4);
-      go_to_pos(18,18,135);
-      blockCounter = 0;
-    }
+    
+    // if(get_nearest_block) {
+    //   blockCounter++;
+    // }
+    go_to_blue_low_goal();
+    chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+    wait(0.5,sec);
+    chassis.drive_distance(-4);
+    // if(get_nearest_block) {
+    //   blockCounter++;
+    // }
+    go_to_blue_mid_goal();
+    chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+    wait(0.5,sec);
+    chassis.drive_distance(-4);
+    // if(blockCounter > 0){
+    //   go_to_blue_mid_goal();
+    //   colorSort.stop();
+    //   intake_stop();
+    //   score_in_middle();
+    //   wait(2,sec);
+    //   intake_stop();
+    //   colorSort.resume();
+    //   chassis.drive_distance(-4);
+    //   go_to_pos(18,18,135);
+    //   blockCounter = 0;
+    // }
   }
 }
 
