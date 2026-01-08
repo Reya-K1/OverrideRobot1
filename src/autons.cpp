@@ -26,13 +26,13 @@ void distance_test(){
 }
 
 void move_in_square(){
-  chassis.drive_distance(48);
+  chassis.drive_distance(24);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(48);
+  chassis.drive_distance(24);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(48);
+  chassis.drive_distance(24);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(48);
+  chassis.drive_distance(24);
   chassis.turn_to_angle(0);
 }
 
@@ -93,47 +93,27 @@ bool get_nearest_block(){
 }
 
 void blue_left_interaction() {
-  int blockCounter = 0;
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  //check if isolation ended well, if not go to mid goal
   if(!(robot_in_range(13,-13, 4))) {
     go_to_blue_mid_goal();
+    chassis.drive_distance(4);
   }
   score_in_middle();
   wait(2,sec);
-  intake_stop();
-  vex::task colorSort = vex::task(color_sort_blue_mid);
+  intake_block_in();
   chassis.drive_distance(-4);
   chassis.turn_to_angle(10,11);
   chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
+  go_to_blue_low_goal();
+  chassis.drive_distance(-4);
   while(true) {
-    
-    // if(get_nearest_block) {
-    //   blockCounter++;
-    // }
-    go_to_blue_low_goal();
-    chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-    wait(0.5,sec);
-    chassis.drive_distance(-4);
-    // if(get_nearest_block) {
-    //   blockCounter++;
-    // }
-    go_to_blue_mid_goal();
-    chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-    wait(0.5,sec);
-    chassis.drive_distance(-4);
-    // if(blockCounter > 0){
-    //   go_to_blue_mid_goal();
-    //   colorSort.stop();
-    //   intake_stop();
-    //   score_in_middle();
-    //   wait(2,sec);
-    //   intake_stop();
-    //   colorSort.resume();
-    //   chassis.drive_distance(-4);
-    //   go_to_pos(18,18,135);
-    //   blockCounter = 0;
-    // }
+  chassis.turn_to_angle(135); 
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
+  chassis.turn_to_angle(135); 
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
   }
 }
 
