@@ -208,12 +208,24 @@ void eject_block(){
   RollerFrontBottom.spin(forward);
 }
 
+bool robot_in_range(float x, float y, float dist){
+  if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
+    return true;
+  }
+  return false;
+}
+
 //Go to location functions 
 void go_to_pos(float x, float y, float heading){
   odom_constants();
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
   chassis.turn_to_angle(heading);
+}
+
+void go_to_pos(float x, float y) {
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
 }
 
 void park_in_red(){

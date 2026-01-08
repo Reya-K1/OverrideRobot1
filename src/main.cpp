@@ -47,7 +47,7 @@ PORT3,     -PORT4,
 );
 
 void autonomous(void) {
-  new_isolation_red();
+  blue_left_interaction();
 }
 
 void usercontrol(void) {

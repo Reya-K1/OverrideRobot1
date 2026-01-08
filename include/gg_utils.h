@@ -22,6 +22,7 @@ void go_to_red_mid_goal();//
 void park_in_red();//
 void park_in_blue();//
 void go_to_pos(float x, float y, float heading);
+void go_to_pos(float x, float y);
 void go_to_RL_high_goal();//
 void go_to_BR_high_goal();//
 void go_to_BL_high_goal();//
@@ -33,6 +34,7 @@ void go_to_RR_loader();//
 void unloader_up();
 void unloader_down();
 void move_in_square();
+bool robot_in_range(float x, float y, float dist);
 
 int color_sort_red_mid();
 int color_sort_blue_mid();
