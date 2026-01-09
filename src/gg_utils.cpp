@@ -193,10 +193,10 @@ void score_in_high(){
 } 
 
 void score_in_high_slow(){
-  RollerBackTop.spin(reverse, 50, percent);
-  RollerFrontBottom.spin(forward, 50, percent);
-  RollerFrontTop.spin(forward,50,percent);
-  FlexWheelAdjuster.spin(forward, 50, percent);
+  RollerBackTop.spin(reverse, 30, percent);
+  RollerFrontBottom.spin(forward, 30, percent);
+  RollerFrontTop.spin(forward,30,percent);
+  FlexWheelAdjuster.spin(forward, 30, percent);
 } 
 
 void intake_stop(){
@@ -287,6 +287,14 @@ void go_to_RR_high_goal(){
 void go_to_RL_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
+  chassis.drive_distance(2);
+}
+
+
+//made absolute value +2 bigger for y
+void go_to_RL_high_goal_iso(){
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS+2,90);
   chassis.drive_distance(2);
 }
 
@@ -765,10 +773,10 @@ void set_robot_dist_pos_low_range() {
     // Only update if we got valid readings for that axis
     //if (countX > 0) chassis.odom.X_position = sumX / countX;
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
-    if(countX > 0 && sumX / countX > chassis.get_X_position()-15 && sumX / countX < chassis.get_X_position()+15) {
+    if(countX > 0 && sumX / countX > chassis.get_X_position()-3 && sumX / countX < chassis.get_X_position()+3) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
-    if(countY > 0 && sumY / countY > chassis.get_Y_position()-10 && sumY / countY < chassis.get_Y_position()+10) {
+    if(countY > 0 && sumY / countY > chassis.get_Y_position()-3 && sumY / countY < chassis.get_Y_position()+3) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());

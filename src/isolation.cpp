@@ -59,24 +59,21 @@ void test_isolation_red(){
 
   void new_isolation_red(){
     chassis.set_coordinates(-49, 16, 0);
-    intake_block_in();
+    score_in_low();
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader_modified();
     wait(0.1,seconds);
     chassis.turn_to_angle(270);
-
+    chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos_low_range();
-    wait(0.1,seconds);
     intake_stop();
     colorSort1.stop();
     score_in_high_slow();
-
-    go_to_RL_high_goal();
+    go_to_RL_high_goal_iso();
     score_in_high();
     wait(1.1,seconds);
     chassis.drive_distance(-4);
-
     go_to_red_mid_goal();
     score_in_middle();
   }

@@ -29,6 +29,7 @@ void park_in_blue();//
 void go_to_pos(float x, float y, float heading);
 void go_to_pos(float x, float y);
 void go_to_RL_high_goal();//
+void go_to_RL_high_goal_iso();
 void go_to_BR_high_goal();//
 void go_to_BL_high_goal();//
 void go_to_RR_high_goal();//
