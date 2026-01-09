@@ -304,6 +304,14 @@ void go_to_red_mid_goal(){
   chassis.drive_distance(10);
 }
 
+void go_to_red_mid_goal_iso(){
+  odom_constants();
+  vex::task cs = vex::task(color_sort_red_mid);
+  go_to_pos(-24,24,135);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
 void go_to_red_mid_goal_no_turn(){
   odom_constants();
   chassis.turn_to_point(-15,15);

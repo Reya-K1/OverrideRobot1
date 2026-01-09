@@ -19,6 +19,7 @@ void go_to_red_low_goal();//
 void go_to_blue_low_goal();//
 void go_to_blue_mid_goal();//
 void go_to_red_mid_goal();//
+void go_to_red_mid_goal_iso();
 void go_to_red_low_goal_no_turn();//
 void go_to_blue_low_goal_no_turn();//
 void go_to_blue_mid_goal_no_turn();//
