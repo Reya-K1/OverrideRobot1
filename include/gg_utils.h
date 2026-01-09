@@ -10,6 +10,7 @@ void intake_stop();
 void score_in_middle();
 void score_in_middle_slow();
 void score_in_high();
+void score_in_high_slow();
 void score_in_low();
 void intake_block_in();
 

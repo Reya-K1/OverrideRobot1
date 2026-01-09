@@ -98,7 +98,6 @@ while(true){
       RollerFrontBottom.spin(forward,100,percent);
     }
   wait(1,msec);
-  Brain.Screen.clearScreen();
 }
 return 0;
 }
@@ -138,7 +137,6 @@ while(true){
       RollerFrontBottom.spin(forward,100,percent);
     }
   wait(1,msec);
-  Brain.Screen.clearScreen();
 }
 return 0;
 }
@@ -192,6 +190,13 @@ void score_in_high(){
   RollerFrontBottom.spin(forward);
   RollerFrontTop.spin(forward,100,percent);
   FlexWheelAdjuster.spin(forward);
+} 
+
+void score_in_high_slow(){
+  RollerBackTop.spin(reverse, 50, percent);
+  RollerFrontBottom.spin(forward, 50, percent);
+  RollerFrontTop.spin(forward,50,percent);
+  FlexWheelAdjuster.spin(forward, 50, percent);
 } 
 
 void intake_stop(){
@@ -275,13 +280,13 @@ void go_to_BL_high_goal(){
 
 void go_to_RR_high_goal(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
+  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,90);
   chassis.drive_distance(2);
 }
 
 void go_to_RL_high_goal(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
   chassis.drive_distance(2);
 }
 
@@ -683,7 +688,7 @@ void set_robot_dist_pos_goal() {
 void set_robot_dist_pos_low_range() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 48.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = 30.0;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -760,7 +765,7 @@ void set_robot_dist_pos_low_range() {
     // Only update if we got valid readings for that axis
     //if (countX > 0) chassis.odom.X_position = sumX / countX;
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
-    if(countX > 0 && sumX / countX > chassis.get_X_position()-10 && sumX / countX < chassis.get_X_position()+10) {
+    if(countX > 0 && sumX / countX > chassis.get_X_position()-15 && sumX / countX < chassis.get_X_position()+15) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-10 && sumY / countY < chassis.get_Y_position()+10) {
