@@ -308,6 +308,7 @@ void go_to_red_mid_goal_iso(){
   odom_constants();
   vex::task cs = vex::task(color_sort_red_mid);
   go_to_pos(-24,24,135);
+  wait(0.2,sec);
   cs.stop();
   chassis.drive_distance(12);
 }
@@ -393,7 +394,14 @@ void unload_from_loader_modified() {
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
   chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(6,6);
-  wait(3,seconds);
+
+    for (int i = 0; i < 3; i++) {
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+    chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
+    wait(0.75, seconds);
+ 
+  }
+  //wait(3,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();

@@ -66,7 +66,8 @@ void test_isolation_red(){
     wait(0.1,seconds);
     chassis.turn_to_angle(270);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
-    // set_robot_dist_pos_low_range();
+    set_robot_dist_pos_low_range();
+    wait(0.1,seconds);
     intake_stop();
     colorSort1.stop();
     // score_in_high_slow();
