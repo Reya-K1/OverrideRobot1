@@ -261,6 +261,16 @@ void go_to_RL_loader(){
   go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
 }
 
+void go_to_RL_loader_iso(){
+  odom_constants();
+  //
+  chassis.turn_to_point(-MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5);
+  chassis.drive_distance(hypot(-MAP_LOADER_x_ABS-chassis.get_kalman_x_pos(),MAP_LOADER_Y_ABS-0.5-chassis.get_kalman_y_pos()));
+  chassis.drive_distance(4,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(270);
+}
+
 void go_to_BR_loader(){
   odom_constants();
   go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
@@ -305,6 +315,15 @@ void go_to_red_mid_goal(){
 }
 
 void go_to_red_mid_goal_iso(){
+  odom_constants();
+  vex::task cs = vex::task(color_sort_red_mid);
+  go_to_pos(-24,24,135);
+  wait(0.2,sec);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
+void go_to_red_mid_goal_iso_blue(){
   odom_constants();
   vex::task cs = vex::task(color_sort_red_mid);
   go_to_pos(-24,24,135);
@@ -404,7 +423,7 @@ void unload_from_loader_modified() {
   //wait(3,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
-  unloader_up();
+  //unloader_up();
 }
 
 double toRadians(double degrees) {

@@ -20,6 +20,7 @@ void go_to_blue_low_goal();//
 void go_to_blue_mid_goal();//
 void go_to_red_mid_goal();//
 void go_to_red_mid_goal_iso();
+void go_to_red_mid_goal_iso_blue();
 void go_to_red_low_goal_no_turn();//
 void go_to_blue_low_goal_no_turn();//
 void go_to_blue_mid_goal_no_turn();//
@@ -35,6 +36,8 @@ void go_to_BR_high_goal();//
 void go_to_BL_high_goal();//
 void go_to_RR_high_goal();//
 void go_to_RL_loader();//
+void go_to_RL_loader_iso();
+void go_to_RL_loader_iso_blue();
 void go_to_BR_loader();//
 void go_to_BL_loader();//
 void go_to_RR_loader();//

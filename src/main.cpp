@@ -46,8 +46,23 @@ PORT3,     -PORT4,
 5.5
 );
 
+bool firstAutoFlag = true;
+
+void auto_Isolation(void) {
+  isolation_blue();
+}
+
+void auto_Interaction(void) {
+  blue_left_interaction;
+}
+
 void autonomous(void) {
-  new_isolation_red();
+  if(firstAutoFlag)
+    auto_Isolation();
+  else 
+    auto_Interaction();
+
+  firstAutoFlag = false;
 }
 
 void usercontrol(void) {

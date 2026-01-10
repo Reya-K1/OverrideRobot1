@@ -93,28 +93,27 @@ bool get_nearest_block(){
 }
 
 void blue_left_interaction() {
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(!(robot_in_range(13,-13, 4))) {
-    go_to_blue_mid_goal();
-    chassis.drive_distance(4);
-  }
+  chassis.set_heading(0);
+  RollerFrontTop.spin(reverse);
+  wait(3,seconds);
+  chassis.drive_distance(-9);
+  unloader_up();
+  vex::task cs = vex::task(color_sort_blue_mid);
+  wait(0.5,sec);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(12,chassis.get_absolute_heading(),6,6);
+  wait(0.5,sec);
+  chassis.drive_distance(-12);
+  chassis.turn_to_angle(-45);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
+  wait(0.5,sec);
+  chassis.drive_distance(-6);
+  wait(3,sec);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(8.5);
   score_in_middle();
-  wait(2,sec);
-  intake_block_in();
-  chassis.drive_distance(-4);
-  chassis.turn_to_angle(10,11);
-  chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
-  go_to_blue_low_goal();
-  chassis.drive_distance(-4);
-  while(true) {
-  chassis.turn_to_angle(135); 
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
-  chassis.turn_to_angle(135); 
-  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
-  }
+  wait(10,sec);
+  chassis.drive_distance(-0.5);
 }
 
 
