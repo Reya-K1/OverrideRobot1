@@ -46,28 +46,30 @@ PORT3,     -PORT4,
 5.5
 );
 
-bool firstAutoFlag = true;
+int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_blue();
+  step_1();
+  step_2();
 }
 
 void auto_Interaction(void) {
-  blue_left_interaction();
+  step_1();
+  step_2();
 }
 
 void autonomous(void) {
-  if(firstAutoFlag)
+  firstAutoFlag++;
+  if(firstAutoFlag == 1)
     auto_Isolation();
   else 
     auto_Interaction();
 
-  firstAutoFlag = false;
 }
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  blue_left_interaction();
+  red_left_interaction();
   // while (1) {
   //   set_robot_dist_pos();
   //   Controller.ButtonLeft.pressed(intake_block_in);

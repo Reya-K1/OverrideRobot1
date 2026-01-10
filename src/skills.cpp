@@ -76,7 +76,7 @@ void step_2() {
   //colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(3, sec);
+  wait(1.5, sec);
   chassis.drive_distance(-21.5);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28.5);
