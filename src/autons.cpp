@@ -37,48 +37,27 @@ void move_in_square(){
 }
 
 void red_left_interaction() {
-  int blockCounter = 0;
-  vex::task colorSort = vex::task(color_sort_red_mid);
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-18,18, 4))) {
-    go_to_red_mid_goal();
-  }
-  wait(2,sec);
-  chassis.drive_distance(-4);
-  chassis.turn_to_angle(190,11);
-  chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
-  go_to_pos(-18,-18,-45);
-  while(true) {
-    chassis.drive_distance(35,45,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-    chassis.drive_distance(-35,-45,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-      }
-    }
-    if(blockCounter > 0){
-      go_to_red_mid_goal();
-      colorSort.stop();
-      intake_stop();
-      score_in_middle();
-      wait(2,sec);
-      intake_stop();
-      colorSort.resume();
-      chassis.drive_distance(-4);
-      go_to_pos(-18,-18,-45);
-      blockCounter = 0;
-    }
-  }
+  chassis.set_heading(0);
+  RollerFrontTop.spin(reverse);
+  wait(3,seconds);
+  chassis.drive_distance(-9);
+  unloader_up();
+  vex::task cs = vex::task(color_sort_red_mid);
+  wait(0.5,sec);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(12,chassis.get_absolute_heading(),6,6);
+  wait(0.5,sec);
+  chassis.drive_distance(-12);
+  chassis.turn_to_angle(-45);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
+  wait(0.5,sec);
+  chassis.drive_distance(-6);
+  wait(3,sec);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(8.5);
+  score_in_middle();
+  wait(5,sec);
+  chassis.drive_distance(-1);
 }
 
 bool get_nearest_block(){
@@ -112,8 +91,8 @@ void blue_left_interaction() {
   chassis.turn_to_angle(0);
   chassis.drive_distance(8.5);
   score_in_middle();
-  wait(10,sec);
-  chassis.drive_distance(-0.5);
+  wait(5,sec);
+  chassis.drive_distance(-1);
 }
 
 
