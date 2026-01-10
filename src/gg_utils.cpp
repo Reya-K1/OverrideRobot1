@@ -394,15 +394,7 @@ void unloader_up(){
  * drives backwards to get away from the loader and raises the unloader.
  */
 void unload_from_loader() {
-  unloader_down();
-  //intake_block_in();
-  //drive into the loader
-  //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),10,10,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(8,8);
-  wait(3,seconds);
-  //move back from the loader
-  chassis.drive_distance(-10);
+  unload_from_loader_modified();
   unloader_up();
 }
 

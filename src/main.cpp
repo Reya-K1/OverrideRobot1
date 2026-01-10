@@ -49,11 +49,11 @@ PORT3,     -PORT4,
 bool firstAutoFlag = true;
 
 void auto_Isolation(void) {
-  isolation_blue();
+step_1();
+step_2();
 }
 
 void auto_Interaction(void) {
-  blue_left_interaction;
 }
 
 void autonomous(void) {
