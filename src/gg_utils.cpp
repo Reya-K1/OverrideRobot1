@@ -1,8 +1,8 @@
 #include "vex.h"
 const float MAP_LOADER_Y_ABS = 48;
-const float MAP_HG_Y_ABS = 48;
+const float MAP_HG_Y_ABS = 50; //supposed to be 48 but changing it to 50
 const float MAP_LOADER_x_ABS = 45;
-const float MAP_HG_X_ABS = 36;
+const float MAP_HG_X_ABS = 35.5; //supposed to be 36 but changing it to 35.5
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7;
 const float RIGHT_SENSOR_OFFSET = 6;
@@ -382,6 +382,14 @@ void unloader_up(){
   UnloadPiston.set(false);
 }
 
+void color_sorter_piston_down(){
+  ColorSorterPiston.set(true);
+}
+
+void color_sorter_piston_up(){
+  ColorSorterPiston.set(false);
+}
+
 //--------------------------------------------------------------------------------------------------
 //utility functions:
 //--------------------------------------------------------------------------------------------------
@@ -400,6 +408,7 @@ void unload_from_loader() {
 
 void unload_from_loader_modified() {
   unloader_down();
+  color_sorter_piston_up();
   //intake_block_in();
   //drive into the loader
   //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
@@ -416,7 +425,9 @@ void unload_from_loader_modified() {
   //move back from the loader
   chassis.drive_distance(-10);
   //unloader_up();
+
 }
+
 
 double toRadians(double degrees) {
   return degrees * (M_PI / 180.0);
