@@ -68,22 +68,24 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  red_left_interaction();
-  // while (1) {
-  //   set_robot_dist_pos();
-  //   Controller.ButtonLeft.pressed(intake_block_in);
-  //   Controller.ButtonLeft.released(intake_stop);
-  //   Controller.ButtonRight.pressed(score_in_middle);
-  //   Controller.ButtonRight.released(intake_stop);
-  //   Controller.ButtonDown.pressed(score_in_low);
-  //   Controller.ButtonDown.released(intake_stop);
-  //   Controller.ButtonUp.pressed(score_in_high);
-  //   Controller.ButtonUp.released(intake_stop);
-  //   Controller.ButtonA.pressed(unloader_down);
-  //   Controller.ButtonB.pressed(unloader_up);
-  //   chassis.control_tank();
-  //   wait(20, msec); 
-  // }
+  //red_left_interaction();
+  while (1) {
+  set_robot_dist_pos();
+  Controller.ButtonLeft.pressed(intake_block_in);
+  Controller.ButtonLeft.released(intake_stop);
+  Controller.ButtonRight.pressed(score_in_middle);
+  Controller.ButtonRight.released(intake_stop);
+  Controller.ButtonDown.pressed(score_in_low);
+  Controller.ButtonDown.released(intake_stop);
+  Controller.ButtonUp.pressed(score_in_high);
+  Controller.ButtonUp.released(intake_stop);
+  Controller.ButtonA.pressed(unloader_down);
+  Controller.ButtonB.pressed(unloader_up);
+  chassis.control_tank();
+  Controller.ButtonX.pressed(color_sorter_piston_down);
+  Controller.ButtonY.pressed(color_sorter_piston_up);
+  wait(20, msec); 
+  }
 }
 
 /*----------------------------------------------------------------------------*/
