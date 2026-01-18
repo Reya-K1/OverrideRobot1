@@ -9,7 +9,7 @@
     //unload from loader
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_red_high);
-    unload_from_loader();
+    unload_from_loader(true); //puts unloader up at end
     wait(0.1,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos_low_range();
@@ -22,7 +22,7 @@
     score_in_high();
     wait(10,seconds);
     //score in middle goal
-    go_to_red_mid_goal_iso();
+    go_to_red_mid_goal_color_sort();
     color_sorter_piston_down();
     score_in_middle();
   }
@@ -32,7 +32,7 @@
     chassis.set_coordinates(-49, 16, 0);
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_blue_high);
-    unload_from_loader_modified();
+    unload_from_loader(false); //does not put unloader up at end
     wait(0.1,seconds);
     chassis.turn_to_angle(270);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());

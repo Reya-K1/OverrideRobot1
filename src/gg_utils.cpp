@@ -83,15 +83,15 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
 //Task functions:
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_red_mid(){
+int color_sort_mid(GGColor color){
 while(true){
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && isColor(color))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,50,percent);
     }
-    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+    else{ //if a wrong block detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -102,23 +102,13 @@ while(true){
 return 0;
 }
 
-int color_sort_blue_mid(){
-while(true){
-  if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
-    }
-  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(reverse,1,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,100,percent);
-  }
-  wait(1,msec);
-}
-return 1;
+bool isColor(GGColor color){
+  if(color == GGColor::Blue && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240) {
+    return true;
+  } else if (color == GGColor::Red && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20)) {
+    return true;
+  } 
+  return false;
 }
 
 int color_sort_red_high(){
@@ -139,6 +129,13 @@ while(true){
   wait(1,msec);
 }
 return 0;
+}
+
+int color_sort_blue_mid() {
+  return color_sort_mid(GGColor::Blue);
+}
+int color_sort_red_mid() {
+  return color_sort_mid(GGColor::Red);
 }
 
 int color_sort_blue_high(){
@@ -314,7 +311,7 @@ void go_to_red_mid_goal(){
   chassis.drive_distance(10);
 }
 
-void go_to_red_mid_goal_iso(){
+void go_to_red_mid_goal_color_sort(){
   odom_constants();
   vex::task cs = vex::task(color_sort_red_mid);
   go_to_pos(-24,24,135);
@@ -325,7 +322,7 @@ void go_to_red_mid_goal_iso(){
 
 void go_to_red_mid_goal_iso_blue(){
   odom_constants();
-  vex::task cs = vex::task(color_sort_red_mid);
+  vex::task cs = vex::task(color_sort_blue_mid);
   go_to_pos(-24,24,135);
   wait(0.2,sec);
   cs.stop();
@@ -401,18 +398,9 @@ void color_sorter_piston_up(){
  * then turns to face the loader, intakes the block, waits for 5 seconds, and finally
  * drives backwards to get away from the loader and raises the unloader.
  */
-void unload_from_loader() {
-  unload_from_loader_modified();
-  unloader_up();
-}
-
-void unload_from_loader_modified() {
-  unloader_down();
-  color_sorter_piston_up();
-  //intake_block_in();
-  //drive into the loader
-  //chassis.drive_distance(10,chassis.get_absolute_heading(),4,4,chassis.drive_settle_error,chassis.drive_settle_time,2);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+void unload_from_loader(bool end_with_unloader_up) {
+   unloader_down();
+  color_sorter_piston_down();chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(6,6);
 
     for (int i = 0; i < 3; i++) {
@@ -421,13 +409,13 @@ void unload_from_loader_modified() {
     wait(0.75, seconds);
  
   }
-  //wait(3,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
-  //unloader_up();
-
+  if(end_with_unloader_up) {
+    unloader_up();
+  }
+  
 }
-
 
 double toRadians(double degrees) {
   return degrees * (M_PI / 180.0);

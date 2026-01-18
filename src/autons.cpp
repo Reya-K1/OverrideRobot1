@@ -42,7 +42,7 @@ void red_left_interaction() {
   wait(3,seconds);
   chassis.drive_distance(-9);
   unloader_up();
-  vex::task cs = vex::task(color_sort_red_mid);
+  vex::task cs = vex::task(color_sort_mid);
   wait(0.5,sec);
   chassis.turn_to_angle(45);
   chassis.drive_distance(12,chassis.get_absolute_heading(),6,6);

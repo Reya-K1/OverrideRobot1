@@ -22,7 +22,7 @@ void step_1() {
   go_to_RR_loader();   //in front of the first loader
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
-  unload_from_loader();
+  unload_from_loader(true);
   wait(0.5,seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
@@ -37,7 +37,7 @@ void step_1() {
   set_robot_dist_pos();
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
-  unload_from_loader(); //finished unloading from second loader
+  unload_from_loader(true); //finished unloading from second loader
   wait(0.5,seconds);
   chassis.drive_distance(6);
   intake_stop();

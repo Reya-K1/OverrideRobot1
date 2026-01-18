@@ -1,3 +1,9 @@
+
+ enum class GGColor {
+            Unknown   = 0,
+            Red = 1,
+            Blue = 2
+        };
 void drive_distance_pid(float distance);
 void turn_to_angle_pid(float angle);
 void drive_test();
@@ -19,7 +25,7 @@ void go_to_red_low_goal();//
 void go_to_blue_low_goal();//
 void go_to_blue_mid_goal();//
 void go_to_red_mid_goal();//
-void go_to_red_mid_goal_iso();
+void go_to_red_mid_goal_color_sort();
 void go_to_red_mid_goal_iso_blue();
 void go_to_red_low_goal_no_turn();//
 void go_to_blue_low_goal_no_turn();//
@@ -48,14 +54,14 @@ void color_sorter_piston_down();
 void move_in_square();
 bool robot_in_range(float x, float y, float dist);
 
-int color_sort_red_mid();
+int color_sort_mid(GGColor color);
 int color_sort_blue_mid();
+int color_sort_red_mid();
 int color_sort_red_high();
 int color_sort_blue_high();
 
 void grab_from_stack(int color);
-void unload_from_loader();
-void unload_from_loader_modified();
+void unload_from_loader(bool end_with_unloader_up);
 void set_robot_dist_pos();
 void set_robot_dist_pos_loader();
 void set_robot_dist_pos_goal();
