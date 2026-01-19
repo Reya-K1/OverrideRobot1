@@ -9,6 +9,7 @@ const float RIGHT_SENSOR_OFFSET = 6;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
+GGColor targetColor = GGColor::Red;
 
 
 //Sets constants to be more effective for odom movements.
@@ -83,9 +84,9 @@ void intake_block_in(int color){ //if vision sensor is near an object and is blu
 //Task functions:
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_mid(GGColor color){
+int color_sort_mid(){
 while(true){
-   if ((LowOpticalSensor.isNearObject() && isColor(color))){
+   if ((LowOpticalSensor.isNearObject() && isColor(targetColor))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -97,7 +98,7 @@ while(true){
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,100,percent);
     }
-  wait(1,msec);
+  wait(20,msec);
 }
 return 0;
 }
@@ -114,12 +115,13 @@ bool isColor(GGColor color){
 int color_sort_red_high(){
 while(true){
    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerBackTop.spin(forward,90,percent);
+      FlexWheelAdjuster.spin(forward,90,percent);
+      RollerFrontTop.spin(forward,90,percent);
+      RollerFrontBottom.spin(forward,90,percent);
 
     }
+    
     else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
@@ -132,10 +134,10 @@ return 0;
 }
 
 int color_sort_blue_mid() {
-  return color_sort_mid(GGColor::Blue);
+  return color_sort_mid();
 }
 int color_sort_red_mid() {
-  return color_sort_mid(GGColor::Red);
+  return color_sort_mid();
 }
 
 int color_sort_blue_high(){
@@ -380,11 +382,11 @@ void unloader_up(){
 }
 
 void color_sorter_piston_down(){
-  ColorSorterPiston.set(true);
+  ColorSorterPiston.set(false);
 }
 
 void color_sorter_piston_up(){
-  ColorSorterPiston.set(false);
+  ColorSorterPiston.set(true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -403,12 +405,10 @@ void unload_from_loader(bool end_with_unloader_up) {
   color_sorter_piston_down();chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(6,6);
 
-    for (int i = 0; i < 3; i++) {
-    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
-    chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
-    wait(0.75, seconds);
- 
-  }
+
+  chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
+ wait(3,sec);
+
   //move back from the loader
   chassis.drive_distance(-10);
   if(end_with_unloader_up) {

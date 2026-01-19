@@ -50,10 +50,9 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   vex::task colorSort1 = vex::task(color_sort_red_high);
-  color_sorter_piston_down();
-  unload_from_loader(true);
   color_sorter_piston_up();
-  //isolation_red();
+  unload_from_loader(true);
+  // isolation_red();
 }
 
 void auto_Interaction(void) {

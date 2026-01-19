@@ -54,7 +54,7 @@ void color_sorter_piston_down();
 void move_in_square();
 bool robot_in_range(float x, float y, float dist);
 
-int color_sort_mid(GGColor color);
+int color_sort_mid();
 int color_sort_blue_mid();
 int color_sort_red_mid();
 int color_sort_red_high();
@@ -66,3 +66,5 @@ void set_robot_dist_pos();
 void set_robot_dist_pos_loader();
 void set_robot_dist_pos_goal();
 void set_robot_dist_pos_low_range();
+
+bool isColor(GGColor color);
