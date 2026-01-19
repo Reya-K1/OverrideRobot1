@@ -5,9 +5,10 @@
 //--------------------------------------------------------------------------------------------------
 
   void isolation_red(){
-    chassis.set_coordinates(-49, 16, 0);
+    chassis.set_coordinates(-49, 16, 0); 
     color_sorter_piston_down();
     //unload from loader
+    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader(true); //puts unloader up at end
