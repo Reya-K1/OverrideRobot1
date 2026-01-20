@@ -382,11 +382,11 @@ void unloader_up(){
 }
 
 void color_sorter_piston_down(){
-  ColorSorterPiston.set(false);
+  ColorSorterPiston.set(true);
 }
 
 void color_sorter_piston_up(){
-  ColorSorterPiston.set(true);
+  ColorSorterPiston.set(false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -407,7 +407,7 @@ void unload_from_loader(bool end_with_unloader_up) {
 
 
   chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
- wait(3,sec);
+ wait(1.5,sec);
 
   //move back from the loader
   chassis.drive_distance(-10);

@@ -7,6 +7,7 @@
   void isolation_red(){
     chassis.set_coordinates(-49, 16, 0); 
     color_sorter_piston_down();
+    
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
     go_to_RL_loader();
@@ -28,6 +29,7 @@
     chassis.drive_distance(8);
     score_in_high();
     wait(10,seconds);
+
     //score in middle goal
     go_to_red_mid_goal_color_sort();
     score_in_middle();
