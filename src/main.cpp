@@ -49,16 +49,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-//   unloader_up();
-//   chassis.drive_distance(-60);
-//   wait(15,sec);
-//   for(int i = 0; i<10; i++){
-//     move_in_square();
-//   }
-//   vex::task colorSort1 = vex::task(color_sort_red_high);
-//   color_sorter_piston_up();
-  //unload_from_loader(true);
-  isolation_red();
+  step_1();
+  step_2();
 
 
 }

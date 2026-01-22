@@ -166,7 +166,7 @@ return 1;
 void score_in_middle(){
   RollerFrontTop.spin(reverse);
   RollerFrontBottom.spin(forward);
-  RollerBackTop.spin(reverse);
+  RollerBackTop.spin(reverse, 100, percent);
   FlexWheelAdjuster.spin(forward);
 }
 
@@ -400,7 +400,7 @@ void color_sorter_piston_up(){
  * then turns to face the loader, intakes the block, waits for 5 seconds, and finally
  * drives backwards to get away from the loader and raises the unloader.
  */
-void unload_from_loader(bool end_with_unloader_up) {
+void unload_from_loader(bool c) {
    unloader_down();
   color_sorter_piston_down();chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(6,6);
