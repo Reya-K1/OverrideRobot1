@@ -49,10 +49,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.set_coordinates(0,0,0);
-  chassis.drive_to_pose(-20,-20,135);
-
- // go_to_pos_fast(10,10);
+  step_1();
+  step_2();
 }
 
 void auto_Interaction(void) {
