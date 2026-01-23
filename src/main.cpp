@@ -49,7 +49,10 @@ PORT3,     -PORT4,
 bool firstAutoFlag = true;
 
 void auto_Isolation(void) {
-  isolation_blue();
+  chassis.set_coordinates(0,0,0);
+  chassis.drive_to_pose(-20,-20,135);
+
+ // go_to_pos_fast(10,10);
 }
 
 void auto_Interaction(void) {
@@ -68,7 +71,7 @@ void autonomous(void) {
 void usercontrol(void) {
   // User control code here, inside the loop
   while (1) {
-    set_robot_dist_pos();
+    set_robot_dist_pos(50,3,3);
     Controller.ButtonLeft.pressed(intake_block_in);
     Controller.ButtonLeft.released(intake_stop);
     Controller.ButtonRight.pressed(score_in_middle);

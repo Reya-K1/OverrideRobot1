@@ -11,14 +11,14 @@ void step_1() {
   chassis.drive_distance(-30); //out of park
   chassis.turn_to_angle(startAngle);
   chassis.set_coordinates(-36,0,chassis.get_absolute_heading());
-  set_robot_dist_pos();
+  set_robot_dist_pos(50,3,3);
   chassis.drive_distance(8);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(35);
-  score_in_low(); //knock blocks away
+  score_in_low(100); //knock blocks away
   chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-10);
-  set_robot_dist_pos();
+  set_robot_dist_pos(50,3,3);
   go_to_RR_loader();   //in front of the first loader
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
@@ -26,7 +26,7 @@ void step_1() {
   wait(0.5,seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
-  set_robot_dist_pos_loader();
+  set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(startAngle+90);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
@@ -34,7 +34,7 @@ void step_1() {
   intake_stop();
   chassis.drive_distance(17);
   chassis.drive_distance(-17);
-  set_robot_dist_pos();
+  set_robot_dist_pos(50,3,3);
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
   unload_from_loader(); //finished unloading from second loader
@@ -44,7 +44,7 @@ void step_1() {
   wait(0.1,seconds);
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
-  set_robot_dist_pos_loader(); //shd be at (-48, 48)
+  set_robot_dist_pos(50,6,3); //shd be at (-48, 48)
   wait(0.1,seconds);
 }
 
@@ -59,7 +59,7 @@ void step_2() {
   intake_stop();
   //score_in_middle_slow();
   chassis.drive_distance(10, 135);
-  score_in_middle();
+  score_in_middle(100);
   wait(3, sec);
   intake_stop();
   chassis.drive_distance(-15);
@@ -68,14 +68,14 @@ void step_2() {
   //colorsorts2.resume(); //will pick blocks on way to low goal
   chassis.drive_distance(52);
   chassis.turn_to_angle(90);
-  set_robot_dist_pos_goal(); //gets new distance after scoring on middle
+  set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
   chassis.drive_distance(5); 
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   chassis.drive_distance(4);
   //colorsorts2.stop();
   intake_stop();
-  score_in_low();
+  score_in_low(100);
   wait(3, sec);
   chassis.drive_distance(-21.5);
   chassis.turn_to_angle(180);

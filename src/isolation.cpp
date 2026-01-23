@@ -1,5 +1,37 @@
 #include "vex.h"
 
+void go_to_RL_high_goal_iso(){
+  go_to_pos(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+2,90);
+  chassis.drive_distance(2);
+}
+
+void go_to_red_mid_goal_iso(){
+  vex::task cs = vex::task(color_sort_red_mid);
+  go_to_pos(-24,24,135);
+  wait(0.2,sec);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
+void go_to_red_mid_goal_iso_blue(){
+  vex::task cs = vex::task(color_sort_red_mid);
+  go_to_pos(-24,24,135);
+  wait(0.2,sec);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
+void go_to_RL_loader_iso(){
+  chassis.turn_to_point(-get_MAP_LOADER_X_ABS(),get_MAP_LOADER_Y_ABS()-0.5);
+  chassis.drive_distance(hypot(-get_MAP_LOADER_X_ABS()-chassis.get_kalman_x_pos(),get_MAP_LOADER_Y_ABS()-0.5-chassis.get_kalman_y_pos()));
+  chassis.drive_distance(4,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(270);
+}
+
+
+
+
 //--------------------------------------------------------------------------------------------------
 //isolation functions:
 //--------------------------------------------------------------------------------------------------
@@ -8,16 +40,16 @@
     chassis.set_coordinates(-49, 16, 0);
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_red_high);
-    unload_from_loader_modified();
+    unload_from_loader();
     wait(0.1,seconds);
     chassis.turn_to_angle(270);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
-    set_robot_dist_pos_low_range();
+    set_robot_dist_pos(30,3,3);
     wait(0.1,seconds);
     intake_stop();
     colorSort1.stop();
     go_to_red_mid_goal_iso();
-    score_in_middle();
+    score_in_middle(100);
   }
 
 //works bc field corners are mirrored
@@ -25,14 +57,15 @@
     chassis.set_coordinates(-49, 16, 0);
     go_to_RL_loader();
     vex::task colorSort1 = vex::task(color_sort_blue_high);
-    unload_from_loader_modified();
+    unload_from_loader();
     wait(0.1,seconds);
     chassis.turn_to_angle(270);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
-    set_robot_dist_pos_low_range();
+    set_robot_dist_pos(30,3,3);
     wait(0.1,seconds);
     intake_stop();
     colorSort1.stop();
     go_to_red_mid_goal_iso_blue();
-    score_in_middle();
+    score_in_middle(100);
   }
+

@@ -70,7 +70,7 @@ void red_left_interaction() {
       go_to_red_mid_goal();
       colorSort.stop();
       intake_stop();
-      score_in_middle();
+      score_in_middle(100);
       wait(2,sec);
       intake_stop();
       colorSort.resume();
@@ -111,7 +111,7 @@ void blue_left_interaction() {
   wait(3,sec);
   chassis.turn_to_angle(0);
   chassis.drive_distance(8.5);
-  score_in_middle();
+  score_in_middle(100);
   wait(10,sec);
   chassis.drive_distance(-0.5);
 }
