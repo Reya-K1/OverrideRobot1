@@ -1,9 +1,9 @@
 #include "vex.h"
 //Field location constants
 const float MAP_LOADER_Y_ABS = 48;
-const float MAP_HG_Y_ABS = 48;
+const float MAP_HG_Y_ABS = 50; //supposed to be 48 but changing it to 50
 const float MAP_LOADER_x_ABS = 45;
-const float MAP_HG_X_ABS = 36;
+const float MAP_HG_X_ABS = 35.5; //supposed to be 36 but changing it to 35.5
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7;
 const float RIGHT_SENSOR_OFFSET = 6;
@@ -119,53 +119,44 @@ void score_in_middle(){
 // Color Sort Functions
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_red_mid(){
+int color_sort_mid(){
 while(true){
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && isColor(targetColor))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,50,percent);
     }
-    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+    else{ //if a wrong block detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,100,percent);
     }
-  wait(1,msec);
+  wait(20,msec);
 }
 return 0;
 }
 
-int color_sort_blue_mid(){
-while(true){
-  if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
-    }
-  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(reverse,1,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,100,percent);
-  }
-  wait(1,msec);
-}
-return 1;
+bool isColor(GGColor color){
+  if(color == GGColor::Blue && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240) {
+    return true;
+  } else if (color == GGColor::Red && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20)) {
+    return true;
+  } 
+  return false;
 }
 
 int color_sort_red_high(){
 while(true){
    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerBackTop.spin(forward,90,percent);
+      FlexWheelAdjuster.spin(forward,90,percent);
+      RollerFrontTop.spin(forward,90,percent);
+      RollerFrontBottom.spin(forward,90,percent);
 
     }
+    
     else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
@@ -175,6 +166,13 @@ while(true){
   wait(1,msec);
 }
 return 0;
+}
+
+int color_sort_blue_mid() {
+  return color_sort_mid();
+}
+int color_sort_red_mid() {
+  return color_sort_mid();
 }
 
 int color_sort_blue_high(){
@@ -208,6 +206,18 @@ void unloader_up(){
   UnloadPiston.set(false);
 }
 
+void color_sorter_piston_down(){
+  ColorSorterPiston.set(true);
+}
+
+void color_sorter_piston_up(){
+  ColorSorterPiston.set(false);
+}
+
+//--------------------------------------------------------------------------------------------------
+//utility functions:
+//--------------------------------------------------------------------------------------------------
+
 /**
  * Unload a block from a loader and move away from it.
  * This function assumes that the robot is currently in front of the loader 20 inches away, with the intake / color sort on.
@@ -232,6 +242,17 @@ bool robot_in_range(float x, float y, float dist){
   }
   return false;
 }
+void unload_from_loader(bool c) {
+  unloader_down();
+  color_sorter_piston_down();chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  chassis.drive_with_voltage(6,6);
+  chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
+  wait(1.5,sec);
+  //move back from the loader
+  chassis.drive_distance(-10);
+  unloader_up();
+}
+
 
 /**
  * Sets the odometry position based on distance sensors.

@@ -23,6 +23,7 @@ motor FlexWheelAdjuster = motor(PORT10, ratio6_1, false);
 
 //Pistons
 digital_out UnloadPiston = digital_out(Brain.ThreeWirePort.H);
+digital_out ColorSorterPiston = digital_out(Brain.ThreeWirePort.E);
 
 //Sensors
 gps GPSSensor = gps(PORT21, 0.00, -7.00, inches, 180.00);

@@ -19,6 +19,7 @@ extern motor FlexWheelAdjuster;
 
 //Pistons
 extern digital_out UnloadPiston;
+extern digital_out ColorSorterPiston;
 
 //Sensors
 extern aivision HighAIVisionSensor;

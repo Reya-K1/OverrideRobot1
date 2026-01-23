@@ -17,12 +17,15 @@ float get_MAP_HG_X_ABS();
 //Color sort functions (must be used in a task)
 int color_sort_red_mid();
 int color_sort_blue_mid();
+int color_sort_red_mid();
 int color_sort_red_high();
 int color_sort_blue_high();
 
 //Other util functions
 void unloader_up();
 void unloader_down();
+void color_sorter_piston_down();
+void color_sorter_piston_up();
 void unload_from_loader();
 bool robot_in_range(float x, float y, float dist);
 void set_robot_dist_pos(float maxDist, float xRange, float yRange);

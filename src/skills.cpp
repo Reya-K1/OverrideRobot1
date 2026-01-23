@@ -8,22 +8,22 @@ extern const float skills_drive_settle_time = 150;
 void step_1() {
   float startAngle = 270;
   chassis.set_heading(startAngle);
-  chassis.drive_distance(-30); //out of park
+  chassis.drive_distance(-25); //out of park
   chassis.turn_to_angle(startAngle);
-  chassis.set_coordinates(-36,0,chassis.get_absolute_heading());
-  set_robot_dist_pos(50,3,3);
-  chassis.drive_distance(8);
+  chassis.set_coordinates(-41,0,chassis.get_absolute_heading());
+  set_robot_dist_pos();
+  chassis.drive_distance(3);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(35);
-  score_in_low(100); //knock blocks away
-  chassis.drive_distance(8,chassis.get_absolute_heading(), 6,6);
-  chassis.drive_distance(-10);
-  set_robot_dist_pos(50,3,3);
+  score_in_low(); //knock blocks away
+  chassis.drive_distance(4,chassis.get_absolute_heading(), 6,6);
+  chassis.drive_distance(-6);
+  set_robot_dist_pos();
   go_to_RR_loader();   //in front of the first loader
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
-  unload_from_loader();
-  wait(0.5,seconds);
+  unload_from_loader(true);
+  wait(0.1, seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
   set_robot_dist_pos(50,6,3);
@@ -37,8 +37,8 @@ void step_1() {
   set_robot_dist_pos(50,3,3);
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
-  unload_from_loader(); //finished unloading from second loader
-  wait(0.5,seconds);
+  unload_from_loader(true); //finished unloading from second loader
+  wait(0.1,seconds);
   chassis.drive_distance(6);
   intake_stop();
   wait(0.1,seconds);
@@ -51,6 +51,7 @@ void step_1() {
 void step_2() {
   float startAngle = 270; //same as step 1
   go_to_mid_goal_stack();
+  color_sorter_piston_up();
   wait(0.1, seconds);
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
   chassis.drive_distance(12);
@@ -75,8 +76,8 @@ void step_2() {
   chassis.drive_distance(4);
   //colorsorts2.stop();
   intake_stop();
-  score_in_low(100);
-  wait(3, sec);
+  score_in_low();
+  wait(1.5, sec);
   chassis.drive_distance(-21.5);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28.5);
