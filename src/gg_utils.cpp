@@ -303,8 +303,10 @@ void go_to_RL_high_goal(){
 //made absolute value +2 bigger for y
 void go_to_RL_high_goal_iso(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS+2,90);
-  chassis.drive_distance(2);
+  color_sorter_piston_up();
+  go_to_pos(-40,50,90);
+  color_sorter_piston_down();
+  chassis.drive_distance(8);
 }
 
 void go_to_red_mid_goal(){
@@ -411,11 +413,11 @@ void unload_from_loader(bool c) {
 
   //move back from the loader
   chassis.drive_distance(-10);
-  if(end_with_unloader_up) {
+ // if(end_with_unloader_up) {
     unloader_up();
   }
   
-}
+//}
 
 double toRadians(double degrees) {
   return degrees * (M_PI / 180.0);
