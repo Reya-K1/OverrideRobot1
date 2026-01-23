@@ -119,44 +119,53 @@ void score_in_middle(){
 // Color Sort Functions
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_mid(){
+int color_sort_red_mid(){
 while(true){
-   if ((LowOpticalSensor.isNearObject() && isColor(targetColor))){
+   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,50,percent);
     }
-    else{ //if a wrong block detected, then spin so whatever is in basket stays, and new blocks leave bot
+    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,100,percent);
     }
-  wait(20,msec);
+  wait(1,msec);
 }
 return 0;
 }
 
-bool isColor(GGColor color){
-  if(color == GGColor::Blue && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240) {
-    return true;
-  } else if (color == GGColor::Red && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20)) {
-    return true;
-  } 
-  return false;
+int color_sort_blue_mid(){
+while(true){
+  if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
+      RollerBackTop.spin(forward,100,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(reverse,100,percent);
+      RollerFrontBottom.spin(forward,50,percent);
+    }
+  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      RollerBackTop.spin(reverse,1,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(reverse,100,percent);
+      RollerFrontBottom.spin(forward,100,percent);
+  }
+  wait(1,msec);
+}
+return 1;
 }
 
 int color_sort_red_high(){
 while(true){
    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
-      RollerBackTop.spin(forward,90,percent);
-      FlexWheelAdjuster.spin(forward,90,percent);
-      RollerFrontTop.spin(forward,90,percent);
-      RollerFrontBottom.spin(forward,90,percent);
+      RollerBackTop.spin(forward,100,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,50,percent);
 
     }
-    
     else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(reverse,1,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
@@ -166,13 +175,6 @@ while(true){
   wait(1,msec);
 }
 return 0;
-}
-
-int color_sort_blue_mid() {
-  return color_sort_mid();
-}
-int color_sort_red_mid() {
-  return color_sort_mid();
 }
 
 int color_sort_blue_high(){
@@ -193,6 +195,7 @@ while(true){
 }
 return 1;
 }
+
 
 //--------------------------------------------------------------------------------------------------
 // Other Util Functions

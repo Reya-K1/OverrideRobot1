@@ -11,18 +11,18 @@ void step_1() {
   chassis.drive_distance(-25); //out of park
   chassis.turn_to_angle(startAngle);
   chassis.set_coordinates(-41,0,chassis.get_absolute_heading());
-  set_robot_dist_pos();
+  set_robot_dist_pos(50,3,3);
   chassis.drive_distance(3);
   chassis.turn_to_angle(startAngle-90);
   chassis.drive_distance(35);
   score_in_low(); //knock blocks away
   chassis.drive_distance(4,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
-  set_robot_dist_pos();
+  set_robot_dist_pos(50,3,3);
   go_to_RR_loader();   //in front of the first loader
   //vex::task colorSort1 = vex::task(color_sort_red_high);
   intake_block_in();
-  unload_from_loader(true);
+  unload_from_loader();
   wait(0.1, seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
@@ -37,7 +37,7 @@ void step_1() {
   set_robot_dist_pos(50,3,3);
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
-  unload_from_loader(true); //finished unloading from second loader
+  unload_from_loader(); //finished unloading from second loader
   wait(0.1,seconds);
   chassis.drive_distance(6);
   intake_stop();
