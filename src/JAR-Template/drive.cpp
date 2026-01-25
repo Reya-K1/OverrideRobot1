@@ -582,13 +582,11 @@ void Drive::drive_to_pose(float X_position, float Y_position, float angle, float
   float target_distance = hypot(X_position-get_X_position(),Y_position-get_Y_position());
   PID drivePID(target_distance, drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
   PID headingPID(to_deg(atan2(X_position-get_X_position(),Y_position-get_Y_position()))-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
-  
   bool line_settled = is_line_settled(X_position, Y_position, angle, get_X_position(), get_Y_position());
   bool prev_line_settled = is_line_settled(X_position, Y_position, angle, get_X_position(), get_Y_position());
   bool crossed_center_line = false;
   bool center_line_side = is_line_settled(X_position, Y_position, angle+90, get_X_position(), get_Y_position());
   bool prev_center_line_side = center_line_side;
-
   while(!drivePID.is_settled()){
     line_settled = is_line_settled(X_position, Y_position, angle, get_X_position(), get_Y_position());
     if(line_settled && !prev_line_settled){ break; }
@@ -605,51 +603,30 @@ void Drive::drive_to_pose(float X_position, float Y_position, float angle, float
     float carrot_Y = Y_position - cos(to_rad(angle)) * (lead * target_distance + setback);
 
     float drive_error = hypot(carrot_X-get_X_position(),carrot_Y-get_Y_position());
-    
-    // Calculate raw heading error first
     float heading_error = reduce_negative_180_to_180(to_deg(atan2(carrot_X-get_X_position(),carrot_Y-get_Y_position()))-get_absolute_heading());
-    
-    // Determine if we are in the "Final Adjustment" phase
-    bool close_to_target = (drive_error<drive_settle_error || crossed_center_line || drive_error < setback);
 
-    if (close_to_target) { 
-      // Close to target: Face the exact final angle.
-      // Do NOT use reduce_negative_90_to_90 here, or it might face backwards.
+    if (drive_error<drive_settle_error || crossed_center_line || drive_error < setback) { 
       heading_error = reduce_negative_180_to_180(angle-get_absolute_heading()); 
-      drive_error = target_distance; // Force drive error to actual distance
+      drive_error = target_distance;
     }
     
     float drive_output = drivePID.compute(drive_error);
 
-    // Only use "Boomerang" optimization (reversing direction) if we are NOT at the very end
-    if (!close_to_target) {
-        float heading_scale_factor = cos(to_rad(heading_error));
-        drive_output *= heading_scale_factor;
-        heading_error = reduce_negative_90_to_90(heading_error);
-    }
-
+    float heading_scale_factor = cos(to_rad(heading_error));
+    drive_output*=heading_scale_factor;
+    heading_error = reduce_negative_90_to_90(heading_error);
     float heading_output = headingPID.compute(heading_error);
 
-    // Note: If close_to_target is true, heading_scale_factor wasn't calculated.
-    // However, if close_to_target is true, drive_error is likely very small, so drive_output is small anyway.
-    // If you want to clamp the drive_output during the turn, you can do it here.
-    if (close_to_target) {
-        drive_output = 0; // Optional: Force 0 drive if you just want to turn in place at the end
-    } else {
-        float heading_scale_factor = cos(to_rad(heading_error)); // Recalculate for clamping context if needed
-        drive_output = clamp(drive_output, -fabs(heading_scale_factor)*drive_max_voltage, fabs(heading_scale_factor)*drive_max_voltage);
-    }
-
+    drive_output = clamp(drive_output, -fabs(heading_scale_factor)*drive_max_voltage, fabs(heading_scale_factor)*drive_max_voltage);
     heading_output = clamp(heading_output, -heading_max_voltage, heading_max_voltage);
+
     drive_output = clamp_min_voltage(drive_output, drive_min_voltage);
 
     drive_with_voltage(left_voltage_scaling(drive_output, heading_output), right_voltage_scaling(drive_output, heading_output));
     task::sleep(10);
   }
-
-  // --- FIX 1: STOP THE MOTORS ---
-  drive_with_voltage(0, 0); 
 }
+
 /**
  * Turns to a specified point on the field.
  * Functions similarly to turn_to_angle() except with a point. The
