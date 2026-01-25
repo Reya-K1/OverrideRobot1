@@ -52,7 +52,7 @@ void auto_Isolation(void) {
   // step_1();
   // step_2();
   //isolation_red();
-  isolation_red();
+  vex::task cs = vex::task(color_sort_red_mid);
 }
 
 void auto_Interaction(void) {
