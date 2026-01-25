@@ -187,12 +187,12 @@ while(true){
       RollerFrontBottom.spin(forward,50,percent);
     }
   else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(reverse,1,percent);
+      RollerBackTop.spin(forward,30,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
       RollerFrontBottom.spin(forward,100,percent);
   }
-  wait(1,msec);
+  wait(5,msec);
 }
 return 1;
 }
