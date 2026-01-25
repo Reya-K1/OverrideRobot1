@@ -126,7 +126,7 @@ while(true){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerFrontBottom.spin(forward,80,percent);
     }
   else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
@@ -145,7 +145,7 @@ while(true){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerFrontBottom.spin(forward,80,percent);
     }
   else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
@@ -164,7 +164,7 @@ while(true){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerFrontBottom.spin(forward,80,percent);
 
     }
     else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
@@ -184,7 +184,7 @@ while(true){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,50,percent);
+      RollerFrontBottom.spin(forward,80,percent);
     }
   else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);

@@ -53,8 +53,6 @@ void auto_Isolation(void) {
   // step_2();
   //isolation_red();
   vex::task cs = vex::task(color_sort_red_mid);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
 }
 
 void auto_Interaction(void) {
