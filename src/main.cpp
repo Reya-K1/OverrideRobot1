@@ -49,8 +49,10 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  step_1();
-  step_2();
+  // step_1();
+  // step_2();
+  //isolation_red();
+  isolation_red();
 }
 
 void auto_Interaction(void) {
