@@ -234,7 +234,7 @@ void unload_from_loader() {
   //drive into the loader
   chassis.drive_distance(20,chassis.get_absolute_heading(),10,10,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(8,8);
-  wait(3,seconds);
+  wait(2.9,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();
@@ -406,7 +406,7 @@ void go_to_blue_mid_goal(){
 }
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(24,24,315);
+  go_to_pos(24,24,225);
   chassis.drive_distance(13); 
 }
 

@@ -23,7 +23,6 @@ void step_1() {
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unload_from_loader();
-  wait(0.1, seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
   colorsorts1.stop();
@@ -65,25 +64,26 @@ void step_2() {
   //wait(1, sec);
   intake_stop();
   score_in_middle(10);
-  chassis.drive_distance(10, 135);
+  chassis.drive_distance(14, 135);
   score_in_middle(100);
-  wait(3, sec);
+  wait(3.5, sec);
   intake_stop();
-  chassis.drive_distance(-15);
+  chassis.drive_distance(-19);
   chassis.turn_to_angle(90);
   intake_block_in();
   //colorsorts2.resume(); //will pick blocks on way to low goal
-  chassis.drive_distance(58);
+  chassis.drive_distance(60);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
+  chassis.drive_distance(-2);
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
-  chassis.drive_distance(4);
+  chassis.drive_distance(5);
   //colorsorts2.stop();
   intake_stop();
   score_in_low();
-  wait(1.5, sec);
-  chassis.drive_distance(-21.5);
+  wait(3, sec);
+  chassis.drive_distance(-22.5);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28.5);
   chassis.turn_to_angle(270);
@@ -91,5 +91,5 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line with the goal
+  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
 }
