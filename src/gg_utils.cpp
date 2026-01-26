@@ -406,7 +406,7 @@ void go_to_blue_mid_goal(){
 }
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(24,-24,315);
+  go_to_pos(24,24,315);
   chassis.drive_distance(13); 
 }
 

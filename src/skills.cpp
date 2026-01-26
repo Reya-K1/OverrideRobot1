@@ -19,7 +19,7 @@ void step_1() {
   chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
   set_robot_dist_pos(50,3,3);
-  go_to_RR_loader();   //in front of the first loader
+  go_to_RR_loader(); //in front of the first loader
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unload_from_loader();
@@ -38,12 +38,12 @@ void step_1() {
   chassis.drive_distance(17);  //knock blocks away
   chassis.drive_distance(-14);
   set_robot_dist_pos(50,3,3);
-  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  vex::task colorsorts2 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
+  unloader_down();//down earlier bc of short distance to loader
   go_to_RL_loader(); //in front of the second loader
-  intake_block_in();
   unload_from_loader(); //finished unloading from second loader
-  colorsorts1.stop();
+  colorsorts2.stop();
   color_sorter_piston_up(); //color sort done
   chassis.drive_distance(6);
   intake_stop();
@@ -73,10 +73,9 @@ void step_2() {
   chassis.turn_to_angle(90);
   intake_block_in();
   //colorsorts2.resume(); //will pick blocks on way to low goal
-  chassis.drive_distance(52);
+  chassis.drive_distance(58);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
-  chassis.drive_distance(5); 
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   chassis.drive_distance(4);
