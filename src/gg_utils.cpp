@@ -248,7 +248,8 @@ bool robot_in_range(float x, float y, float dist){
 }
 void unload_from_loader(bool c) {
   unloader_down();
-  color_sorter_piston_down();chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  color_sorter_piston_down();
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(6,6);
   chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
   wait(1.5,sec);

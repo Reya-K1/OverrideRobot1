@@ -49,10 +49,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  // step_1();
-  // step_2();
-  //isolation_red();
-  vex::task cs = vex::task(color_sort_red_mid);
+  step_1();
+  step_2();
 }
 
 void auto_Interaction(void) {
@@ -66,7 +64,6 @@ void autonomous(void) {
     auto_Isolation();
   else 
     auto_Interaction();
-
 }
 
 void usercontrol(void) {

@@ -11,40 +11,46 @@ void step_1() {
   chassis.drive_distance(-25); //out of park
   chassis.turn_to_angle(startAngle);
   chassis.set_coordinates(-41,0,chassis.get_absolute_heading());
-  set_robot_dist_pos(50,3,3);
+  set_robot_dist_pos(75,3,3);
   chassis.drive_distance(3);
-  chassis.turn_to_angle(startAngle-90);
+  chassis.turn_to_angle(180);
   chassis.drive_distance(35);
   score_in_low(); //knock blocks away
-  chassis.drive_distance(4,chassis.get_absolute_heading(), 6,6);
+  chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
   set_robot_dist_pos(50,3,3);
   go_to_RR_loader();   //in front of the first loader
-  //vex::task colorSort1 = vex::task(color_sort_red_high);
-  intake_block_in();
+  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  color_sorter_piston_down();
   unload_from_loader();
   wait(0.1, seconds);
   chassis.drive_distance(6);
   //finished unloading from first loader
+  colorsorts1.stop();
+  color_sorter_piston_up(); //color sort done
+  chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(startAngle+90);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
   wait(0.1,sec);
   intake_stop();
-  chassis.drive_distance(17);
-  chassis.drive_distance(-17);
+  chassis.drive_distance(17);  //knock blocks away
+  chassis.drive_distance(-14);
   set_robot_dist_pos(50,3,3);
+  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  color_sorter_piston_down();
   go_to_RL_loader(); //in front of the second loader
   intake_block_in();
   unload_from_loader(); //finished unloading from second loader
-  wait(0.1,seconds);
+  colorsorts1.stop();
+  color_sorter_piston_up(); //color sort done
   chassis.drive_distance(6);
   intake_stop();
-  wait(0.1,seconds);
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
-  set_robot_dist_pos(50,6,3); //shd be at (-48, 48)
+  chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
+  set_robot_dist_pos(50,6,3);
   wait(0.1,seconds);
 }
 
@@ -58,7 +64,7 @@ void step_2() {
   //colorsorts2.stop();
   //wait(1, sec);
   intake_stop();
-  //score_in_middle_slow();
+  score_in_middle(10);
   chassis.drive_distance(10, 135);
   score_in_middle(100);
   wait(3, sec);
@@ -83,9 +89,8 @@ void step_2() {
   chassis.drive_distance(28.5);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
-  //park_in_blue
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 make it line with the goal
+  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line with the goal
 }
