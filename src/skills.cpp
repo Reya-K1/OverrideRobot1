@@ -18,16 +18,16 @@ void step_1() {
   score_in_low(); //knock blocks away
   chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
-  set_robot_dist_pos(50,3,3);
+  set_robot_dist_pos(50,3,3);\
   go_to_RR_loader(); //in front of the first loader
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unload_from_loader();
-  chassis.drive_distance(6);
+  chassis.drive_distance(5);
   //finished unloading from first loader
   colorsorts1.stop();
   color_sorter_piston_up(); //color sort done
-  chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
+  chassis.set_coordinates(-47,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(startAngle+90);
