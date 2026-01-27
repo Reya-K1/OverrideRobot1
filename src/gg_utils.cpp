@@ -5,8 +5,8 @@ const float MAP_HG_Y_ABS = 50; //supposed to be 48 but changing it to 50
 const float MAP_LOADER_x_ABS = 45;
 const float MAP_HG_X_ABS = 35.5; //supposed to be 36 but changing it to 35.5
 const float FRONT_SENSOR_OFFSET = 7.5; 
-const float LEFT_SENSOR_OFFSET  = 7;
-const float RIGHT_SENSOR_OFFSET = 6;
+const float LEFT_SENSOR_OFFSET  = 7.5;
+const float RIGHT_SENSOR_OFFSET = 6.8;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
