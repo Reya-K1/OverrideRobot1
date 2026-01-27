@@ -44,11 +44,11 @@ void step_1() {
   unload_from_loader(); //finished unloading from second loader
   colorsorts2.stop();
   color_sorter_piston_up(); //color sort done
-  chassis.drive_distance(6);
+  chassis.drive_distance(5);
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
-  chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
+  chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   wait(0.1,seconds);
 }
