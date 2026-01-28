@@ -36,16 +36,27 @@ void move_in_square(){
   chassis.turn_to_angle(0);
 }
 
-void red_left_interaction() {
+void red_left_interaction_get_blocks() {
   int blockCounter = 0;
-  vex::task colorSort = vex::task(color_sort_red_mid);
+  vex::task colorSort = vex::task(color_sort_red_high);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   //check if isolation ended well, if not go to mid goal
   if(!(robot_in_range(-18,18, 4))) {
     go_to_red_mid_goal();
   }
+  else{
+    chassis.set_coordinates(-18,18,135);
+  }
   wait(2,sec);
+  colorSort.stop();
+  intake_stop();
+  score_in_middle();
+  intake_stop();
+  vex::task colorSort2 = vex::task(color_sort_red_high);
   chassis.drive_distance(-4);
+  go_to_RL_loader();
+  unload_from_loader();
+  //
   chassis.turn_to_angle(190,11);
   chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
   go_to_pos(-18,-18,-45);
