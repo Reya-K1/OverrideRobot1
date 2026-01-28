@@ -48,9 +48,9 @@ void step_1() {
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
   color_sorter_piston_up(); //color sort done
-  chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
+  chassis.set_coordinates(-53,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,6,3);
-  wait(0.1,seconds);
+  wait(5,seconds);
 }
 
 void step_2() {
@@ -77,9 +77,9 @@ void step_2() {
   chassis.drive_distance(-2);
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
+  intake_stop();
   chassis.drive_distance(5);
   //colorsorts2.stop();
-  intake_stop();
   score_in_low();
   wait(5, sec);
   chassis.drive_distance(-22.5);
@@ -90,5 +90,5 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-31, 32, 135); //(-32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
+  go_to_pos(-32, 32, 135); //(-32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
 }
