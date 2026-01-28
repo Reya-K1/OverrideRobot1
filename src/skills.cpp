@@ -18,20 +18,20 @@ void step_1() {
   score_in_low(); //knock blocks away
   chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
-  set_robot_dist_pos(50,3,3);\
+  set_robot_dist_pos(50,3,3);
   go_to_RR_loader(); //in front of the first loader
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unload_from_loader();
   chassis.drive_distance(5);
   //finished unloading from first loader
-  colorsorts1.stop();
-  color_sorter_piston_up(); //color sort done
+  colorsorts1.stop(); //color sort done
   chassis.set_coordinates(-47,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(startAngle+90);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
+  color_sorter_piston_up();
   wait(0.1,sec);
   intake_stop();
   chassis.drive_distance(17);  //knock blocks away
@@ -43,25 +43,24 @@ void step_1() {
   go_to_RL_loader(); //in front of the second loader
   unload_from_loader(); //finished unloading from second loader
   colorsorts2.stop();
-  color_sorter_piston_up(); //color sort done
   chassis.drive_distance(5);
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
+  color_sorter_piston_up(); //color sort done
   chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
-  set_robot_dist_pos(50,6,3);
+  set_robot_dist_pos(30,6,3);
   wait(0.1,seconds);
 }
 
 void step_2() {
   float startAngle = 270; //same as step 1
   go_to_mid_goal_stack();
-  color_sorter_piston_up();
   wait(0.1, seconds);
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
   chassis.drive_distance(12);
   //colorsorts2.stop();
-  //wait(1, sec);
+  wait(1, sec);
   intake_stop();
   score_in_middle(10);
   chassis.drive_distance(14, 135);
@@ -91,5 +90,5 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-30, 32, 135); //(32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
+  go_to_pos(-31, 32, 135); //(-32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
 }
