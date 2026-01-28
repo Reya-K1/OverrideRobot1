@@ -90,5 +90,5 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-32, 32, 135); //(-32,32) would have been symmetric, but we r landing little right instead of center. 30 makes it line w/ the goal
+  go_to_pos(-32, 32, 135); //(-32,32) would have been symmetric
 }
