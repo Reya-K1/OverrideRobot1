@@ -19,6 +19,7 @@ void step_1() {
   chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
   set_robot_dist_pos(50,3,3);
+  unloader_down();
   go_to_RR_loader(); //in front of the first loader
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
@@ -32,7 +33,6 @@ void step_1() {
   chassis.turn_to_angle(startAngle+90);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
   color_sorter_piston_up();
-  wait(0.1,sec);
   intake_stop();
   chassis.drive_distance(17);  //knock blocks away
   chassis.drive_distance(-14);
@@ -50,7 +50,7 @@ void step_1() {
   color_sorter_piston_up(); //color sort done
   chassis.set_coordinates(-53,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,6,3);
-  wait(5,seconds);
+  wait(0.1,seconds);
 }
 
 void step_2() {
@@ -60,10 +60,9 @@ void step_2() {
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
   chassis.drive_distance(12);
   //colorsorts2.stop();
-  wait(1, sec);
   intake_stop();
   score_in_middle(10);
-  chassis.drive_distance(14, 135);
+  chassis.drive_distance(11, 135);
   score_in_middle(100);
   wait(5.5, sec);
   intake_stop();
@@ -74,7 +73,7 @@ void step_2() {
   chassis.drive_distance(60);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
-  chassis.drive_distance(-2);
+  chassis.drive_distance(-4);
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   intake_stop();
@@ -84,7 +83,7 @@ void step_2() {
   wait(5, sec);
   chassis.drive_distance(-22.5);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(28.5);
+  chassis.drive_distance(27.5);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
 }
