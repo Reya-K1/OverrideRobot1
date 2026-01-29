@@ -24,12 +24,12 @@ void step_1() {
   vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unload_from_loader();
-  chassis.drive_distance(5);
+  chassis.drive_distance(4);
   //finished unloading from first loader
   colorsorts1.stop(); //color sort done
-  chassis.set_coordinates(-47,-48,chassis.get_absolute_heading());
+  chassis.set_coordinates(-46,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-9);
   chassis.turn_to_angle(startAngle+90);
   chassis.drive_distance(82, chassis.get_absolute_heading(), 9, 9);
   color_sorter_piston_up();
@@ -43,12 +43,12 @@ void step_1() {
   go_to_RL_loader(); //in front of the second loader
   unload_from_loader(); //finished unloading from second loader
   colorsorts2.stop();
-  chassis.drive_distance(5);
+  chassis.drive_distance(4);
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
   color_sorter_piston_up(); //color sort done
-  chassis.set_coordinates(-53,48,chassis.get_absolute_heading());
+  chassis.set_coordinates(-52,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,6,3);
   wait(0.1,seconds);
 }
