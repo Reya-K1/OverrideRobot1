@@ -74,7 +74,7 @@ void step_2() {
   chassis.drive_distance(60);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
-  chassis.drive_distance(-6);
+  chassis.drive_distance(-4);
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   intake_stop();
