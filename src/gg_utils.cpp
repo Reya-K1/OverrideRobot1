@@ -240,6 +240,20 @@ void unload_from_loader() {
   unloader_up();
 }
 
+void unload_from_loader_with_mesh() {
+  unloader_down();
+  //drive into the loader
+  chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  chassis.drive_with_voltage(8,8);
+  wait(1.5,seconds);
+  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+  wait(1.5,seconds);
+  //move back from the loader
+  chassis.drive_distance(-10);
+  unloader_up();
+}
+
 bool robot_in_range(float x, float y, float dist){
   if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
     return true;
