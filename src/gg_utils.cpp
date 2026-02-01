@@ -233,7 +233,7 @@ void unload_from_loader() {
   unloader_down();
   //drive into the loader
   chassis.drive_distance(20,chassis.get_absolute_heading(),10,10,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(8,8);
+  chassis.drive_with_voltage(4,4);
   wait(3,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
