@@ -104,7 +104,7 @@ void step_2() {
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   intake_stop();
-  chassis.drive_distance(5);
+  chassis.drive_distance(5, chassis.get_absolute_heading(), 100);
   //colorsorts2.stop();
   score_in_low();
   wait(5, sec);
