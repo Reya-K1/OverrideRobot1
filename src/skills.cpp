@@ -85,10 +85,10 @@ void step_2() {
   chassis.drive_distance(12);
   //colorsorts2.stop();
   //intake_stop(); //stop intake for stack 
-  score_in_middle(10);
+  score_in_middle(20);
   chassis.drive_distance(11, 135);
   score_in_middle(100);
-  wait(5.5, sec);
+  wait(6, sec);
   intake_stop();
 
   // ACTION: Go to low goal and score

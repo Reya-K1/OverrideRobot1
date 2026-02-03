@@ -93,7 +93,7 @@ void score_in_middle(float p = 100){
 
 void score_in_low(){
   float p=100;
-  RollerFrontBottom.spin(reverse,p*0.80,percent);
+  RollerFrontBottom.spin(reverse,p*0.75,percent);
   RollerBackTop.spin(reverse,p*0.90,percent);
   RollerFrontTop.spin(reverse,p*0.90,percent);
   FlexWheelAdjuster.spin(forward,p*0.80,percent);
