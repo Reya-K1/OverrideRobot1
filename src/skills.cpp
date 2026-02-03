@@ -19,7 +19,6 @@ void step_1() {
   // ACTION: Go to RR stack and knock it off
   chassis.turn_to_angle(180);
   chassis.drive_distance(35);
-  //score_in_low(); //knock blocks away
   chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   chassis.drive_distance(-6);
   set_robot_dist_pos(50,3,3);
@@ -106,6 +105,7 @@ void step_2() {
   intake_stop();
   chassis.drive_distance(5, chassis.get_absolute_heading(), 100);
   //colorsorts2.stop();
+  chassis.drive_stop(hold);
   score_in_low();
   wait(5, sec);
 
