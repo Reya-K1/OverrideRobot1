@@ -107,7 +107,7 @@ void step_2() {
   //colorsorts2.stop();
   chassis.drive_stop(hold);
   score_in_low();
-  wait(5, sec);
+  wait(4, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
