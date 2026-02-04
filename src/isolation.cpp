@@ -1,10 +1,8 @@
 #include "vex.h"
 
 void go_to_RL_high_goal_iso(){
-  go_to_pos(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+2);
-  color_sorter_piston_down();
-  score_in_high(50);
-  chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
+  go_to_pos(-get_MAP_HG_X_ABS()+9,get_MAP_HG_Y_ABS()+2);
+  //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
 
 void go_to_red_mid_goal_iso(){
@@ -72,13 +70,12 @@ void go_to_red_mid_goal_color_sort(){
     chassis.turn_to_angle(-90);
     vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader_iso();
-
+    color_sorter_piston_up();
     wait(0.1,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
     wait(0.1,seconds);
-    color_sorter_piston_up();
-
+    color_sorter_piston_down();
     //score in high goal
     intake_stop();
     colorSort1.stop();
