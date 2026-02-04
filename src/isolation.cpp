@@ -1,10 +1,10 @@
 #include "vex.h"
 
 void go_to_RL_high_goal_iso(){
-  go_to_pos(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+2,90);
+  go_to_pos(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+2);
   color_sorter_piston_down();
   score_in_high(50);
-  chassis.drive_distance(10);
+  chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
 
 void go_to_red_mid_goal_iso(){
