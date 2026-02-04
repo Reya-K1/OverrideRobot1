@@ -78,13 +78,13 @@ void step_2() {
   // ACTION: Go to mid goal stack
   go_to_mid_goal_stack();
   wait(0.1, seconds);
-  //intake_block_in(); //uncomment this line for intake on stack
+  intake_block_in();
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
 
   // ACTION: Go to middle goal and score
   chassis.drive_distance(12);
   //colorsorts2.stop();
-  //intake_stop(); //stop intake for stack 
+  intake_stop(); //stop intake for stack 
   score_in_middle(20);
   chassis.drive_distance(11, 135);
   score_in_middle(100);
