@@ -2,6 +2,8 @@
 
 void go_to_RL_high_goal_iso(){
   go_to_pos(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+2,90);
+  color_sorter_piston_down();
+  score_in_high(50);
   chassis.drive_distance(10);
 }
 
@@ -34,6 +36,8 @@ void go_to_red_mid_goal_color_sort(){
   go_to_pos(-24,24,135);
   wait(0.2,sec);
   cs.stop();
+  intake_stop();
+  score_in_middle(50);
   chassis.drive_distance(12);
 }
 
@@ -73,6 +77,7 @@ void go_to_red_mid_goal_color_sort(){
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
     wait(0.1,seconds);
+    color_sorter_piston_up();
 
     //score in high goal
     intake_stop();
@@ -80,13 +85,13 @@ void go_to_red_mid_goal_color_sort(){
     go_to_RL_high_goal_iso(); // includes moving color sort piston
     //go_to_pos(-35.5,50,90);
    // chassis.drive_distance(8);
-    score_in_high();
-    wait(3,seconds);
-    chassis.drive_distance(-10);
+    score_in_high(100);
+    wait(2,seconds);
+    chassis.drive_distance(-10, 12);
 
     //score in middle goal
     go_to_red_mid_goal_color_sort();
-    score_in_middle();
+    score_in_middle(100);
   }
 
 //works bc field corners are mirrored
