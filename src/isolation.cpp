@@ -49,7 +49,7 @@ void go_to_red_mid_goal_color_sort(){
   void unload_from_loader_iso() {
     unloader_down();
     color_sorter_piston_down();
-    chassis.drive_distance(10,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+    chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
     chassis.drive_with_voltage(8,8);
 
     wait(1.5,seconds);
@@ -68,7 +68,7 @@ void go_to_red_mid_goal_color_sort(){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(34,chassis.get_absolute_heading());
+    chassis.drive_distance(32,chassis.get_absolute_heading());
     chassis.turn_to_angle(-90);
     vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader_iso();
