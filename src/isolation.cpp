@@ -51,10 +51,10 @@ void go_to_red_mid_goal_color_sort(){
     color_sorter_piston_down();
     chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
     chassis.drive_with_voltage(8,8);
-
     wait(1.5,seconds);
-    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
-    chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+    chassis.drive_stop(hold);
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 300);
+    chassis.drive_distance(4, chassis.get_absolute_heading(),400); //goes forward more so that the ramp is angled
     wait(1.5,seconds);
 
     //move back from the loader
