@@ -49,17 +49,17 @@ void go_to_red_mid_goal_color_sort(){
   void unload_from_loader_iso() {
     unloader_down();
     color_sorter_piston_down();
-    intake_block_in();
-    chassis.drive_distance(19,chassis.get_absolute_heading(),6,7,chassis.drive_settle_error, chassis.drive_settle_time, 200);
-    chassis.drive_with_voltage(6,6);
-    // chassis.drive_distance(2, chassis.get_absolute_heading(), 50, 12, chassis.drive_settle_error, chassis.drive_settle_time, 1000);
-    wait(5,sec);
+    chassis.drive_distance(10,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+    chassis.drive_with_voltage(8,8);
+
+    wait(1.5,seconds);
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+    chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+    wait(1.5,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10);
-    // if(end_with_unloader_up) {
     unloader_up();
-
   }
 
   void isolation_red(){
@@ -68,8 +68,8 @@ void go_to_red_mid_goal_color_sort(){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(34,chassis.get_absolute_heading(),12,7);
-    chassis.turn_to_angle(-90,12);
+    chassis.drive_distance(34,chassis.get_absolute_heading());
+    chassis.turn_to_angle(-90);
     vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader_iso();
 
@@ -87,7 +87,7 @@ void go_to_red_mid_goal_color_sort(){
    // chassis.drive_distance(8);
     score_in_high(100);
     wait(2,seconds);
-    chassis.drive_distance(-10, 12);
+    chassis.drive_distance(-10, chassis.get_absolute_heading(),-12,-6);
 
     //score in middle goal
     go_to_red_mid_goal_color_sort();
