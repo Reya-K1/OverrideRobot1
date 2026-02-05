@@ -37,59 +37,51 @@ void move_in_square(){
 }
 
 void red_left_interaction_get_blocks() {
-  int blockCounter = 0;
+  color_sorter_piston_up();
   vex::task colorSort = vex::task(color_sort_red_high);
+  wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-18,18, 4))) {
+  if(!(robot_in_range(-16,16, 4))) {
     go_to_red_mid_goal();
   }
   else{
-    chassis.set_coordinates(-18,18,135);
+    chassis.set_coordinates(-16,16,135);
   }
-  wait(2,sec);
+  wait(1,sec);
   colorSort.stop();
   intake_stop();
-  score_in_middle();
+  score_in_middle(100);
+  wait(3,seconds);
   intake_stop();
   vex::task colorSort2 = vex::task(color_sort_red_high);
-  chassis.drive_distance(-4);
-  go_to_RL_loader();
+  chassis.drive_distance(-10);
+  go_to_RR_loader();
   unload_from_loader();
-  //
-  chassis.turn_to_angle(190,11);
-  chassis.drive_distance(36,chassis.get_absolute_heading(),11,6);
-  go_to_pos(-18,-18,-45);
-  while(true) {
-    chassis.drive_distance(35,45,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-    chassis.drive_distance(-35,-45,11,6);
-    DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        blockCounter++;
-      }
-    }
-    if(blockCounter > 0){
-      go_to_red_mid_goal();
-      colorSort.stop();
-      intake_stop();
-      score_in_middle(100);
-      wait(2,sec);
-      intake_stop();
-      colorSort.resume();
-      chassis.drive_distance(-4);
-      go_to_pos(-18,-18,-45);
-      blockCounter = 0;
-    }
-  }
+  wait(0.1,seconds);
+  set_robot_dist_pos(30,3,3);
+  wait(0.1,seconds);
+  go_to_red_mid_goal();
+  colorSort2.stop();
+  intake_stop();
+  score_in_middle(100);
+  wait(5, seconds);
+  vex::task colorSort3 = vex::task(color_sort_red_high);
+  chassis.drive_distance(-50);
+  go_to_pos(-48,65);
+  wait(0.5,seconds);
+  chassis.drive_distance(-24);
+  set_robot_dist_pos(35,4,4);
+  go_to_red_mid_goal();
+  colorSort2.stop();
+  intake_stop();
+  score_in_middle(100);
+  colorSort2.stop();
+  intake_stop();
+  score_in_middle(100);
+  wait(5, seconds);
+  chassis.drive_distance(-4);
 }
 
 bool get_nearest_block(){
