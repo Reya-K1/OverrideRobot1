@@ -13,6 +13,7 @@ float get_MAP_LOADER_Y_ABS();
 float get_MAP_LOADER_X_ABS();
 float get_MAP_HG_Y_ABS();
 float get_MAP_HG_X_ABS();
+void odom_constants();
 
 //Color sort functions (must be used in a task)
 int color_sort_red_mid();
