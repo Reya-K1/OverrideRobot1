@@ -106,15 +106,15 @@ void step_2() {
   chassis.drive_distance(5, chassis.get_absolute_heading(), 100);
   //colorsorts2.stop();
   chassis.drive_stop(hold);
-  score_in_low_fast(); //scores first block faster so it doesn't fall out, then waits to score the rest
+  score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
   wait(0.5, sec);
-  score_in_low();
-  wait(3.5, sec);
+  score_in_low_fast();
+  wait(3, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(27);
+  chassis.drive_distance(26);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
 }
