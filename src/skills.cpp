@@ -106,8 +106,10 @@ void step_2() {
   chassis.drive_distance(5, chassis.get_absolute_heading(), 100);
   //colorsorts2.stop();
   chassis.drive_stop(hold);
+  score_in_low_fast(); //scores first block faster so it doesn't fall out, then waits to score the rest
+  wait(0.5, sec);
   score_in_low();
-  wait(4, sec);
+  wait(3.5, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
@@ -119,4 +121,12 @@ void step_2() {
 
 void go_to_mid_goal_stack(){
   go_to_pos(-32, 32, 135); //(-32,32) would have been symmetric
+}
+
+void score_in_low_fast(){
+  float p=100;
+  RollerFrontBottom.spin(reverse,p*0.80,percent);
+  RollerBackTop.spin(reverse,p*0.90,percent);
+  RollerFrontTop.spin(reverse,p*0.90,percent);
+  FlexWheelAdjuster.spin(forward,p*0.80,percent);
 }
