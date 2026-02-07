@@ -128,7 +128,14 @@ while(true){
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,80,percent);
     }
-  else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+    //if blue detected
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
+      RollerBackTop.spin(reverse,10,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(reverse,100,percent);
+      RollerFrontBottom.spin(forward,100,percent);
+    }
+    else{ //if an object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -146,6 +153,13 @@ while(true){
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
       RollerFrontBottom.spin(forward,80,percent);
+    }
+    //if red detected
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+      RollerBackTop.spin(reverse,10,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(reverse,100,percent);
+      RollerFrontBottom.spin(forward,100,percent);
     }
   else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
@@ -167,6 +181,12 @@ while(true){
       RollerFrontBottom.spin(forward,80,percent);
 
     }
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
+      RollerBackTop.spin(reverse,10,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,100,percent);
+    }
     else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
@@ -185,6 +205,12 @@ while(true){
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
       RollerFrontBottom.spin(forward,80,percent);
+    }
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+      RollerBackTop.spin(reverse,10,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,100,percent);
     }
   else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
       RollerBackTop.spin(forward,30,percent);
