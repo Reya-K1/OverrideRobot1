@@ -62,9 +62,7 @@ void unload_from_loader_slow() {
 void go_to_red_mid_goal_interaction(){
   odom_constants();
   go_to_pos(-24,24,135);
-  chassis.drive_distance(9);
   drive_until_bump();
-  chassis.drive_distance(-1);
 }
 
 void drive_until_bump() {
@@ -76,9 +74,10 @@ void drive_until_bump() {
   bool bumping = false;
   
   while (!bumping) {
-    // electric_current_units::amp
     if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
       chassis.drive_stop(brake);
+      chassis.drive_distance(-5);
+      chassis.drive_distance(3.5);
       bumping = true;
     }
     wait(20, msec);
@@ -92,7 +91,7 @@ void red_left_interaction_get_blocks() {
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-16,16, 4))) {
+  if(!(robot_in_range(-16,16, 5))) {
     go_to_red_mid_goal();
   }
   else{
