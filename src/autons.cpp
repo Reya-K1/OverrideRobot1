@@ -77,7 +77,7 @@ void drive_until_bump() {
   
   while (!bumping) {
     // electric_current_units::amp
-    if (LeftFront.current(amp) > 1.8 || RightFront.current(amp) > 1.8) {
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
       chassis.drive_stop(brake);
       bumping = true;
     }
@@ -104,7 +104,23 @@ void red_left_interaction_get_blocks() {
   score_in_middle(100);
   wait(3,seconds);
   intake_stop();
+
+  //go_to_side blocks
   vex::task colorSort2 = vex::task(color_sort_red_high);
+  chassis.drive_distance(-50);
+  go_to_pos(-48,65);
+  wait(0.5,seconds);
+  chassis.drive_distance(-24);
+  set_robot_dist_pos(35,4,4);
+  go_to_red_mid_goal_interaction();
+  colorSort2.stop();
+  intake_stop();
+  score_in_middle(100);
+  wait(5, seconds);
+  chassis.drive_distance(-4);
+
+  //go to loader
+  vex::task colorSort3 = vex::task(color_sort_red_high);
   chassis.drive_distance(-10);
   vex::task unloader_down_task = vex::task(wait_unloader_down);
   go_to_RR_loader();
@@ -115,25 +131,12 @@ void red_left_interaction_get_blocks() {
   set_robot_dist_pos(30,3,3);
   wait(0.1,seconds);
   go_to_red_mid_goal_interaction();
-  colorSort2.stop();
+  colorSort3.stop();
   intake_stop();
   score_in_middle(100);
   wait(5, seconds);
-  vex::task colorSort3 = vex::task(color_sort_red_high);
-  chassis.drive_distance(-50);
-  go_to_pos(-48,65);
-  wait(0.5,seconds);
-  chassis.drive_distance(-24);
-  set_robot_dist_pos(35,4,4);
-  go_to_red_mid_goal_interaction();
-  colorSort2.stop();
-  intake_stop();
-  score_in_middle(100);
-  colorSort2.stop();
-  intake_stop();
-  score_in_middle(100);
-  wait(5, seconds);
-  chassis.drive_distance(-4);
+
+  
 }
 
 bool get_nearest_block(){
