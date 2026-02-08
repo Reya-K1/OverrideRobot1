@@ -26,14 +26,14 @@ void step_1() {
   // ACTION: Go to RR loader and unload
   unloader_down();
   go_to_RR_loader(); //in front of the first loader
-  //vex::task colorsorts1 = vex::task(color_sort_blue_high);
-  //color_sorter_piston_down();
+  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
   chassis.drive_distance(4);
   //finished unloading from first loader
-  //colorsorts1.stop(); //color sort done
+  colorsorts1.stop(); //color sort done
 
   // ACTION: Go to RL stack and knock it off
   chassis.set_coordinates(-46,-48,chassis.get_absolute_heading());
@@ -44,32 +44,31 @@ void step_1() {
   unloader_down();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 9, 9);
 
-  //color_sorter_piston_up();
+  color_sorter_piston_up();
   intake_stop();
   chassis.drive_distance(17);  //knock blocks away
   chassis.drive_distance(-14);
   set_robot_dist_pos(50,3,3);
 
   // ACTION: Go to RL loader and unload
-  //vex::task colorsorts2 = vex::task(color_sort_blue_high);
-  //color_sorter_piston_down();
+  vex::task colorsorts2 = vex::task(color_sort_blue_high);
+  color_sorter_piston_down();
   unloader_down();//down earlier bc of short distance to loader
   go_to_RL_loader(); //in front of the second loader
 
   //unload from RL loader
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
-  //colorsorts2.stop();
+  colorsorts2.stop();
 
   //turn to face low goal
   chassis.drive_distance(4);
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
-  //color_sorter_piston_up(); //color sort done
+  color_sorter_piston_up(); //color sort done
   chassis.set_coordinates(-52,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,6,3);
-  wait(0.1,seconds);
 }
 
 void step_2() {
@@ -78,13 +77,13 @@ void step_2() {
   // ACTION: Go to mid goal stack
   go_to_mid_goal_stack();
   wait(0.1, seconds);
-  intake_block_in();
+  intake_block_in(); //if blocks r jamming on mid goal, stop intake
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
 
   // ACTION: Go to middle goal and score
-  chassis.drive_distance(12);
+  chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
   //colorsorts2.stop();
-  intake_stop(); //stop intake for stack 
+  intake_stop(); //stop intake for scoring 
   score_in_middle(20);
   chassis.drive_distance(11, 135);
   score_in_middle(100);
@@ -96,7 +95,7 @@ void step_2() {
   chassis.turn_to_angle(90);
   intake_block_in();
   //colorsorts2.resume(); //will pick blocks on way to low goal
-  chassis.drive_distance(60);
+  chassis.drive_distance(60, chassis.get_absolute_heading(), 12, 9);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
   chassis.drive_distance(-4);
