@@ -431,12 +431,12 @@ void go_to_pos_fast(float x, float y) {
 //For go_to_object functions, go as if the robot is about to score / unload / etc. from these places
 void go_to_red_mid_goal(){
   odom_constants();
-  go_to_pos_fast(-24,24,135);
+  go_to_pos(-24,24,135);
   chassis.drive_distance(11);
 }
 void go_to_red_low_goal(){
   odom_constants();
-  go_to_pos_fast(-24,-24,45);
+  go_to_pos(-24,-24,45);
   chassis.drive_distance(13); 
 }
 void go_to_blue_mid_goal(){

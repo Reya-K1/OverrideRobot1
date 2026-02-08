@@ -36,6 +36,54 @@ void move_in_square(){
   chassis.turn_to_angle(0);
 }
 
+int wait_unloader_down(){
+  wait(1.5,seconds);
+  unloader_down();
+  return 0;
+}
+
+void unload_from_loader_slow() {
+  unloader_down();
+  //drive into the loader
+  chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  chassis.drive_with_voltage(8,8);
+  wait(1.5,seconds);
+  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+  wait(1.5,seconds);
+  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+  wait(1.5,seconds);
+  //move back from the loader
+  chassis.drive_distance(-10);
+  unloader_up();
+}
+
+void go_to_red_mid_goal_interaction(){
+  odom_constants();
+  go_to_pos(-24,24,135);
+  chassis.drive_distance(9);
+  driveUntilBump();
+}
+
+void driveUntilBump() {
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    // electric_current_units::amp
+    if (LeftFront.current(amp) > 2.0 || RightFront.current(amp) > 2.0) {
+      chassis.drive_stop(brake);
+      bumping = true;
+    }
+    wait(20, msec);
+  }
+}
+
 void red_left_interaction_get_blocks() {
   color_sorter_piston_up();
   vex::task colorSort = vex::task(color_sort_red_high);
@@ -57,12 +105,15 @@ void red_left_interaction_get_blocks() {
   intake_stop();
   vex::task colorSort2 = vex::task(color_sort_red_high);
   chassis.drive_distance(-10);
+  vex::task unloader_down_task = vex::task(wait_unloader_down);
   go_to_RR_loader();
-  unload_from_loader();
+  unload_from_loader_slow();
+  unloader_down_task.stop();
   wait(0.1,seconds);
+  chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,3,3);
   wait(0.1,seconds);
-  go_to_red_mid_goal();
+  go_to_red_mid_goal_interaction();
   colorSort2.stop();
   intake_stop();
   score_in_middle(100);
@@ -73,7 +124,7 @@ void red_left_interaction_get_blocks() {
   wait(0.5,seconds);
   chassis.drive_distance(-24);
   set_robot_dist_pos(35,4,4);
-  go_to_red_mid_goal();
+  go_to_red_mid_goal_interaction();
   colorSort2.stop();
   intake_stop();
   score_in_middle(100);

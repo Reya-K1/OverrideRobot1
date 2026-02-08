@@ -73,7 +73,7 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  //red_left_interaction();
+  red_left_interaction_get_blocks();
   while (1) {
     set_robot_dist_pos(50,3,3);
     Controller.ButtonLeft.pressed(intake_block_in);
