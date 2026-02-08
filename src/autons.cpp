@@ -37,7 +37,7 @@ void move_in_square(){
 }
 
 int wait_unloader_down(){
-  wait(1.5,seconds);
+  wait(0.5,seconds);
   unloader_down();
   return 0;
 }
@@ -62,10 +62,10 @@ void unload_from_loader_slow() {
 void go_to_red_mid_goal_interaction(){
   odom_constants();
   go_to_pos(-24,24,135);
-  drive_until_bump();
+  drive_until_bump(135);
 }
 
-void drive_until_bump() {
+void drive_until_bump(float angle) {
   chassis.drive_with_voltage(3,3);
   
   // Allow time for motors to spin up so we don't trigger false positives
@@ -77,6 +77,7 @@ void drive_until_bump() {
     if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
       chassis.drive_stop(brake);
       chassis.drive_distance(-5);
+      chassis.turn_to_angle(angle);
       chassis.drive_distance(3.5);
       bumping = true;
     }
