@@ -63,10 +63,11 @@ void go_to_red_mid_goal_interaction(){
   odom_constants();
   go_to_pos(-24,24,135);
   chassis.drive_distance(9);
-  driveUntilBump();
+  drive_until_bump();
+  chassis.drive_distance(-1);
 }
 
-void driveUntilBump() {
+void drive_until_bump() {
   chassis.drive_with_voltage(3,3);
   
   // Allow time for motors to spin up so we don't trigger false positives
@@ -76,7 +77,7 @@ void driveUntilBump() {
   
   while (!bumping) {
     // electric_current_units::amp
-    if (LeftFront.current(amp) > 2.0 || RightFront.current(amp) > 2.0) {
+    if (LeftFront.current(amp) > 1.8 || RightFront.current(amp) > 1.8) {
       chassis.drive_stop(brake);
       bumping = true;
     }

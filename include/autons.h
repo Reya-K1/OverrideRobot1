@@ -7,6 +7,7 @@ extern Drive chassis;
 void default_constants();
 
 void AITest();
+void drive_until_bump();
 void distance_test();
 void red_left_interaction_get_blocks();
 void blue_left_interaction();
