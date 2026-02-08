@@ -50,8 +50,6 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-
-
   auto start = std::chrono::steady_clock::now();
   //isolation_red();
   step_1();
