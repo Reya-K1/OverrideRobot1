@@ -135,7 +135,7 @@ void red_left_interaction_get_blocks() {
   wait(1,seconds);
   intake_stop();
   score_in_middle(100);
-  wait(10, seconds);
+  wait(20, seconds);
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_red_high);
   chassis.drive_distance(-10);
@@ -155,7 +155,7 @@ void red_left_interaction_get_blocks() {
   wait(1,seconds);
   intake_stop();
   score_in_middle(100);
-  wait(15, seconds);
+  wait(25, seconds);
 }
 
 bool get_nearest_block(){
