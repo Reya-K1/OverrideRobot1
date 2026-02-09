@@ -131,14 +131,15 @@ void red_left_interaction_get_blocks() {
   go_to_red_mid_goal_interaction();
   colorSort2.stop();
   intake_stop();
-  score_in_low(100);
-  wait(0.2,seconds);
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(1,seconds);
   intake_stop();
   score_in_middle(100);
   wait(10, seconds);
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_red_high);
   chassis.drive_distance(-10);
+  chassis.set_coordinates(-21,21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
   go_to_RR_loader();
   unload_from_loader_slow();
@@ -150,8 +151,8 @@ void red_left_interaction_get_blocks() {
   go_to_red_mid_goal_interaction();
   colorSort3.stop();
   intake_stop();
-  score_in_low(100);
-  wait(0.2,seconds);
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(1,seconds);
   intake_stop();
   score_in_middle(100);
   wait(5, seconds);

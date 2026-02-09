@@ -59,8 +59,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  step_1();
-  step_2();
+  isolation_red();
 }
 
 void autonomous(void) {
