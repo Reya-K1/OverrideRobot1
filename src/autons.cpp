@@ -155,7 +155,7 @@ void red_left_interaction_get_blocks() {
   wait(1,seconds);
   intake_stop();
   score_in_middle(100);
-  wait(5, seconds);
+  wait(15, seconds);
 }
 
 bool get_nearest_block(){
