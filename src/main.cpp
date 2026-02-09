@@ -51,9 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   auto start = std::chrono::steady_clock::now();
-  //isolation_red();
-  step_1();
-  step_2();
+  isolation_red();
   auto end = std::chrono::steady_clock::now();
   std::chrono::duration<double> elapsed_seconds = end - start;
   Brain.Screen.printAt(5,20, "Elapsed secs: %f", elapsed_seconds);
