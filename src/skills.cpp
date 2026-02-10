@@ -116,6 +116,8 @@ void step_2() {
   chassis.drive_distance(26);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
+  wait(2, seconds);
+  chassis.drive_stop(coast);
 }
 
 void go_to_mid_goal_stack(){
