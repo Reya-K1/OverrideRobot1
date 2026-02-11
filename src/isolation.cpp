@@ -37,27 +37,29 @@ void go_to_RL_loader_iso(){
   chassis.turn_to_angle(270);
 }
 
+void go_to_pos_full_speed(float x, float y) {
+  odom_constants();
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),12,6);
+}
+
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  go_to_pos(-16.5,16.5);
+  score_in_middle(5);
+  RollerFrontBottom.stop();
+  go_to_pos(-14.5,14.5);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
-  wait(0.2,sec);
   intake_stop();
 }
 
 int score_task_red(){
-  aivision::colordesc AISensor__BLUE(1, 31, 159, 192, 19, 0.42);
-  aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
-  wait(0.6,seconds);
+  vex::task cs = vex::task(color_sort_red_mid);
+  wait(0.8,seconds);
+  color_sorter_piston_down();
+  cs.stop();
+  intake_stop();
   score_in_high(70);
-  while(true){
-    HighAIVisionSensor.takeSnapshot(aivision::colordesc (AISensor__RED));
-    if (HighAIVisionSensor.objectCount > 0) {
-      Brain.Screen.printAt(6,40, "Red Block");
-    }
-    Brain.Screen.clearScreen();
-  }
   return(0);
 }
 
@@ -76,7 +78,7 @@ int score_task_red(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(0.5,seconds);
+    wait(1,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
@@ -93,7 +95,7 @@ int score_task_red(){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(32,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
@@ -101,31 +103,32 @@ int score_task_red(){
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
-    colorSort1.stop();
-    intake_stop();
-    vex::task colorSort1a = vex::task(color_sort_red_mid);
     color_sorter_piston_up();
     wait(0.1,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
+    colorSort1.stop();
+    intake_stop();
+    vex::task colorSort2 = vex::task(color_sort_red_mid);
     wait(0.1,seconds);
-    color_sorter_piston_down();
     //score in high goal
-    colorSort1a.stop();
+    colorSort2.stop();
     intake_stop();
     vex::task s = vex::task(score_task_red);
     go_to_RL_high_goal_iso(); // includes moving color sort piston
     //go_to_pos(-35.5,50,90);
    // chassis.drive_distance(8);
-    score_in_high(100);
-    wait(0.8,seconds);
     s.stop();
+    intake_stop();
+    score_in_high(100);
+    wait(0.7,seconds);
+    
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
-    chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,0.1);
      //score in middle goal
     go_to_red_mid_goal_no_cs();

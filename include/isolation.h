@@ -5,4 +5,3 @@ void isolation_blue();
 void test_isolation_red();
 void new_isolation_red();
 void unload_from_loader_iso();
-int score_task_red();
