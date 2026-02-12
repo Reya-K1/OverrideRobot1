@@ -81,7 +81,7 @@ int score_task_red(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(0.8,seconds);
+    wait(0.6,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
@@ -110,7 +110,7 @@ void score_in_middle_no_intake(float p = 100){
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
-    wait(0.4,seconds);
+    wait(0.6,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
     colorSort1.stop();
@@ -127,7 +127,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1,seconds);
+    wait(0.9,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
