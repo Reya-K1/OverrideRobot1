@@ -45,8 +45,9 @@ void go_to_pos_full_speed(float x, float y) {
 
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  
+  score_in_middle(70);
   RollerFrontBottom.stop();
+  unloader_down();
   go_to_pos(-14.5,14.5);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
@@ -95,8 +96,6 @@ void score_in_middle_no_intake(float p = 100){
 }
 
   void isolation_red(){
-    score_in_middle_no_intake(100);
-    wait(60,sec);
     // ACTION: Go and knock off the stack
     chassis.set_coordinates(-47, 14, 0); 
     color_sorter_piston_down();
