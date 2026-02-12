@@ -45,7 +45,7 @@ void go_to_pos_full_speed(float x, float y) {
 
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  score_in_middle(5);
+  
   RollerFrontBottom.stop();
   go_to_pos(-14.5,14.5);
   // chassis.turn_to_angle(135);
@@ -54,12 +54,14 @@ void go_to_red_mid_goal_no_cs(){
 }
 
 int score_task_red(){
-  vex::task cs = vex::task(color_sort_red_mid);
-  wait(0.8,seconds);
-  color_sorter_piston_down();
+  vex::task cs = vex::task(color_sort_red_high);
+  wait(0.2,seconds);
+  color_sorter_piston_up();
   cs.stop();
   intake_stop();
   score_in_high(70);
+  wait(0.2,seconds);
+  color_sorter_piston_down();
   return(0);
 }
 
@@ -85,10 +87,16 @@ int score_task_red(){
     unloader_up();
   }
 
-
+void score_in_middle_no_intake(float p = 100){
+  RollerFrontTop.spin(reverse, p, percent);
+  RollerFrontBottom.spin(reverse, 0, percent);
+  RollerBackTop.spin(reverse, p, percent);
+  FlexWheelAdjuster.spin(forward, p, percent);
+}
 
   void isolation_red(){
-    
+    score_in_middle_no_intake(100);
+    wait(60,sec);
     // ACTION: Go and knock off the stack
     chassis.set_coordinates(-47, 14, 0); 
     color_sorter_piston_down();
@@ -103,13 +111,12 @@ int score_task_red(){
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
-    color_sorter_piston_up();
-    wait(0.1,seconds);
+    wait(0.4,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
     colorSort1.stop();
     intake_stop();
-    vex::task colorSort2 = vex::task(color_sort_red_mid);
+    vex::task colorSort2 = vex::task(color_sort_red_high);
     wait(0.1,seconds);
     //score in high goal
     colorSort2.stop();
