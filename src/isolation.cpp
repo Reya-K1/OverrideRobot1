@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 10,get_MAP_HG_Y_ABS());
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9,get_MAP_HG_Y_ABS());
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
@@ -56,12 +56,12 @@ void go_to_red_mid_goal_no_cs(){
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_high);
-  wait(0.2,seconds);
+  wait(0.3,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
   score_in_high(70);
-  wait(0.2,seconds);
+  wait(0.5,seconds);
   color_sorter_piston_down();
   return(0);
 }
@@ -81,7 +81,7 @@ int score_task_red(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(1,seconds);
+    wait(0.8,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
@@ -127,7 +127,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.7,seconds);
+    wait(1,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
