@@ -245,3 +245,111 @@ void isolation_red(){
     wait(2,seconds);
   }
 
+void go_to_pos_slow(float x, float y, float heading){
+  odom_constants();
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),heading,6,6);
+  chassis.turn_to_angle(heading);
+}
+
+void go_to_red_mid_goal_iso_simple(){
+  vex::task cs = vex::task(color_sort_red_mid);
+  go_to_pos_slow(-24,24,135);
+  wait(0.2,sec);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
+void go_to_blue_mid_goal_iso_simple(){
+  vex::task cs = vex::task(color_sort_blue_mid);
+  go_to_pos_slow(-24,24,135);
+  wait(0.2,sec);
+  cs.stop();
+  chassis.drive_distance(12);
+}
+
+void go_to_RL_high_goal_iso_simple(){
+  
+  go_to_pos_timeout(-get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS());
+  drive_until_bump_close(chassis.get_absolute_heading());
+  intake_stop();
+  //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
+}
+
+void drive_until_bump_close(float angle) {
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      chassis.drive_stop(brake);
+      chassis.drive_distance(-5);
+      chassis.turn_to_angle(angle);
+      chassis.drive_distance(4.5);
+      bumping = true;
+    }
+    wait(20, msec);
+  }
+}
+
+void isolation_red_simple(){
+    // ACTION: Go and knock off the stack
+    chassis.set_coordinates(-47, 14, 0); 
+    color_sorter_piston_down();
+
+    //unload from loader
+    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
+    chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
+    
+    // ACTION: Unload the blocks from the loader
+    chassis.turn_to_angle(-90);
+    vex::task colorSort1 = vex::task(color_sort_red_mid);
+    unload_from_loader_iso();
+
+    // ACTION: Go to high goal and score
+    wait(0.6,seconds);
+    chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,3,3);
+    colorSort1.stop();
+    intake_stop();
+    vex::task colorSort2 = vex::task(color_sort_red_mid);
+    wait(3,seconds);
+    //score in high goal
+    colorSort2.stop();
+    intake_stop();
+    vex::task s = vex::task(score_task_red);
+    go_to_RL_high_goal_iso_simple(); // includes moving color sort piston
+    //go_to_pos(-35.5,50,90);
+   // chassis.drive_distance(8);
+    s.stop();
+    intake_stop();
+    score_in_high(100);
+    wait(1,seconds);
+    RollerFrontTop.spin(reverse,100,percent);
+    RollerBackTop.spin(forward,100,percent);
+    RollerFrontBottom.spin(reverse,50,percent);
+    wait(2,sec);
+    intake_stop();
+    wait(10,sec);
+  }
+
+//works bc field corners are mirrored
+  void isolation_blue_simple(){
+    chassis.set_coordinates(-49, 16, 0);
+    go_to_RL_loader_iso();
+    vex::task colorSort1 = vex::task(color_sort_blue_high);
+    unload_from_loader_with_mesh();
+    wait(0.1,seconds);
+    chassis.turn_to_angle(270);
+    chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,3,3);
+    wait(0.1,seconds);
+    intake_stop();
+    colorSort1.stop();
+    go_to_blue_mid_goal_iso_simple();
+    score_in_middle();
+  }
