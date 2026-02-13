@@ -88,7 +88,9 @@ void drive_until_bump(float angle) {
 void red_left_interaction_get_blocks() {
   color_sorter_piston_up();
   intake_stop();
-  vex::task colorSort = vex::task(color_sort_red_high);
+  chassis.drive_distance(-10);
+  score_in_low(100);
+  unloader_up();
   wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   wait(0.5,seconds);
@@ -99,6 +101,7 @@ void red_left_interaction_get_blocks() {
   else{
     chassis.set_coordinates(-16,16,135);
   }
+  vex::task colorSort = vex::task(color_sort_red_high);
   wait(1,sec);
   colorSort.stop();
   intake_stop();

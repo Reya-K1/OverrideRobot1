@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9,get_MAP_HG_Y_ABS());
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 8,get_MAP_HG_Y_ABS());
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
@@ -48,7 +48,7 @@ void go_to_red_mid_goal_no_cs(){
   score_in_middle(70);
   RollerFrontBottom.stop();
   unloader_down();
-  go_to_pos(-14.5,14.5);
+  go_to_pos(-13,13);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
   intake_stop();
@@ -58,11 +58,11 @@ void go_to_red_mid_goal_no_cs(){
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
-  wait(0.6,seconds);
+  wait(1.4,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
-  score_in_high(70);
+  score_in_high(100);
   wait(0.5,seconds);
   color_sorter_piston_down();
   return(0);
@@ -120,7 +120,7 @@ void score_in_middle_no_intake(float p = 100){
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_red_high);
+    vex::task colorSort1 = vex::task(color_sort_red_mid);
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
@@ -130,7 +130,7 @@ void score_in_middle_no_intake(float p = 100){
     colorSort1.stop();
     intake_stop();
     vex::task colorSort2 = vex::task(color_sort_red_mid);
-    wait(0.1,seconds);
+    wait(0.3,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -141,7 +141,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.9,seconds);
+    wait(1,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
