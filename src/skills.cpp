@@ -102,7 +102,7 @@ void step_2() {
   chassis.turn_to_angle(225);
   go_to_blue_low_goal(); //edit values based on field
   intake_stop();
-  chassis.drive_distance(5, 225, 100);
+  chassis.drive_distance(6, 225, 100);
   //colorsorts2.stop();
   chassis.drive_stop(hold);
   score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
