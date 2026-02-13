@@ -101,9 +101,6 @@ void red_left_interaction_get_blocks() {
   else{
     chassis.set_coordinates(-14,14,135);
   }
-  vex::task colorSort = vex::task(color_sort_red_high);
-  wait(1,sec);
-  colorSort.stop();
   intake_stop();
   score_in_low(100);
   wait(0.2,seconds);
@@ -179,16 +176,6 @@ void red_left_interaction_get_blocks_from_high() {
   else{
     chassis.set_coordinates(-14,14,135);
   }
-  vex::task colorSort = vex::task(color_sort_red_high);
-  wait(1,sec);
-  colorSort.stop();
-  intake_stop();
-  score_in_low(100);
-  wait(0.2,seconds);
-  intake_stop();
-  score_in_middle(100);
-  wait(3,seconds);
-  intake_stop();
 
   //go_to_side blocks
   vex::task colorSort2 = vex::task(color_sort_red_high);
