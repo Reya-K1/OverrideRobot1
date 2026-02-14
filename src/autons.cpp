@@ -70,9 +70,9 @@ void go_to_red_mid_goal_interaction(){
 
 void go_to_blue_mid_goal_interaction(){
   odom_constants();
-  chassis.turn_to_point(24,-24,315);
+  chassis.turn_to_point(24,-28,315);
   unloader_down();
-  go_to_pos(24,-24,315);
+  go_to_pos(24,-28,315);
   drive_until_bump(315);
 }
 
@@ -153,7 +153,7 @@ void red_left_interaction_get_blocks() {
   chassis.drive_distance(-10);
   chassis.set_coordinates(-21,21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_RR_loader();
+  go_to_RR_loader_interaction();
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
@@ -168,6 +168,16 @@ void red_left_interaction_get_blocks() {
   intake_stop();
   score_in_middle(100);
   wait(25, seconds);
+}
+
+void go_to_BR_loader_interaction(){
+  odom_constants();
+  go_to_pos(get_MAP_LOADER_X_ABS(),get_MAP_LOADER_Y_ABS()+1.5,90);
+}
+
+void go_to_RR_loader_interaction(){
+  odom_constants();
+  go_to_pos(-get_MAP_LOADER_X_ABS(),-(get_MAP_LOADER_Y_ABS()+1.5),270);
 }
 
 void red_left_interaction_get_blocks_from_high() {
@@ -226,7 +236,7 @@ void red_left_interaction_get_blocks_from_high() {
   chassis.drive_distance(-10);
   chassis.set_coordinates(-21,21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_RR_loader();
+  go_to_RR_loader_interaction();
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
@@ -250,11 +260,17 @@ void blue_left_interaction_get_blocks_from_high() {
   unloader_up();
   wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 273 && chassis.get_absolute_heading() > 267){
+    chassis.set_heading(270);
+  }
   wait(0.5,seconds);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(-2);
+  chassis.drive_stop(brake);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
   wait(20,sec);
+  chassis.drive_distance(2);
   go_to_blue_mid_goal_interaction();
   score_in_middle();
   wait(4,sec);
@@ -293,7 +309,7 @@ void blue_left_interaction_get_blocks_from_high() {
   chassis.drive_distance(-10);
   chassis.set_coordinates(21,-21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_BR_loader();
+  go_to_BR_loader_interaction();
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
