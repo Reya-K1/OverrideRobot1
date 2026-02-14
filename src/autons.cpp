@@ -59,11 +59,12 @@ void unload_from_loader_slow() {
   unloader_up();
 }
 
+//changed for field red side
 void go_to_red_mid_goal_interaction(){
   odom_constants();
-  chassis.turn_to_point(-24,24,135);
+  chassis.turn_to_point(-24,28,135);
   unloader_down();
-  go_to_pos(-24,24,135);
+  go_to_pos(-24,28,135);
   drive_until_bump(135);
 }
 
@@ -182,6 +183,7 @@ void red_left_interaction_get_blocks_from_high() {
   wait(0.5,seconds);
   chassis.turn_to_angle(0);
   chassis.drive_distance(-2);
+  chassis.drive_stop(brake);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
   wait(20,sec);

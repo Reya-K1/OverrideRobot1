@@ -270,7 +270,7 @@ void go_to_blue_mid_goal_iso_simple(){
 
 void go_to_RL_high_goal_iso_simple(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS()+7.5,get_MAP_HG_Y_ABS());
+  go_to_pos_timeout(-get_MAP_HG_X_ABS()+6.5,get_MAP_HG_Y_ABS()+0.5);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
