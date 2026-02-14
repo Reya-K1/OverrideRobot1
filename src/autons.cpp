@@ -62,17 +62,17 @@ void unload_from_loader_slow() {
 //changed for field red side
 void go_to_red_mid_goal_interaction(){
   odom_constants();
-  chassis.turn_to_point(-24,28,135);
+  chassis.turn_to_point(-24,24,135);
   unloader_down();
-  go_to_pos(-24,28,135);
+  go_to_pos(-24,24,135);
   drive_until_bump(135);
 }
 
 void go_to_blue_mid_goal_interaction(){
   odom_constants();
-  chassis.turn_to_point(24,-28,315);
+  chassis.turn_to_point(24,-24,315);
   unloader_down();
-  go_to_pos(24,-28,315);
+  go_to_pos(24,-24,315);
   drive_until_bump(315);
 }
 
@@ -90,7 +90,7 @@ void drive_until_bump(float angle) {
       chassis.drive_stop(brake);
       chassis.drive_distance(-5);
       chassis.turn_to_angle(angle);
-      chassis.drive_distance(2);
+      chassis.drive_distance(3.5);
       bumping = true;
     }
     wait(20, msec);
@@ -236,7 +236,7 @@ void red_left_interaction_get_blocks_from_high() {
   chassis.drive_distance(-10);
   chassis.set_coordinates(-21,21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_RR_loader_interaction();
+  go_to_RR_loader();
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
@@ -309,7 +309,7 @@ void blue_left_interaction_get_blocks_from_high() {
   chassis.drive_distance(-10);
   chassis.set_coordinates(21,-21,chassis.get_absolute_heading());
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_BR_loader_interaction();
+  go_to_BR_loader();
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);

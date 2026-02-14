@@ -14,3 +14,5 @@ void red_left_interaction_get_blocks_from_high();
 void blue_left_interaction_get_blocks_from_high();
 void blue_left_interaction();
 int wait_unloader_down();
+void go_to_RR_loader_interaction();
+void go_to_BR_loader_interaction();
