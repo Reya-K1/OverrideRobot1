@@ -95,7 +95,7 @@ int score_task_blue(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(0.6,seconds);
+    wait(1.1,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
@@ -324,12 +324,6 @@ void isolation_red_simple(){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.5,seconds);
-    RollerFrontTop.spin(reverse,100,percent);
-    RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,50,percent);
-    wait(1,sec);
-    intake_stop();
     wait(10,sec);
   }
 
@@ -362,11 +356,5 @@ void isolation_blue_simple(){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.5,seconds);
-    RollerFrontTop.spin(reverse,100,percent);
-    RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,50,percent);
-    wait(1,sec);
-    intake_stop();
     wait(10,sec);
   }

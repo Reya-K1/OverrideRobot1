@@ -89,7 +89,7 @@ void drive_until_bump(float angle) {
       chassis.drive_stop(brake);
       chassis.drive_distance(-5);
       chassis.turn_to_angle(angle);
-      chassis.drive_distance(3.5);
+      chassis.drive_distance(2);
       bumping = true;
     }
     wait(20, msec);
@@ -180,7 +180,7 @@ void red_left_interaction_get_blocks_from_high() {
   chassis.turn_to_angle(-90);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
-  wait(0.1,sec);
+  wait(20,sec);
   go_to_red_mid_goal_interaction();
   score_in_middle();
   wait(4,sec);
@@ -244,10 +244,10 @@ void blue_left_interaction_get_blocks_from_high() {
   wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   wait(0.5,seconds);
-  chassis.turn_to_angle(-90);
+  chassis.turn_to_angle(90);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
-  wait(0.1,sec);
+  wait(20,sec);
   go_to_blue_mid_goal_interaction();
   score_in_middle();
   wait(4,sec);
