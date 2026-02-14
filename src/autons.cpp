@@ -176,11 +176,16 @@ void red_left_interaction_get_blocks_from_high() {
   unloader_up();
   wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 93 && chassis.get_absolute_heading() > 87){
+    chassis.set_heading(90);
+  }
   wait(0.5,seconds);
-  chassis.turn_to_angle(-90);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(-2);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
   wait(20,sec);
+  chassis.drive_distance(2);
   go_to_red_mid_goal_interaction();
   score_in_middle();
   wait(4,sec);
