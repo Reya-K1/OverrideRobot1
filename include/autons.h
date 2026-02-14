@@ -11,5 +11,6 @@ void drive_until_bump(float angle);
 void distance_test();
 void red_left_interaction_get_blocks();
 void red_left_interaction_get_blocks_from_high();
+void blue_left_interaction_get_blocks_from_high();
 void blue_left_interaction();
 int wait_unloader_down();

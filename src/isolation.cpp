@@ -69,12 +69,12 @@ int score_task_red(){
 }
 
 int score_task_blue(){
-  vex::task cs = vex::task(color_sort_blue_high);
-  wait(0.3,seconds);
+  vex::task cs = vex::task(color_sort_blue_mid);
+  wait(1.4,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
-  score_in_high(70);
+  score_in_high(100);
   wait(0.5,seconds);
   color_sorter_piston_down();
   return(0);
@@ -333,19 +333,40 @@ void isolation_red_simple(){
     wait(10,sec);
   }
 
-//works bc field corners are mirrored
-  void isolation_blue_simple(){
-    chassis.set_coordinates(-49, 16, 0);
-    go_to_RL_loader_iso();
-    vex::task colorSort1 = vex::task(color_sort_blue_high);
-    unload_from_loader_with_mesh();
-    wait(0.1,seconds);
-    chassis.turn_to_angle(270);
+void isolation_blue_simple(){
+    // ACTION: Go and knock off the stack
+    chassis.set_coordinates(-47, 14, 0); 
+    color_sorter_piston_down();
+
+    //unload from loader
+    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
+    chassis.drive_distance(25,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(8,chassis.get_absolute_heading(),6,6);
+    // ACTION: Unload the blocks from the loader
+    chassis.turn_to_angle(-90);
+    vex::task colorSort1 = vex::task(color_sort_blue_mid);
+    unload_from_loader_iso();
+
+    // ACTION: Go to high goal and score
+    wait(0.6,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,3);
-    wait(0.1,seconds);
-    intake_stop();
+    set_robot_dist_pos(35,3,3);
+    wait(3,seconds);
+    //score in high goal
     colorSort1.stop();
-    go_to_blue_mid_goal_iso_simple();
-    score_in_middle();
+    intake_stop();
+    vex::task s = vex::task(score_task_blue);
+    go_to_RL_high_goal_iso_simple(); // includes moving color sort piston
+    //go_to_pos(-35.5,50,90);
+   // chassis.drive_distance(8);
+    s.stop();
+    intake_stop();
+    score_in_high(100);
+    wait(1.5,seconds);
+    RollerFrontTop.spin(reverse,100,percent);
+    RollerBackTop.spin(forward,100,percent);
+    RollerFrontBottom.spin(reverse,50,percent);
+    wait(1,sec);
+    intake_stop();
+    wait(10,sec);
   }

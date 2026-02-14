@@ -67,6 +67,15 @@ void go_to_red_mid_goal_interaction(){
   drive_until_bump(135);
 }
 
+void go_to_blue_mid_goal_interaction(){
+  odom_constants();
+  chassis.turn_to_point(24,-24,315);
+  unloader_down();
+  go_to_pos(24,-24,315);
+  drive_until_bump(315);
+}
+
+
 void drive_until_bump(float angle) {
   chassis.drive_with_voltage(3,3);
   
@@ -218,6 +227,73 @@ void red_left_interaction_get_blocks_from_high() {
   set_robot_dist_pos(30,3,3);
   wait(0.1,seconds);
   go_to_red_mid_goal_interaction();
+  colorSort3.stop();
+  intake_stop();
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(1,seconds);
+  intake_stop();
+  score_in_middle(100);
+  wait(25, seconds);
+}
+
+void blue_left_interaction_get_blocks_from_high() {
+  color_sorter_piston_up();
+  intake_stop();
+  chassis.drive_distance(-20);
+  unloader_up();
+  wait(0.5,seconds);
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  wait(0.5,seconds);
+  chassis.turn_to_angle(-90);
+  wait(0.1,sec);
+  set_robot_dist_pos(35,7,7);
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction();
+  score_in_middle();
+  wait(4,sec);
+  intake_stop();
+  chassis.drive_distance(-20);
+  unloader_up();
+  // //go_to_side blocks
+  vex::task colorSort2 = vex::task(color_sort_blue_high);
+  // chassis.drive_distance(-50);
+  go_to_pos(48,-48);
+  wait(0.5,seconds);
+
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  wait(0.5, seconds);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  wait(0.5, seconds);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
+  
+  chassis.turn_to_angle(180);
+  wait(0.5,sec);
+  set_robot_dist_pos(35,7,7);
+  wait(0.5,sec);
+  go_to_blue_mid_goal_interaction();
+  colorSort2.stop();
+  intake_stop();
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(1,seconds);
+  intake_stop();
+  score_in_middle(100);
+  wait(20, seconds);
+  //go to loader
+  vex::task colorSort3 = vex::task(color_sort_blue_high);
+  chassis.drive_distance(-10);
+  chassis.set_coordinates(21,-21,chassis.get_absolute_heading());
+  vex::task unloader_down_task = vex::task(wait_unloader_down);
+  go_to_BR_loader();
+  unload_from_loader_slow();
+  unloader_down_task.stop();
+  wait(0.1,seconds);
+  chassis.set_coordinates(48,48,chassis.get_absolute_heading());
+  set_robot_dist_pos(30,3,3);
+  wait(0.1,seconds);
+  go_to_blue_mid_goal_interaction();
   colorSort3.stop();
   intake_stop();
   RollerFrontBottom.spin(reverse,100,percent);
