@@ -343,4 +343,3 @@ void blue_left_interaction() {
 
 
   
-
