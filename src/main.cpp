@@ -50,18 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  auto start = std::chrono::steady_clock::now();
   isolation_red_simple();
-  // step_1();
-  // step_2();
-  auto end = std::chrono::steady_clock::now();
-  std::chrono::duration<double> elapsed_seconds = end - start;
-  Brain.Screen.printAt(5,20, "Elapsed secs: %f", elapsed_seconds);
-  //intake_stop();
 }
 
 void auto_Interaction(void) {
-  isolation_red();
+  red_left_interaction_get_blocks_from_high();
 }
 
 void autonomous(void) {
@@ -74,7 +67,7 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  red_left_interaction_get_blocks();
+  red_left_interaction_get_blocks_from_high();
   while (1) {
     set_robot_dist_pos(50,3,3);
     Controller.ButtonLeft.pressed(intake_block_in);

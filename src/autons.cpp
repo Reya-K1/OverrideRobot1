@@ -61,6 +61,8 @@ void unload_from_loader_slow() {
 
 void go_to_red_mid_goal_interaction(){
   odom_constants();
+  chassis.turn_to_point(-24,24,135);
+  unloader_down();
   go_to_pos(-24,24,135);
   drive_until_bump(135);
 }
@@ -161,25 +163,24 @@ void red_left_interaction_get_blocks() {
 void red_left_interaction_get_blocks_from_high() {
   color_sorter_piston_up();
   intake_stop();
-  chassis.drive_distance(-10);
-  score_in_low(100);
+  chassis.drive_distance(-20);
   unloader_up();
   wait(0.5,seconds);
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   wait(0.5,seconds);
   chassis.turn_to_angle(-90);
-  set_robot_dist_pos(30,3,3);
-  //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-14,14, 5))) {
-    go_to_red_mid_goal();
-  }
-  else{
-    chassis.set_coordinates(-14,14,135);
-  }
-
-  //go_to_side blocks
+  wait(0.1,sec);
+  set_robot_dist_pos(35,7,7);
+  wait(0.1,sec);
+  go_to_red_mid_goal_interaction();
+  score_in_middle();
+  wait(4,sec);
+  intake_stop();
+  chassis.drive_distance(-20);
+  unloader_up();
+  // //go_to_side blocks
   vex::task colorSort2 = vex::task(color_sort_red_high);
-  chassis.drive_distance(-50);
+  // chassis.drive_distance(-50);
   go_to_pos(-48,48);
   wait(0.5,seconds);
 
@@ -194,7 +195,7 @@ void red_left_interaction_get_blocks_from_high() {
   
   chassis.turn_to_angle(0);
   wait(0.5,sec);
-  set_robot_dist_pos(35,4,4);
+  set_robot_dist_pos(35,7,7);
   wait(0.5,sec);
   go_to_red_mid_goal_interaction();
   colorSort2.stop();
