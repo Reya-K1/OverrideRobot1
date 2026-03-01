@@ -57,10 +57,13 @@ void go_to_red_mid_goal_no_cs(){
 
 
 int score_task_red(){
-  vex::task cs = vex::task(color_sort_red_mid);
-  wait(1.4,seconds);
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(0.5,seconds);
+  intake_stop();
+  //vex::task cs = vex::task(color_sort_red_mid);
+  wait(0.9,seconds);
   color_sorter_piston_up();
-  cs.stop();
+  //cs.stop();
   intake_stop();
   score_in_high(100);
   wait(0.5,seconds);
@@ -87,7 +90,6 @@ int score_task_blue(){
   void unload_from_loader_iso() {
     unloader_down();
     color_sorter_piston_down();
-
     chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
 

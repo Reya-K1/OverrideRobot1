@@ -192,12 +192,12 @@ void red_left_interaction_get_blocks_from_high() {
   }
   wait(0.5,seconds);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(-2);
+  chassis.drive_distance(-4);
   chassis.drive_stop(brake);
   wait(0.1,sec);
   set_robot_dist_pos(35,7,7);
   wait(20,sec);
-  chassis.drive_distance(2);
+  chassis.drive_distance(4);
   go_to_red_mid_goal_interaction();
   score_in_middle();
   wait(4,sec);
