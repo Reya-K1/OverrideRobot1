@@ -126,15 +126,16 @@ void score_in_middle_no_intake(float p = 100){
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
-    wait(0.6,seconds);
+    wait(0.1,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
-    colorSort1.stop();
-    intake_stop();
-    vex::task colorSort2 = vex::task(color_sort_red_mid);
-    wait(0.3,seconds);
+    wait(0.1,seconds);
+    // colorSort1.stop();
+    // intake_stop();
+    // vex::task colorSort2 = vex::task(color_sort_red_mid);
+    // wait(0.3,seconds);
     //score in high goal
-    colorSort2.stop();
+    colorSort1.stop();
     intake_stop();
     vex::task s = vex::task(score_task_red);
     go_to_RL_high_goal_iso(); // includes moving color sort piston
@@ -161,43 +162,6 @@ void score_in_middle_no_intake(float p = 100){
     // chassis.drive_distance(-10, chassis.get_absolute_heading(), 1000);
   }
 
-  /*
-void isolation_red(){
-    chassis.set_coordinates(-47, 14, 0); 
-    color_sorter_piston_down();
-
-    //unload from loader
-    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(32,chassis.get_absolute_heading());
-    chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_red_high);
-    unload_from_loader_iso();
-    colorSort1.stop();
-    intake_stop();
-    vex::task colorSort1a = vex::task(color_sort_red_mid);
-    color_sorter_piston_up();
-    wait(0.1,seconds);
-    chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,3);
-    wait(0.1,seconds);
-    color_sorter_piston_down();
-    //score in high goal
-    colorSort1a.stop();
-    intake_stop();
-    go_to_RL_high_goal_iso(); // includes moving color sort piston
-    //go_to_pos(-35.5,50,90);
-   // chassis.drive_distance(8);
-    score_in_high(100);
-    wait(0.8,seconds);
-    chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
-    chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,0.1);
-     //score in middle goal
-    go_to_red_mid_goal_color_sort();
-    score_in_middle(100);
-  }
-*/
-
 //works bc field corners are mirrored
   void isolation_blue(){
     // ACTION: Go and knock off the stack
@@ -206,23 +170,21 @@ void isolation_red(){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(33.5,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_blue_high);
+    vex::task colorSort1 = vex::task(color_sort_blue_mid);
     unload_from_loader_iso();
 
     // ACTION: Go to high goal and score
-    wait(0.6,seconds);
+    wait(0.1,seconds);
     chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
-    colorSort1.stop();
-    intake_stop();
-    vex::task colorSort2 = vex::task(color_sort_blue_high);
     wait(0.1,seconds);
+
     //score in high goal
-    colorSort2.stop();
+    colorSort1.stop();
     intake_stop();
     vex::task s = vex::task(score_task_blue);
     go_to_RL_high_goal_iso(); // includes moving color sort piston
@@ -242,6 +204,7 @@ void isolation_red(){
     set_robot_dist_pos(30,3,0.1);
      //score in middle goal
     go_to_red_mid_goal_no_cs(); //used for blue side as well
+    chassis.drive_distance(1.5);
     intake_stop();
     score_in_middle(100);
     wait(2,seconds);

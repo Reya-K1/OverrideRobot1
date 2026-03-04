@@ -50,15 +50,21 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_red_simple();
+  isolation_blue();
+  // vex::task colorSort1 = vex::task(color_sort_blue_high);
+  // wait(60,seconds);
+  // colorSort1.stop();
+  // intake_stop();
 }
 
 void auto_Interaction(void) {
-  red_left_interaction_get_blocks_from_high();
+ // red_left_interaction_get_blocks_from_high();
+  
+
 }
 
 void autonomous(void) {
-  firstAutoFlag++;
+   firstAutoFlag++;
   if(firstAutoFlag == 1)
     auto_Isolation();
   else 
