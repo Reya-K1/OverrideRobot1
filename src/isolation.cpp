@@ -73,7 +73,7 @@ int score_task_red(){
 
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
-  wait(1.4,seconds);
+  wait(1,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
@@ -127,7 +127,7 @@ void score_in_middle_no_intake(float p = 100){
 
     // ACTION: Go to high goal and score
     wait(0.1,seconds);
-    chassis.set_coordinates(-49,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
     wait(0.1,seconds);
     // colorSort1.stop();
@@ -200,8 +200,11 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontBottom.spin(reverse,50,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
+    wait(0.1,seconds);
     chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
+    wait(0.1,seconds);
     set_robot_dist_pos(30,3,0.1);
+
      //score in middle goal
     go_to_red_mid_goal_no_cs(); //used for blue side as well
     chassis.drive_distance(1.5);
