@@ -165,12 +165,12 @@ void score_in_middle_no_intake(float p = 100){
 //works bc field corners are mirrored
   void isolation_blue(){
     // ACTION: Go and knock off the stack
-    chassis.set_coordinates(-47, 14, 0); 
+    chassis.set_coordinates(-59, 17, 14); 
     color_sorter_piston_down();
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(33.5,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
