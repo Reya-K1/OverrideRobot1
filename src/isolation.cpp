@@ -48,7 +48,7 @@ void go_to_red_mid_goal_no_cs(){
   score_in_middle(70);
   RollerFrontBottom.stop();
   unloader_down();
-  go_to_pos(-13,13);
+  go_to_pos(-16.5,16.5);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
   intake_stop();
@@ -165,7 +165,7 @@ void score_in_middle_no_intake(float p = 100){
 //works bc field corners are mirrored
   void isolation_blue(){
     // ACTION: Go and knock off the stack
-    chassis.set_coordinates(-59, 17, 14); 
+    chassis.set_coordinates(-59, 17, 13); 
     color_sorter_piston_down();
 
     //unload from loader
@@ -179,9 +179,9 @@ void score_in_middle_no_intake(float p = 100){
 
     // ACTION: Go to high goal and score
     wait(0.1,seconds);
-    chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-49,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
-    wait(0.1,seconds);
+    wait(1,seconds);
 
     //score in high goal
     colorSort1.stop();
@@ -201,7 +201,7 @@ void score_in_middle_no_intake(float p = 100){
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
-    chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
     wait(0.1,seconds);
     set_robot_dist_pos(30,3,0.1);
 
