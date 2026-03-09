@@ -179,9 +179,9 @@ void score_in_middle_no_intake(float p = 100){
 
     // ACTION: Go to high goal and score
     wait(0.1,seconds);
-    chassis.set_coordinates(-49,48.5,chassis.get_absolute_heading());
+    chassis.set_coordinates(-49.5,47.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,3);
-    wait(1,seconds);
+    wait(0.7,seconds);
 
     //score in high goal
     colorSort1.stop();
@@ -193,11 +193,12 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.9,seconds);
+    wait(0.7,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
+    wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
