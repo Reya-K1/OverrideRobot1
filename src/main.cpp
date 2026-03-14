@@ -50,11 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_blue();
-  // vex::task colorSort1 = vex::task(color_sort_blue_high);
-  // wait(60,seconds);
-  // colorSort1.stop();
-  // intake_stop();
+  LowOpticalSensor.setLightPower(100,percent);
+  
 }
 
 void auto_Interaction(void) {
