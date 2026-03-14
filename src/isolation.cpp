@@ -45,7 +45,7 @@ void go_to_pos_full_speed(float x, float y) {
 
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  score_in_middle(70);
+  score_in_middle(75);
   RollerFrontBottom.stop();
   unloader_down();
   go_to_pos(-16.5,16.5);
@@ -73,12 +73,12 @@ int score_task_red(){
 
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
-  wait(1,seconds);
+  wait(1.3,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.5,seconds);
+  wait(0.2,seconds);
   color_sorter_piston_down();
   return(0);
 }
@@ -193,15 +193,15 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.7,seconds);
+    wait(0.9,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
-    wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
+    intake_stop();
     chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
     wait(0.1,seconds);
     set_robot_dist_pos(30,3,0.1);
