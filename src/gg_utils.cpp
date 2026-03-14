@@ -156,7 +156,7 @@ while(true){
       RollerFrontBottom.spin(forward,90,percent);
     }
     //if red detected
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(reverse,15,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);

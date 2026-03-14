@@ -50,8 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  LowOpticalSensor.setLightPower(100,percent);
-  
+  isolation_blue();
 }
 
 void auto_Interaction(void) {

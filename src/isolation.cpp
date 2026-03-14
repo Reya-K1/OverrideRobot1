@@ -213,8 +213,8 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontBottom.spin(forward,50,percent);
 
      //score in middle goal
-    RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,50,percent);
+    // RollerBackTop.spin(forward,100,percent);
+    // RollerFrontBottom.spin(reverse,50,percent);
     go_to_red_mid_goal_no_cs(); //used for blue side as well
     chassis.drive_distance(1.5);
     intake_stop();
