@@ -45,10 +45,10 @@ void go_to_pos_full_speed(float x, float y) {
 
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  score_in_middle(75);
-  RollerFrontBottom.stop();
+  score_in_middle(10);
+  //RollerFrontBottom.stop();
   unloader_down();
-  go_to_pos(-16.5,16.5);
+  go_to_pos(-18.5,18.5);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
   intake_stop();
@@ -216,7 +216,7 @@ void score_in_middle_no_intake(float p = 100){
     // RollerBackTop.spin(forward,100,percent);
     // RollerFrontBottom.spin(reverse,50,percent);
     go_to_red_mid_goal_no_cs(); //used for blue side as well
-    chassis.drive_distance(1.5);
+    chassis.drive_distance(4);
     intake_stop();
     score_in_middle(100);
     wait(2,seconds);
