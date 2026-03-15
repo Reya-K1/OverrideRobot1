@@ -180,7 +180,7 @@ void score_in_middle_no_intake(float p = 100){
     // ACTION: Go to high goal and score
     wait(0.1,seconds);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,3);
+    set_robot_dist_pos(30,4,3);
     wait(0.7,seconds);
 
     //score in high goal
