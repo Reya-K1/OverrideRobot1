@@ -120,9 +120,10 @@ void score_in_middle(){
 //--------------------------------------------------------------------------------------------------
 
 int color_sort_red_mid(){
+LowOpticalSensor.setLightPower(100,percent);
 while(true){
     //if red detected
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(reverse,100,percent);
@@ -174,8 +175,9 @@ return 1;
 }
 
 int color_sort_red_high(){
+LowOpticalSensor.setLightPower(100,percent);
 while(true){
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(forward,100,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
@@ -200,6 +202,7 @@ return 0;
 }
 
 int color_sort_blue_high(){
+LowOpticalSensor.setLightPower(100,percent);
 while(true){
    if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
       RollerBackTop.spin(forward,100,percent);
@@ -207,7 +210,7 @@ while(true){
       RollerFrontTop.spin(forward,100,percent);
       RollerFrontBottom.spin(forward,90,percent);
     }
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 350 || LowOpticalSensor.hue() < 20))){
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(reverse,15,percent);
       FlexWheelAdjuster.spin(forward,100,percent);
       RollerFrontTop.spin(forward,100,percent);
