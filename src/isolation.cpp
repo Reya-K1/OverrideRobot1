@@ -104,6 +104,23 @@ int score_task_blue(){
     unloader_up();
   }
 
+  void unload_from_loader_iso_long() {
+    unloader_down();
+    color_sorter_piston_down();
+    chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
+    chassis.drive_with_voltage(8,8);
+
+    wait(0.5,seconds);
+    // chassis.drive_stop(hold);
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
+    chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
+    wait(2,seconds);
+
+    //move back from the loader
+    chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
+    unloader_up();
+  }
+
 void score_in_middle_no_intake(float p = 100){
   RollerFrontTop.spin(reverse, p, percent);
   RollerFrontBottom.spin(reverse, 0, percent);
@@ -335,3 +352,42 @@ void isolation_blue_simple(){
     score_in_high(100);
     wait(10,sec);
   }
+
+void isolation_red_middle(){
+    // ACTION: Go and knock off the stack
+    chassis.set_coordinates(-59, 17, 13); 
+    color_sorter_piston_down();
+
+    //unload from loader
+    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
+    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
+    
+    // ACTION: Unload the blocks from the loader
+    chassis.turn_to_angle(-90);
+    vex::task colorSort1 = vex::task(color_sort_blue_mid);
+    unload_from_loader_iso_long();
+
+    // ACTION: Go to high goal and score
+    wait(0.1,seconds);
+    chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,4,3);
+    wait(0.7,seconds);
+
+    // ACTION: Go to middle goal
+    colorSort1.stop();
+    intake_stop();
+
+    //start to bring blocks up
+    RollerFrontTop.spin(forward,100,percent);
+    RollerBackTop.spin(reverse,100,percent);
+    RollerFrontBottom.spin(forward,50,percent);
+
+    go_to_red_mid_goal_no_cs(); //used for blue side as well
+    chassis.drive_distance(4);
+    intake_stop();
+    score_in_middle(100);
+    wait(2,seconds);
+  }
+
+void isolation_blue_middle(){
+}
