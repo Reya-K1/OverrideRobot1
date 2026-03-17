@@ -382,7 +382,7 @@ void isolation_red_middle(){
     RollerFrontBottom.spin(forward,50,percent);
 
     go_to_red_mid_goal_no_cs(); //used for blue side as well
-    chassis.drive_distance(4);
+    chassis.drive_distance(2);
     intake_stop();
     score_in_middle(100);
     wait(2,seconds);
