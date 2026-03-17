@@ -117,7 +117,7 @@ int score_task_blue(){
     wait(2,seconds);
 
     //move back from the loader
-    chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(-12,chassis.get_absolute_heading(),12,6);
   }
 
 void score_in_middle_no_intake(float p = 100){
