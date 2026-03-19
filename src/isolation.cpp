@@ -57,16 +57,13 @@ void go_to_red_mid_goal_no_cs(){
 
 
 int score_task_red(){
-  RollerFrontBottom.spin(reverse,100,percent);
-  wait(0.5,seconds);
-  intake_stop();
-  //vex::task cs = vex::task(color_sort_red_mid);
-  wait(0.9,seconds);
+  vex::task cs = vex::task(color_sort_red_mid);
+  wait(1.3,seconds);
   color_sorter_piston_up();
-  //cs.stop();
+  cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.5,seconds);
+  wait(0.2,seconds);
   color_sorter_piston_down();
   return(0);
 }
@@ -133,12 +130,12 @@ void score_in_middle_no_intake(float p = 100){
 
   void isolation_red(){
     // ACTION: Go and knock off the stack
-    chassis.set_coordinates(-47, 14, 0); 
+    chassis.set_coordinates(-59, 17, 13); 
     color_sorter_piston_down();
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
@@ -147,13 +144,10 @@ void score_in_middle_no_intake(float p = 100){
 
     // ACTION: Go to high goal and score
     wait(0.1,seconds);
-    chassis.set_coordinates(-48,48,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,3);
-    wait(0.1,seconds);
-    // colorSort1.stop();
-    // intake_stop();
-    // vex::task colorSort2 = vex::task(color_sort_red_mid);
-    // wait(0.3,seconds);
+    chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,4,3);
+    wait(0.7,seconds);
+
     //score in high goal
     colorSort1.stop();
     intake_stop();
@@ -164,22 +158,33 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1,seconds);
+    wait(1.2,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
-    chassis.set_coordinates(-47,48,chassis.get_absolute_heading());
+    wait(0.1,seconds);
+    intake_stop();
+    chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
+    wait(0.1,seconds);
     set_robot_dist_pos(30,3,0.1);
+    intake_stop();
+
+    //start to bring blocks up
+    RollerFrontTop.spin(forward,100,percent);
+    RollerBackTop.spin(reverse,100,percent);
+    RollerFrontBottom.spin(forward,50,percent);
+
      //score in middle goal
-    go_to_red_mid_goal_no_cs();
+    // RollerBackTop.spin(forward,100,percent);
+    // RollerFrontBottom.spin(reverse,50,percent);
+    go_to_red_mid_goal_no_cs(); //used for blue side as well
+    chassis.drive_distance(4);
     intake_stop();
     score_in_middle(100);
     wait(2,seconds);
-    // TEMP: Just for testing remove this.
-    // chassis.drive_distance(-10, chassis.get_absolute_heading(), 1000);
   }
 
 //works bc field corners are mirrored
