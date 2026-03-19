@@ -114,7 +114,11 @@ int score_task_blue(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(2,seconds);
+    wait(1,seconds);
+
+    chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
+    chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
+    wait(1,seconds);
 
     //move back from the loader
     chassis.drive_distance(-12,chassis.get_absolute_heading(),12,6);
@@ -363,14 +367,13 @@ void isolation_red_middle(){
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_blue_mid);
+    vex::task colorSort1 = vex::task(color_sort_red_mid);
     unload_from_loader_iso_long();
 
-    // ACTION: Go to high goal and score
+    //set positioning
     wait(0.1,seconds);
-    chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,4,3);
-    wait(0.7,seconds);
+    chassis.set_coordinates(-51.5,47,chassis.get_absolute_heading()); //should be -47, 47 but adjusting bc not aligning w/ goal
+    //set_robot_dist_pos(30,4,3);
 
     // ACTION: Go to middle goal
     colorSort1.stop();
