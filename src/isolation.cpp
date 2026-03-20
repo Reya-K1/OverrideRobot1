@@ -381,18 +381,19 @@ void isolation_red_middle(){
     //set_robot_dist_pos(30,4,3);
 
     // ACTION: Go to middle goal
-    colorSort1.stop();
-    intake_stop();
+   
 
     //start to bring blocks up
-    RollerFrontTop.spin(forward,100,percent);
-    RollerBackTop.spin(reverse,100,percent);
-    RollerFrontBottom.spin(forward,50,percent);
+    // RollerFrontTop.spin(forward,100,percent);
+    // RollerBackTop.spin(reverse,100,percent);
+    // RollerFrontBottom.spin(forward,50,percent);
 
     go_to_red_mid_goal_no_cs(); //used for blue side as well
-    chassis.drive_distance(2);
+    colorSort1.stop();
     intake_stop();
     score_in_middle(100);
+    chassis.drive_distance(2);
+    intake_stop();
     wait(2,seconds);
   }
 
