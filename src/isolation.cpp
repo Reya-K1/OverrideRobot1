@@ -45,10 +45,10 @@ void go_to_pos_full_speed(float x, float y) {
 
 void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
-  score_in_middle(10);
+  //score_in_middle(10);
   //RollerFrontBottom.stop();
   unloader_down();
-  go_to_pos(-18.5,18.5);
+  go_to_pos(-20.5,20.5);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
   intake_stop();
@@ -103,7 +103,7 @@ int score_task_blue(){
 
   void unload_from_loader_iso_long() {
     unloader_down();
-    color_sorter_piston_down();
+    //color_sorter_piston_down();
     chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
 
@@ -364,20 +364,20 @@ void isolation_blue_simple(){
 void isolation_red_middle(){
     // ACTION: Go and knock off the stack
     chassis.set_coordinates(-59, 17, 13); 
-    color_sorter_piston_down();
+    //color_sorter_piston_down();
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_red_mid);
+    vex::task colorSort1 = vex::task(color_sort_red_high);
     unload_from_loader_iso_long();
 
     //set positioning
     wait(0.1,seconds);
-    chassis.set_coordinates(-51.5,47,chassis.get_absolute_heading()); //should be -47, 47 but adjusting bc not aligning w/ goal
+    chassis.set_coordinates(-51.5,47.5,chassis.get_absolute_heading()); //should be -47, 47 but adjusting bc not aligning w/ goal
     //set_robot_dist_pos(30,4,3);
 
     // ACTION: Go to middle goal
@@ -392,8 +392,7 @@ void isolation_red_middle(){
     colorSort1.stop();
     intake_stop();
     score_in_middle(100);
-    chassis.drive_distance(2);
-    intake_stop();
+    chassis.drive_distance(4.5);
     wait(2,seconds);
   }
 
