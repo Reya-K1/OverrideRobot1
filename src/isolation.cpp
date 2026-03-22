@@ -86,7 +86,7 @@ int score_task_blue(){
 
   void unload_from_loader_iso() {
     unloader_down();
-    color_sorter_piston_down();
+    //color_sorter_piston_down();
     chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
 
