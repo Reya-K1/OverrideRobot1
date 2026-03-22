@@ -54,7 +54,19 @@ void go_to_red_mid_goal_no_cs(){
   intake_stop();
 }
 
+void go_to_mid_goal_awp(){
+  color_sorter_piston_up();
+  score_in_middle(20);
+  unloader_down();
+  go_to_pos(-15,15);
+  intake_stop();
+}
 
+int mid_score_task_awp(){
+  wait(1,sec);
+  intake_stop();
+  score_in_middle(100);
+}
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
@@ -218,7 +230,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.2,seconds);
+    wait(1.4,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
@@ -228,8 +240,9 @@ void score_in_middle_no_intake(float p = 100){
     wait(0.1,seconds);
     intake_stop();
     chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
-    wait(0.1,seconds);
+    wait(0.05,seconds);
     set_robot_dist_pos(30,3,0.1);
+    wait(0.05,seconds);
     intake_stop();
 
     //start to bring blocks up
@@ -240,11 +253,9 @@ void score_in_middle_no_intake(float p = 100){
      //score in middle goal
     // RollerBackTop.spin(forward,100,percent);
     // RollerFrontBottom.spin(reverse,50,percent);
-    go_to_red_mid_goal_no_cs(); //used for blue side as well
-    chassis.drive_distance(4);
-    intake_stop();
+    vex::task mid_score_task = vex::task(mid_score_task_awp);
+    go_to_mid_goal_awp(); //used for blue side as well
     score_in_middle(100);
-    wait(2,seconds);
   }
 
 void go_to_pos_slow(float x, float y, float heading){
