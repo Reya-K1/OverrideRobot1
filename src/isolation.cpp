@@ -47,8 +47,8 @@ void go_to_red_mid_goal_no_cs(){
   color_sorter_piston_up();
   //score_in_middle(10);
   //RollerFrontBottom.stop();
-  unloader_down();
-  go_to_pos(-20.5,20.5);
+  //unloader_down();
+  go_to_pos(-42,42);
   // chassis.turn_to_angle(135);
   // chassis.drive_distance(47,chassis.get_absolute_heading(),12,6);
   intake_stop();
@@ -115,7 +115,7 @@ int score_task_blue(){
 
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(1,seconds);
+    wait(0.5,seconds);
 
     //move back from the loader
     chassis.drive_distance(-12,chassis.get_absolute_heading(),12,6);
@@ -195,7 +195,7 @@ void score_in_middle_no_intake(float p = 100){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
@@ -252,6 +252,12 @@ void go_to_pos_slow(float x, float y, float heading){
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),heading,6,6);
   chassis.turn_to_angle(heading);
+}
+
+void go_to_pos_slow(float x, float y){
+  odom_constants();
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),5,6);
 }
 
 void go_to_red_mid_goal_iso_simple(){
@@ -391,8 +397,9 @@ void isolation_red_middle(){
     go_to_red_mid_goal_no_cs(); //used for blue side as well
     colorSort1.stop();
     intake_stop();
+    score_in_middle(30);
+    go_to_pos_slow(-16.5, 16.5);
     score_in_middle(100);
-    chassis.drive_distance(4.5);
     wait(2,seconds);
   }
 
