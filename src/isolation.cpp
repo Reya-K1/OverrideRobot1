@@ -83,8 +83,9 @@ int score_task_red(){
 
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
-  wait(1.3,seconds);
+  wait(1,seconds);
   color_sorter_piston_up();
+  wait(0.3,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
