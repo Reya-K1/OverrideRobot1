@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 8,get_MAP_HG_Y_ABS() + 1);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 8.5,get_MAP_HG_Y_ABS() + 1);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
@@ -58,14 +58,15 @@ void go_to_mid_goal_awp(){
   color_sorter_piston_up();
   score_in_middle(20);
   unloader_down();
-  go_to_pos(-15,15);
+  go_to_pos(-15.7,15.7);
   intake_stop();
 }
 
 int mid_score_task_awp(){
-  wait(1,sec);
+  wait(1.2,sec);
   intake_stop();
   score_in_middle(100);
+  return 0;
 }
 
 int score_task_red(){
@@ -110,7 +111,6 @@ int score_task_blue(){
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
-    unloader_up();
   }
 
   void unload_from_loader_iso_long() {
@@ -211,17 +211,19 @@ void score_in_middle_no_intake(float p = 100){
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_blue_mid);
+    vex::task colorSort1 = vex::task(color_sort_blue_high);
     unload_from_loader_iso();
-
+    unloader_up();
+    colorSort1.stop();
+    score_in_low(30);
     // ACTION: Go to high goal and score
-    wait(0.1,seconds);
+    wait(0.2,seconds);
+    vex::task colorSort2 = vex::task(color_sort_blue_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.7,seconds);
-
+    wait(0.6,seconds);
     //score in high goal
-    colorSort1.stop();
+    colorSort2.stop();
     intake_stop();
     vex::task s = vex::task(score_task_blue);
     go_to_RL_high_goal_iso(); // includes moving color sort piston
@@ -255,6 +257,7 @@ void score_in_middle_no_intake(float p = 100){
     // RollerFrontBottom.spin(reverse,50,percent);
     vex::task mid_score_task = vex::task(mid_score_task_awp);
     go_to_mid_goal_awp(); //used for blue side as well
+    mid_score_task.stop();
     score_in_middle(100);
   }
 

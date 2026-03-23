@@ -11,3 +11,5 @@ void isolation_blue_simple();
 void drive_until_bump_close(float a);
 void isolation_red_middle();
 void isolation_blue_middle();
+int mid_score_task_awp();
+void go_to_mid_goal_awp();
