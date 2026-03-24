@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 8.5,get_MAP_HG_Y_ABS() + 1);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9,get_MAP_HG_Y_ABS() + 1);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
@@ -63,7 +63,7 @@ void go_to_mid_goal_awp(){
 }
 
 int mid_score_task_awp(){
-  wait(1.2,sec);
+  wait(1.5,sec);
   intake_stop();
   score_in_middle(100);
   return 0;
@@ -233,7 +233,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.4,seconds);
+    wait(1.2,seconds);
     
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
@@ -242,7 +242,7 @@ void score_in_middle_no_intake(float p = 100){
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
     intake_stop();
-    chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-54,48,chassis.get_absolute_heading());
     wait(0.05,seconds);
     set_robot_dist_pos(30,3,0.1);
     wait(0.05,seconds);
