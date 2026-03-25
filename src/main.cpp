@@ -51,7 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   //isolation_blue();
-  isolation_red_middle();
+  isolation_blue();
 }
 
 void auto_Interaction(void) {

@@ -82,14 +82,13 @@ int score_task_red(){
 }
 
 int score_task_blue(){
-  vex::task cs = vex::task(color_sort_blue_mid);
-  wait(1,seconds);
+  vex::task cs = vex::task(color_sort_blue_high);
+  wait(1.2,seconds);
   color_sorter_piston_up();
-  wait(0.3,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.2,seconds);
+  wait(0.3,seconds);
   color_sorter_piston_down();
   return(0);
 }
@@ -216,13 +215,11 @@ void score_in_middle_no_intake(float p = 100){
     unload_from_loader_iso();
     unloader_up();
     colorSort1.stop();
-    score_in_low(30);
     // ACTION: Go to high goal and score
-    wait(0.2,seconds);
-    vex::task colorSort2 = vex::task(color_sort_blue_mid);
+    vex::task colorSort2 = vex::task(color_sort_blue_high);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.6,seconds);
+    wait(0.8,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
