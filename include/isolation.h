@@ -13,3 +13,4 @@ void isolation_red_middle();
 void isolation_blue_middle();
 int mid_score_task_awp();
 void go_to_mid_goal_awp();
+void unload_from_loader_cb();
