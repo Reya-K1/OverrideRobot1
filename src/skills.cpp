@@ -87,7 +87,7 @@ void step_2() {
   score_in_middle(20);
   chassis.drive_distance(11, 135);
   score_in_middle(100);
-  wait(6, sec);
+  wait(4, sec);
   intake_stop();
 
   // ACTION: Go to low goal and score
@@ -108,7 +108,7 @@ void step_2() {
   score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
   wait(0.5, sec);
   score_in_low_fast();
-  wait(3, sec);
+  wait(5, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);

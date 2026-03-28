@@ -278,7 +278,7 @@ void unload_from_loader_with_mesh() {
   wait(1.5,seconds);
   chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
   chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
-  wait(1.5,seconds);
+  wait(0.7,seconds);
   //move back from the loader
   chassis.drive_distance(-10);
   unloader_up();

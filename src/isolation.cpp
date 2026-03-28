@@ -43,8 +43,7 @@ void go_to_pos_full_speed(float x, float y) {
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),12,6);
 }
 
-void go_to_red_mid_goal_no_cs(){
-  color_sorter_piston_up();
+void go_to_mid_goal_no_cs(){
   //score_in_middle(10);
   //RollerFrontBottom.stop();
   //unloader_down();
@@ -210,7 +209,7 @@ void score_in_middle_no_intake(float p = 100){
      //score in middle goal
     // RollerBackTop.spin(forward,100,percent);
     // RollerFrontBottom.spin(reverse,50,percent);
-    go_to_red_mid_goal_no_cs(); //used for blue side as well
+    go_to_mid_goal_no_cs(); //used for blue side as well
     chassis.drive_distance(4);
     intake_stop();
     score_in_middle(100);
@@ -411,6 +410,7 @@ void isolation_red_middle(){
     wait(0.1,seconds);
     chassis.set_coordinates(-51.5,47.5,chassis.get_absolute_heading()); //should be -47, 47 but adjusting bc not aligning w/ goal
     //set_robot_dist_pos(30,4,3);
+    color_sorter_piston_down();
 
     // ACTION: Go to middle goal
    
@@ -420,14 +420,53 @@ void isolation_red_middle(){
     // RollerBackTop.spin(reverse,100,percent);
     // RollerFrontBottom.spin(forward,50,percent);
 
-    go_to_red_mid_goal_no_cs(); //used for blue side as well
+    go_to_mid_goal_no_cs(); //used for blue side as well
     colorSort1.stop();
     intake_stop();
-    score_in_middle(30);
+    score_in_middle(35);
+    color_sorter_piston_up();
     go_to_pos_slow(-16.5, 16.5);
     score_in_middle(100);
     wait(2,seconds);
+
   }
 
 void isolation_blue_middle(){
+    // ACTION: Go and knock off the stack
+    chassis.set_coordinates(-59, 17, 13); 
+    //color_sorter_piston_down();
+
+    //unload from loader
+    unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
+    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
+    
+    // ACTION: Unload the blocks from the loader
+    chassis.turn_to_angle(-90);
+    vex::task colorSort1 = vex::task(color_sort_blue_high);
+    unload_from_loader_iso_long();
+
+    //set positioning
+    wait(0.1,seconds);
+    chassis.set_coordinates(-51.5,47.5,chassis.get_absolute_heading()); //should be -47, 47 but adjusting bc not aligning w/ goal
+    //set_robot_dist_pos(30,4,3);
+    color_sorter_piston_down();
+
+    // ACTION: Go to middle goal
+   
+
+    //start to bring blocks up
+    // RollerFrontTop.spin(forward,100,percent);
+    // RollerBackTop.spin(reverse,100,percent);
+    // RollerFrontBottom.spin(forward,50,percent);
+
+    go_to_mid_goal_no_cs(); //used for blue side as well
+    colorSort1.stop();
+    intake_stop();
+    score_in_middle(35);
+    color_sorter_piston_up();
+    go_to_pos_slow(-16.5, 16.5);
+    score_in_middle(100);
+    wait(2,seconds);
+
+
 }

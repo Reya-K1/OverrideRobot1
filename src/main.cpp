@@ -51,7 +51,9 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   //isolation_blue();
-  isolation_blue();
+  //isolation_blue_middle();
+  step_1();
+  step_2();
 }
 
 void auto_Interaction(void) {
@@ -70,7 +72,6 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  red_left_interaction_get_blocks_from_high();
   while (1) {
     set_robot_dist_pos(50,3,3);
     Controller.ButtonLeft.pressed(intake_block_in);
@@ -83,6 +84,8 @@ void usercontrol(void) {
     Controller.ButtonUp.released(intake_stop);
     Controller.ButtonA.pressed(unloader_down);
     Controller.ButtonB.pressed(unloader_up);
+    Controller.ButtonX.pressed(color_sorter_piston_down);
+    Controller.ButtonY.pressed(color_sorter_piston_up);
     chassis.control_tank();
     wait(20, msec); 
   }
