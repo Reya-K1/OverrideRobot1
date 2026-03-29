@@ -327,14 +327,38 @@ void blue_left_interaction_get_blocks_from_high() {
 }
 
 bool get_nearest_block(){
+  //Make no-go zones in the format (minX, maxX, minY, maxY)
+  float noGoZones[9][4] = {
+    {-20, 20, -20, 20},   // [0] midGoals
+    {-27, 27, 44, 52},    // [1] topLongGoal
+    {-27, 27, -52, 44},   // [2] botLongGoal
+    {50, 72, -12, 12},    // [3] blueParkZone
+    {-72, -50, -12, 12},  // [4] redParkZone
+    {-72, -66, 45, 51},   // [5] RLLoader
+    {-72, -66, -51, -45}, // [6] RRLoader
+    {66, 72, -51, -45},   // [7] BLLoader
+    {66, 72, 45, 51}      // [8] BRLoader
+  };
+
   DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
-      if (nearestblock.depth < 5 && abs(nearestblock.mapLocation.x) > 15 && abs(nearestblock.mapLocation.y) > 15){
-        go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-        wait(1,seconds);
-        chassis.drive_distance(-1*nearestblock.depth);
-        return true;
-      }
-      return false;
+
+  bool blockIsReachable = true;
+  for(int i = 0; i < 9; i++){
+    if(nearestblock.mapLocation.x > noGoZones[i][1]
+    && nearestblock.mapLocation.x < noGoZones[i][2]
+    && nearestblock.mapLocation.y > noGoZones[i][3]
+    && nearestblock.mapLocation.y < noGoZones[i][4]){
+      blockIsReachable = false;
+    }
+  }
+  if (blockIsReachable){
+    Controller.rumble("-");
+    go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
+    wait(1,seconds);
+    chassis.drive_distance(-1*nearestblock.depth);
+    return true;
+  }
+  return false;
 }
 
 void blue_left_interaction() {

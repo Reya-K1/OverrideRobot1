@@ -16,3 +16,4 @@ void blue_left_interaction();
 int wait_unloader_down();
 void go_to_RR_loader_interaction();
 void go_to_BR_loader_interaction();
+bool get_nearest_block();
