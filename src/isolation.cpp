@@ -70,20 +70,20 @@ int mid_score_task_awp(){
   return 0;
 }
 
-int score_task_red(){
-  vex::task cs = vex::task(color_sort_red_mid);
-  wait(1.3,seconds);
+int score_task_blue(){
+  vex::task cs = vex::task(color_sort_blue_mid);
+  wait(1.2,seconds);
   color_sorter_piston_up();
   cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.2,seconds);
+  wait(0.3,seconds);
   color_sorter_piston_down();
   return(0);
 }
 
-int score_task_blue(){
-  vex::task cs = vex::task(color_sort_blue_mid);
+int score_task_red(){
+  vex::task cs = vex::task(color_sort_red_mid);
   wait(1.2,seconds);
   color_sorter_piston_up();
   cs.stop();
@@ -164,21 +164,25 @@ void score_in_middle_no_intake(float p = 100){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(30,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
-    vex::task colorSort1 = vex::task(color_sort_red_mid);
-    unload_from_loader_iso();
-
+    vex::task colorSort1 = vex::task(color_sort_red_high);
+    unload_from_loader_cb();
+    unloader_up();
+    colorSort1.stop();
+    intake_stop();
     // ACTION: Go to high goal and score
+    RollerFrontTop.spin(reverse,100,percent);
     wait(0.1,seconds);
+    color_sorter_piston_up();
+    vex::task colorSort2 = vex::task(color_sort_red_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.7,seconds);
-
+    wait(0.4,seconds);
     //score in high goal
-    colorSort1.stop();
+    colorSort2.stop();
     intake_stop();
     vex::task s = vex::task(score_task_red);
     go_to_RL_high_goal_iso(); // includes moving color sort piston
@@ -187,33 +191,25 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.2,seconds);
-    
+    wait(0.9,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
-    intake_stop();
-    chassis.set_coordinates(-55.5,48,chassis.get_absolute_heading());
-    wait(0.1,seconds);
+    chassis.set_coordinates(-54,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,0.1);
-    intake_stop();
+    wait(0.05,seconds);
 
     //start to bring blocks up
-    RollerFrontTop.spin(forward,100,percent);
-    RollerBackTop.spin(reverse,100,percent);
-    RollerFrontBottom.spin(forward,50,percent);
-
-     //score in middle goal
+    //score in middle goal
     // RollerBackTop.spin(forward,100,percent);
     // RollerFrontBottom.spin(reverse,50,percent);
-    go_to_mid_goal_no_cs(); //used for blue side as well
-    chassis.drive_distance(4);
-    intake_stop();
+    vex::task mid_score_task = vex::task(mid_score_task_awp);
+    go_to_mid_goal_awp(); //used for blue side as well
+    mid_score_task.stop();
     score_in_middle(100);
-    wait(2,seconds);
   }
 
 //works bc field corners are mirrored
@@ -235,7 +231,8 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     // ACTION: Go to high goal and score
     RollerFrontTop.spin(reverse,100,percent);
-    wait(0.4,seconds);
+    wait(0.1,seconds);
+    color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_blue_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
@@ -250,15 +247,14 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.1,seconds);
-    
+    wait(0.9,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
-    chassis.set_coordinates(-54,48,chassis.get_absolute_heading());
+    chassis.set_coordinates(-54,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,3,0.1);
     wait(0.05,seconds);
 
