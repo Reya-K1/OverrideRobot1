@@ -275,7 +275,7 @@ void unload_from_loader_with_mesh() {
   //drive into the loader
   chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(8,8);
-  wait(1.5,seconds);
+  wait(0.7,seconds);
   chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
   chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
   wait(0.7,seconds);
@@ -450,7 +450,7 @@ void go_to_blue_mid_goal(){
 }
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(22,24,225); //(24,24) is symmetric
+  go_to_pos(20,22,225); //(24,24) is symmetric
   chassis.drive_distance(13); 
 }
 

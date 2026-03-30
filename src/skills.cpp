@@ -31,9 +31,10 @@ void step_1() {
 
   intake_block_in();
   unload_from_loader_with_mesh();
+  colorsorts1.stop(); //color sort done
   chassis.drive_distance(4);
   //finished unloading from first loader
-  colorsorts1.stop(); //color sort done
+
 
   // ACTION: Go to RL stack and knock it off
   chassis.set_coordinates(-46,-48,chassis.get_absolute_heading());
@@ -59,6 +60,7 @@ void step_1() {
   //unload from RL loader
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
+  unloader_up();
   colorsorts2.stop();
 
   //turn to face low goal
@@ -75,6 +77,7 @@ void step_2() {
   float startAngle = 270; //same as step 1
 
   // ACTION: Go to mid goal stack
+ 
   go_to_mid_goal_stack();
   wait(0.1, seconds);
   intake_block_in(); //if blocks r jamming on mid goal, stop intake
