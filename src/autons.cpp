@@ -340,24 +340,28 @@ bool get_nearest_block(){
     {66, 72, 45, 51}      // [8] BRLoader
   };
 
+  while(true) {
   DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
+  Brain.Screen.clearScreen();
+  Brain.Screen.print( "%d", (int)nearestblock.depth);
+  }
 
-  bool blockIsReachable = true;
-  for(int i = 0; i < 9; i++){
-    if(nearestblock.mapLocation.x > noGoZones[i][1]
-    && nearestblock.mapLocation.x < noGoZones[i][2]
-    && nearestblock.mapLocation.y > noGoZones[i][3]
-    && nearestblock.mapLocation.y < noGoZones[i][4]){
-      blockIsReachable = false;
-    }
-  }
-  if (blockIsReachable){
-    Controller.rumble("-");
-    go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-    wait(1,seconds);
-    chassis.drive_distance(-1*nearestblock.depth);
-    return true;
-  }
+  // bool blockIsReachable = true;
+  // for(int i = 0; i < 9; i++){
+  //   if(nearestblock.mapLocation.x > noGoZones[i][1]
+  //   && nearestblock.mapLocation.x < noGoZones[i][2]
+  //   && nearestblock.mapLocation.y > noGoZones[i][3]
+  //   && nearestblock.mapLocation.y < noGoZones[i][4]){
+  //     blockIsReachable = false;
+  //   }
+  // }
+  // if (blockIsReachable){
+  //   Controller.rumble("-");
+  //   go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
+  //   wait(1,seconds);
+  //   chassis.drive_distance(-1*nearestblock.depth);
+  //   return true;
+  // }
   return false;
 }
 

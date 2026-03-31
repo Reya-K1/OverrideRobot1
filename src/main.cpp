@@ -73,22 +73,22 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  red_left_interaction_get_blocks_from_high();
-  while (1) {
-    set_robot_dist_pos(50,3,3);
-    Controller.ButtonLeft.pressed(intake_block_in);
-    Controller.ButtonLeft.released(intake_stop);
-    Controller.ButtonRight.pressed(score_in_middle);
-    Controller.ButtonRight.released(intake_stop);
-    Controller.ButtonDown.pressed(score_in_low);
-    Controller.ButtonDown.released(intake_stop);
-    Controller.ButtonUp.pressed(score_in_high);
-    Controller.ButtonUp.released(intake_stop);
-    Controller.ButtonA.pressed(unloader_down);
-    Controller.ButtonB.pressed(unloader_up);
-    chassis.control_tank();
-    wait(20, msec); 
-  }
+  get_nearest_block();
+  // while (1) {
+  //   set_robot_dist_pos(50,3,3);
+  //   Controller.ButtonLeft.pressed(intake_block_in);
+  //   Controller.ButtonLeft.released(intake_stop);
+  //   Controller.ButtonRight.pressed(score_in_middle);
+  //   Controller.ButtonRight.released(intake_stop);
+  //   Controller.ButtonDown.pressed(score_in_low);
+  //   Controller.ButtonDown.released(intake_stop);
+  //   Controller.ButtonUp.pressed(score_in_high);
+  //   Controller.ButtonUp.released(intake_stop);
+  //   Controller.ButtonA.pressed(unloader_down);
+  //   Controller.ButtonB.pressed(unloader_up);
+  //   chassis.control_tank();
+  //   wait(20, msec); 
+  // }
 }
 
 /*----------------------------------------------------------------------------*/
