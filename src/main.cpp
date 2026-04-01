@@ -73,6 +73,7 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
+  chassis.set_coordinates(24,24,45);
   get_nearest_block();
   // while (1) {
   //   set_robot_dist_pos(50,3,3);

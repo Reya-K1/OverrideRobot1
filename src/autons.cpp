@@ -328,6 +328,9 @@ void blue_left_interaction_get_blocks_from_high() {
 
 bool get_nearest_block(){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
+  float blockX = 0;
+  float blockY = 0;
+  float blockDist = 0;
   float noGoZones[9][4] = {
     {-20, 20, -20, 20},   // [0] midGoals
     {-27, 27, 44, 52},    // [1] topLongGoal
@@ -339,11 +342,25 @@ bool get_nearest_block(){
     {66, 72, -51, -45},   // [7] BLLoader
     {66, 72, 45, 51}      // [8] BRLoader
   };
-
   while(true) {
   DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
   Brain.Screen.clearScreen();
-  Brain.Screen.print( "%d", (int)nearestblock.depth);
+  //convert to inches
+  blockDist = 39.3701 * nearestblock.depth;
+
+  double fov = 61.0;
+  double degreesPerPixel = fov / 320.0;
+  double angleOffset = (nearestblock.screenLocation.x-160.0) * degreesPerPixel;
+  double targetHeading = chassis.get_absolute_heading() + angleOffset;
+
+  //blockX = chassis.get_X_position() + sin(M_PI / 180.0 * chassis.get_absolute_heading()) * blockDist;
+  blockX = chassis.get_X_position() + sin(M_PI / 180.0 * targetHeading);
+  blockY = chassis.get_Y_position() + cos(M_PI / 180.0 * targetHeading);
+  
+  Brain.Screen.printAt(5,20,"Block x: %.2f", blockX);
+  Brain.Screen.printAt(5,40,"Block y: %.2f", blockY);
+  
+  wait(1,seconds);
   }
 
   // bool blockIsReachable = true;
