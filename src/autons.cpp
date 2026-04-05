@@ -343,23 +343,16 @@ bool get_nearest_block(){
     {66, 72, 45, 51}      // [8] BRLoader
   };
   while(true) {
-  DETECTION_OBJECT nearestblock = findTarget(OBJECT::BallRed);
+  DETECTION_OBJECT nearestBlock = findTarget(OBJECT::BallRed);
+ 
+  float blockX_inches = nearestBlock.mapLocation.x * 39.3701;
+  float blockY_inches = nearestBlock.mapLocation.y * 39.3701;
+  float blockDist_inches = nearestBlock.depth * 39.3701;
+
   Brain.Screen.clearScreen();
-  //convert to inches
-  blockDist = 39.3701 * nearestblock.depth;
+  Brain.Screen.printAt(5, 20, "Block X (in): %.2f", blockX_inches);
+  Brain.Screen.printAt(5, 40, "Block Y (in): %.2f", blockY_inches);
 
-  double fov = 61.0;
-  double degreesPerPixel = fov / 320.0;
-  double angleOffset = (nearestblock.screenLocation.x-160.0) * degreesPerPixel;
-  double targetHeading = chassis.get_absolute_heading() + angleOffset;
-
-  //blockX = chassis.get_X_position() + sin(M_PI / 180.0 * chassis.get_absolute_heading()) * blockDist;
-  blockX = chassis.get_X_position() + sin(M_PI / 180.0 * targetHeading);
-  blockY = chassis.get_Y_position() + cos(M_PI / 180.0 * targetHeading);
-  
-  Brain.Screen.printAt(5,20,"Block x: %.2f", blockX);
-  Brain.Screen.printAt(5,40,"Block y: %.2f", blockY);
-  
   wait(1,seconds);
   }
 
