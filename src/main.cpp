@@ -114,6 +114,7 @@ int main() {
     // Note: local_map.pos is the standard structure for robot location
     local_map.pos.x = chassis.get_X_position() * 0.0254; // Inches to Meters
     local_map.pos.y = chassis.get_Y_position() * 0.0254; // Inches to Meters
+    local_map.pos.az = chassis.get_absolute_heading();   // Degrees
     //local_map.pos.status = 1; // Mark as "Good/Active"
 
     // 3. Send this updated record BACK to the Jetson 
