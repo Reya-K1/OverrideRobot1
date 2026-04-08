@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-
+  red_left_interaction_get_blocks();
 }
 
 void auto_Interaction(void) {
@@ -108,24 +108,18 @@ int main() {
   default_constants();
 
  while(1) {
-    jetson_comms.get_data( &local_map );
-    Brain.Screen.printAt(5, 60, "Robot X (m): %.2f", local_map.pos.x);
+      // get last map data
+      //jetson_comms.get_data( &local_map );
+      // set our location to be sent to partner robot
+      link.set_remote_location(local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
 
-    // 3. Send this updated record BACK to the Jetson 
-    // In some versions of this API, this happens via the request_map call 
-    // which syncs the local_map object with the Coprocessor.
-    jetson_comms.request_map();
-    
-    // 2. Prepare the position data in METERS for the Jetson
-    // Note: local_map.pos is the standard structure for robot location
-    local_map.pos.x = chassis.get_X_position() * 0.0254; // Inches to Meters
-    local_map.pos.y = chassis.get_Y_position() * 0.0254; // Inches to Meters
-    local_map.pos.az = chassis.get_absolute_heading();   // Degrees
-    local_map.pos.status = 1; // Mark as "Good/Active"
+      //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
 
-    // 4. Update your partner robot link as well
-    link.set_remote_location(local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status);
+      // request new data    
+      // NOTE: This request should only happen in a single task.    
+      jetson_comms.request_map();
 
-    this_thread::sleep_for(loop_time);
+      // Allow other tasks to run
+      this_thread::sleep_for(loop_time);
   }
 }

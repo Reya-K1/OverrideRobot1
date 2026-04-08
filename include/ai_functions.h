@@ -35,3 +35,5 @@ void goToObject(OBJECT type);
 double distFromStack();
 
 void goToGoal();
+
+int numObjects();

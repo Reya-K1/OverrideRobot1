@@ -14,28 +14,6 @@ void default_constants(){
   chassis.set_swing_exit_conditions(1, 300, 3000);
 }
 
-//Prints gps coordinates and odom coordinates to compare them
-void distance_test(){
-  while(1){
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
-    Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
-    Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
-    task::sleep(20);
-  }
-}
-
-void move_in_square(){
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(0);
-}
-
 int wait_unloader_down(){
   wait(0.5,seconds);
   unloader_down();
@@ -328,9 +306,6 @@ void blue_left_interaction_get_blocks_from_high() {
 
 bool get_nearest_block(){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
-  float blockX = 0;
-  float blockY = 0;
-  float blockDist = 0;
   float noGoZones[9][4] = {
     {-20, 20, -20, 20},   // [0] midGoals
     {-27, 27, 44, 52},    // [1] topLongGoal
@@ -343,36 +318,46 @@ bool get_nearest_block(){
     {66, 72, 45, 51}      // [8] BRLoader
   };
   while(true) {
-  DETECTION_OBJECT nearestBlock = findTarget(OBJECT::BallRed);
- 
-  float blockX_inches = nearestBlock.mapLocation.x * 39.3701;
-  float blockY_inches = nearestBlock.mapLocation.y * 39.3701;
-  float blockDist_inches = nearestBlock.depth * 39.3701;
+    DETECTION_OBJECT nearestBlock = findTarget(OBJECT::BallBlue);
+    
+    float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
+    float blockDist_inches = nearestBlock.depth * 39.3701;
+    float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+    float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
 
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5, 20, "Block X (in): %.2f", blockX_inches);
-  Brain.Screen.printAt(5, 40, "Block Y (in): %.2f", blockY_inches);
+    bool blockIsReachable = true;
+    for(int i = 0; i < 9; i++){
+      if(blockX_inches > noGoZones[i][1]
+      && blockX_inches < noGoZones[i][2]
+      && blockY_inches > noGoZones[i][3]
+      && blockY_inches < noGoZones[i][4]){
+      blockIsReachable = false;
+      }
+    }
 
-  wait(1,seconds);
+    if (blockDist_inches == 0.0) {
+      blockIsReachable = false;
+    }
+
+    if (blockIsReachable){
+      Controller.rumble("-");
+      Brain.Screen.clearScreen();
+      Brain.Screen.printAt(5, 20, "Block X (m): %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 40, "Block Y (m): %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 60, "Block Dist (m): %.2f", blockDist_inches);
+      go_to_pos(blockX_inches, blockY_inches);
+      wait(0.1,seconds);
+      return true;
+    }
+    wait(0.1,seconds);
   }
-
-  // bool blockIsReachable = true;
-  // for(int i = 0; i < 9; i++){
-  //   if(nearestblock.mapLocation.x > noGoZones[i][1]
-  //   && nearestblock.mapLocation.x < noGoZones[i][2]
-  //   && nearestblock.mapLocation.y > noGoZones[i][3]
-  //   && nearestblock.mapLocation.y < noGoZones[i][4]){
-  //     blockIsReachable = false;
-  //   }
-  // }
-  // if (blockIsReachable){
-  //   Controller.rumble("-");
-  //   go_to_pos(nearestblock.mapLocation.x, nearestblock.mapLocation.y);
-  //   wait(1,seconds);
-  //   chassis.drive_distance(-1*nearestblock.depth);
-  //   return true;
-  // }
   return false;
+}
+
+void keep_scanning_for_blocks() {
+  while(true) {
+    get_nearest_block();
+  }
 }
 
 void blue_left_interaction() {

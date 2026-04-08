@@ -94,6 +94,12 @@ DETECTION_OBJECT findTarget(OBJECT type){
     return target;
 }
 
+int numObjects(){
+    static AI_RECORD local_map;
+    jetson_comms.get_data(&local_map);
+    return local_map.detectionCount;
+}
+
 // Function to drive to an object based on detection
 void goToObject(OBJECT type){
     DETECTION_OBJECT target = findTarget(type);
