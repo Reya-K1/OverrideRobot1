@@ -90,7 +90,7 @@ void step_2() {
   score_in_middle(20);
   chassis.drive_distance(11, 135);
   score_in_middle(100);
-  wait(4, sec);
+  wait(6, sec);
   intake_stop();
 
   // ACTION: Go to low goal and score
@@ -111,15 +111,15 @@ void step_2() {
   score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
   wait(0.5, sec);
   score_in_low_fast();
-  wait(5, sec);
+  wait(3, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(26);
+  chassis.drive_distance(27);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
-  wait(2, seconds);
+  wait(1.5, seconds);
   chassis.drive_stop(coast);
 }
 
@@ -133,4 +133,14 @@ void score_in_low_fast(){
   RollerBackTop.spin(reverse,p*0.90,percent);
   RollerFrontTop.spin(reverse,p*0.90,percent);
   FlexWheelAdjuster.spin(forward,p*0.80,percent);
+}
+
+void risky_step_1(){
+
+
+}
+
+void risky_step_2(){
+
+
 }
