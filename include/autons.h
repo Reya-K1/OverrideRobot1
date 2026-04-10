@@ -19,3 +19,7 @@ void score_unloader_interaction_red();
 void score_unloader_interaction_blue();
 void score_unloader_aisle_red();
 void score_unloader_aisle_blue();
+
+void unload_from_loader_slow();
+void go_to_red_mid_goal_interaction();
+void go_to_blue_mid_goal_interaction();
