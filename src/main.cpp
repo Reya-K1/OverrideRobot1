@@ -50,11 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  red_left_interaction_get_blocks();
+  isolation_blue();
 }
 
 void auto_Interaction(void) {
- 
+  blue_left_interaction_get_blocks_from_high();
 }
 
 void autonomous(void) {
@@ -67,8 +67,7 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  chassis.set_coordinates(24,24,45);
-  get_nearest_block();
+  auto_Interaction();
 }
 
 /*----------------------------------------------------------------------------*/
