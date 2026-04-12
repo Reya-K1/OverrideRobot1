@@ -69,11 +69,8 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
-  chassis.set_coordinates(48, -24, 270);
-  vex::task colorSort = vex::task(color_sort_blue_mid);
-  while (true) {
-    get_nearest_block();
-  }
+  chassis.set_coordinates(24,24,45);
+  get_blue_blocks(60,-72,72,-72,72);
 }
 
 /*----------------------------------------------------------------------------*/

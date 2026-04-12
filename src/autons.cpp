@@ -284,10 +284,43 @@ void go_to_RR_loader_interaction(){
   go_to_pos(-get_MAP_LOADER_X_ABS(),-(get_MAP_LOADER_Y_ABS()+1.5),270);
 }
 
+void slow_turn(){
+  chassis.DriveL.spin(reverse,5,percent);
+  chassis.DriveR.spin(forward,5,percent);
+}
 
-bool get_nearest_block(){
+void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
+  vex::task cs = vex::task(color_sort_blue_mid);
+  int prevDepth = 0;
+  for(int i = 0; i < seconds * 10; i++){
+    slow_turn();
+    DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
+    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
+      if(nearestBlock.depth != prevDepth && nearestBlock.depth < 4 && nearestBlock.depth > 0.2){
+        chassis.drive_stop(brake);
+        prevDepth = nearestBlock.depth;
+      } 
+      float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
+      blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
+      float blockDist_inches = nearestBlock.depth * 39.3701;
+      float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      Brain.Screen.printAt(5, 40, "x: %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 60, "y: %.2f", blockY_inches);
+      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
+      go_to_pos(blockX_inches, blockY_inches);
+      wait(1,sec);
+      chassis.drive_distance(-6);
+      //add 2.5 sec to passed seconds
+      i+= 25;
+      }
+      continue;
+      wait(100,msec);
+    }
+  }
+
+bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, int maxY){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
-  wait(5,seconds);
   float noGoZones[9][4] = {
     {-20, 20, -20, 20},   // [0] midGoals
     {-27, 27, 44, 52},    // [1] topLongGoal
@@ -299,48 +332,21 @@ bool get_nearest_block(){
     {66, 72, -51, -45},   // [7] BLLoader
     {66, 72, 45, 51}      // [8] BRLoader
   };
-    DETECTION_OBJECT nearestBlock = findTarget(OBJECT::BallBlue);
-    float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
-    blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
-    float blockDist_inches = nearestBlock.depth * 39.3701;
-    float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-    float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-
     
-     Brain.Screen.printAt(5, 20, "Block X: %.2f", blockX_inches);
-      Brain.Screen.printAt(5, 40, "Block Y: %.2f", blockY_inches);
-      Brain.Screen.printAt(5, 60, "Block Dist: %.2f", blockDist_inches);
-      Brain.Screen.printAt(5, 60, "Angle offset: %.2f", blockAngleOffset);
-      wait(5,seconds);
-    
-    bool blockIsReachable = true;
     for(int i = 0; i < 9; i++){
-      if(blockX_inches > noGoZones[i][0]
-      && blockX_inches < noGoZones[i][1]
-      && blockY_inches > noGoZones[i][2]
-      && blockY_inches < noGoZones[i][3]){
-      blockIsReachable = false;
+      if(blockX > noGoZones[i][0]
+      && blockX < noGoZones[i][1]
+      && blockY > noGoZones[i][2]
+      && blockY < noGoZones[i][3]){
       Brain.Screen.printAt(5,80,"Unreachable, zone: %.2f", i);
+      return false;
       }
     }
 
-    if (blockDist_inches == 0.0) {
-      blockIsReachable = false;
-    }
-
-    if (blockIsReachable){
-      Controller.rumble("-");
-      Brain.Screen.clearScreen();
-      go_to_pos(blockX_inches, blockY_inches);
-      wait(0.1,seconds);
+    if (blockX < maxX && blockX > minX && blockY < maxY && blockY > minY){
       return true;
     }
-  Brain.Screen.printAt(5, 20, "no block");
+
   return false;
 }
 
-void keep_scanning_for_blocks() {
-  while(true) {
-    get_nearest_block();
-  }
-}
