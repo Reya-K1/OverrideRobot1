@@ -291,31 +291,33 @@ void slow_turn(){
 
 void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
   vex::task cs = vex::task(color_sort_blue_mid);
-  int prevDepth = 0;
-  for(int i = 0; i < seconds * 10; i++){
-    slow_turn();
+  int noBlockCounter = 0;
+  for(int i = 0; i < seconds * 2; i++){
+    chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
+    wait(0.1,sec);
     DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
     Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
-      if(nearestBlock.depth != prevDepth && nearestBlock.depth < 4 && nearestBlock.depth > 0.2){
-        chassis.drive_stop(brake);
-        prevDepth = nearestBlock.depth;
-      } 
+    Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
       float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
       blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
       float blockDist_inches = nearestBlock.depth * 39.3701;
       float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
       float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-      Brain.Screen.printAt(5, 40, "x: %.2f", blockX_inches);
-      Brain.Screen.printAt(5, 60, "y: %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
       go_to_pos(blockX_inches, blockY_inches);
       wait(1,sec);
       chassis.drive_distance(-6);
       //add 2.5 sec to passed seconds
-      i+= 25;
+      i+= 5;
       }
-      continue;
-      wait(100,msec);
+      //if bumping, needs testing
+      if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+        chassis.drive_distance(-6);
+      }
+      wait(0.4,sec);
     }
   }
 
