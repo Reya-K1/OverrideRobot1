@@ -287,6 +287,7 @@ void go_to_RR_loader_interaction(){
 
 bool get_nearest_block(){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
+  wait(5,seconds);
   float noGoZones[9][4] = {
     {-20, 20, -20, 20},   // [0] midGoals
     {-27, 27, 44, 52},    // [1] topLongGoal
@@ -298,21 +299,28 @@ bool get_nearest_block(){
     {66, 72, -51, -45},   // [7] BLLoader
     {66, 72, 45, 51}      // [8] BRLoader
   };
-  while(true) {
     DETECTION_OBJECT nearestBlock = findTarget(OBJECT::BallBlue);
-    
     float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
+    blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
     float blockDist_inches = nearestBlock.depth * 39.3701;
     float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
     float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
 
+    
+     Brain.Screen.printAt(5, 20, "Block X: %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 40, "Block Y: %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 60, "Block Dist: %.2f", blockDist_inches);
+      Brain.Screen.printAt(5, 60, "Angle offset: %.2f", blockAngleOffset);
+      wait(5,seconds);
+    
     bool blockIsReachable = true;
     for(int i = 0; i < 9; i++){
-      if(blockX_inches > noGoZones[i][1]
-      && blockX_inches < noGoZones[i][2]
-      && blockY_inches > noGoZones[i][3]
-      && blockY_inches < noGoZones[i][4]){
+      if(blockX_inches > noGoZones[i][0]
+      && blockX_inches < noGoZones[i][1]
+      && blockY_inches > noGoZones[i][2]
+      && blockY_inches < noGoZones[i][3]){
       blockIsReachable = false;
+      Brain.Screen.printAt(5,80,"Unreachable, zone: %.2f", i);
       }
     }
 
@@ -323,15 +331,11 @@ bool get_nearest_block(){
     if (blockIsReachable){
       Controller.rumble("-");
       Brain.Screen.clearScreen();
-      Brain.Screen.printAt(5, 20, "Block X (m): %.2f", blockX_inches);
-      Brain.Screen.printAt(5, 40, "Block Y (m): %.2f", blockY_inches);
-      Brain.Screen.printAt(5, 60, "Block Dist (m): %.2f", blockDist_inches);
       go_to_pos(blockX_inches, blockY_inches);
       wait(0.1,seconds);
       return true;
     }
-    wait(0.1,seconds);
-  }
+  Brain.Screen.printAt(5, 20, "no block");
   return false;
 }
 
