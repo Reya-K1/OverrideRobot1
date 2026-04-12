@@ -5,7 +5,7 @@ extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
 //Come out of park zone, unload first loader and knock stack into bullseye
-void step_1() {
+void step_1() { // use for risky skills as well
 
   // ACTION: Come out of park zone
   float startAngle = 270;
@@ -135,12 +135,59 @@ void score_in_low_fast(){
   FlexWheelAdjuster.spin(forward,p*0.80,percent);
 }
 
-void risky_step_1(){
-
-
-}
-
 void risky_step_2(){
+  float startAngle = 270; //same as step 1
 
+  // ACTION: Go to mid goal stack
+ 
+  go_to_mid_goal_stack();
+  wait(0.1, seconds);
+  intake_block_in(); //if blocks r jamming on mid goal, stop intake
+  //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
+
+  // ACTION: Go to middle goal and score
+  chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
+  //colorsorts2.stop();
+  intake_stop(); //stop intake for scoring 
+  score_in_middle(20);
+  chassis.drive_distance(11, 135);
+  score_in_middle(100);
+  wait(4, sec);
+  intake_stop();
+
+  // ACTION: Go to low goal and score
+  chassis.drive_distance(-19);
+  chassis.turn_to_angle(90);
+  intake_block_in();
+  //colorsorts2.resume(); //will pick blocks on way to low goal
+  chassis.drive_distance(60, chassis.get_absolute_heading(), 12, 9);
+  chassis.turn_to_angle(90);
+  set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(225);
+  go_to_blue_low_goal(); //edit values based on field
+  intake_stop();
+  chassis.drive_distance(6, 225, 100);
+  //colorsorts2.stop();
+  chassis.drive_stop(hold);
+  score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
+  wait(0.5, sec);
+  score_in_low_fast();
+  wait(2, sec);
+
+  // ACTION: Bullseye
+  chassis.drive_distance(-12);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(60);
+  score_in_low();
+  wait(1,sec);
+  intake_stop();
+
+  // ACTION: Go park in blue zone
+  chassis.drive_distance(-30);
+  chassis.turn_to_angle(270);
+  chassis.drive_with_voltage(-12,-12);
+  wait(1.5, seconds);
+  chassis.drive_stop(coast);
 
 }
