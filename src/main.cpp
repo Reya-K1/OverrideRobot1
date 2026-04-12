@@ -52,7 +52,7 @@ int firstAutoFlag = 0;
 void auto_Isolation(void) {
   //isolation_red();
   step_1();
-  step_2();
+  risky_step_2();
 }
 
 void auto_Interaction(void) {

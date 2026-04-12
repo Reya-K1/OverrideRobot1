@@ -26,12 +26,12 @@ void step_1() { // use for risky skills as well
   // ACTION: Go to RR loader and unload
   unloader_down();
   go_to_RR_loader(); //in front of the first loader
-  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  //vex::task colorsorts1 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
-  colorsorts1.stop(); //color sort done
+  //colorsorts1.stop(); //color sort done
   chassis.drive_distance(4);
   //finished unloading from first loader
 
@@ -52,7 +52,7 @@ void step_1() { // use for risky skills as well
   set_robot_dist_pos(50,3,3);
 
   // ACTION: Go to RL loader and unload
-  vex::task colorsorts2 = vex::task(color_sort_blue_high);
+  //vex::task colorsorts2 = vex::task(color_sort_blue_high);
   color_sorter_piston_down();
   unloader_down();//down earlier bc of short distance to loader
   go_to_RL_loader(); //in front of the second loader
@@ -61,7 +61,7 @@ void step_1() { // use for risky skills as well
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
   unloader_up();
-  colorsorts2.stop();
+  //colorsorts2.stop();
 
   //turn to face low goal
   chassis.drive_distance(4);
@@ -143,11 +143,11 @@ void risky_step_2(){
   go_to_mid_goal_stack();
   wait(0.1, seconds);
   intake_block_in(); //if blocks r jamming on mid goal, stop intake
-  //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
+  vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
 
   // ACTION: Go to middle goal and score
   chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
-  //colorsorts2.stop();
+  colorsorts2.stop();
   intake_stop(); //stop intake for scoring 
   score_in_middle(20);
   chassis.drive_distance(11, 135);
@@ -160,7 +160,7 @@ void risky_step_2(){
   chassis.turn_to_angle(90);
   intake_block_in();
   //colorsorts2.resume(); //will pick blocks on way to low goal
-  chassis.drive_distance(60, chassis.get_absolute_heading(), 12, 9);
+  chassis.drive_distance(59, chassis.get_absolute_heading(), 12, 9);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(50,4,3); //gets new distance after scoring on middle
   chassis.drive_distance(-4);
@@ -176,15 +176,15 @@ void risky_step_2(){
   wait(2, sec);
 
   // ACTION: Bullseye
-  chassis.drive_distance(-12);
+  chassis.drive_distance(-8);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(60);
+  chassis.drive_distance(28);
   score_in_low();
   wait(1,sec);
   intake_stop();
 
   // ACTION: Go park in blue zone
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-12);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   wait(1.5, seconds);
