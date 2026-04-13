@@ -194,7 +194,7 @@ void score_in_middle_no_intake(float p = 100){
     wait(0.9,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,50,percent);
+    RollerFrontBottom.spin(reverse,70,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);
@@ -250,7 +250,7 @@ void score_in_middle_no_intake(float p = 100){
     wait(0.9,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,50,percent);
+    RollerFrontBottom.spin(reverse,70,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.1,seconds);

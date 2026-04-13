@@ -50,13 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.set_coordinates(24,24,45);
-  wait(0.1,sec);
-  get_blue_blocks(60,0,72,0,72);
+  isolation_red();
 }
 
 void auto_Interaction(void) {
-  score_unloader_interaction_red();
+  other_side_interaction_red();
 }
 
 void autonomous(void) {
@@ -68,7 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  chassis.turn_to_angle(90);
+  other_side_interaction_red();
 }
 
 /*----------------------------------------------------------------------------*/

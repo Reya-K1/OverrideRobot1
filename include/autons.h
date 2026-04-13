@@ -23,6 +23,9 @@ void score_unloader_aisle_blue();
 void unload_from_loader_slow();
 void go_to_red_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction();
-void slow_turn();
-void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax);
+void go_to_blue_mid_goal_interaction_unloader_up();
+void checkCoordinatesWithGPS();
+
+int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax);
+int get_red_blocks(int seconds, int xMin, int xMax, int yMin, int yMax);
 bool isBlockReachable(float bx, float by, int minX, int maxX, int minY, int maxY);

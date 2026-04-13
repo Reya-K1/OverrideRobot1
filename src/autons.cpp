@@ -20,8 +20,80 @@ int wait_unloader_down(){
   return 0;
 }
 
-void other_side_interaction_red(){
+int lookOnBlueSide() {
+  get_red_blocks(100,0,72,-72,72);
+  return 0;
+}
 
+void other_side_interaction_red(){
+  wait(0.5,sec);
+  intake_stop();
+  vex::task cs = vex::task(color_sort_red_mid);
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 138 && chassis.get_absolute_heading() > 132){
+    chassis.set_heading(135);
+  }
+  //if ended at the right place
+  if(chassis.get_X_position() < -13 && chassis.get_X_position() > -16 && chassis.get_Y_position() < 16 && chassis.get_Y_position() > 13){
+    chassis.set_coordinates(14.5,14.5,chassis.get_absolute_heading());
+  }
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  unloader_up();
+  go_to_pos(40,16,180);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-48);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  
+  //round 1 of block hunting
+  vex::task lookForRed1 = vex::task(lookOnBlueSide);
+  wait(30,seconds);
+  lookForRed1.stop();
+  chassis.drive_stop(coast);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,1,1);
+  wait(0.1,sec);
+  checkCoordinatesWithGPS();
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction_unloader_up();
+  cs.stop();
+  score_in_middle(100);
+  wait(7,seconds);
+
+  //round 2 of block hunting
+  intake_stop();
+  unloader_up();
+  chassis.drive_distance(-20);
+  vex::task cs2 = vex::task(color_sort_red_mid);
+  vex::task lookForRed2 = vex::task(lookOnBlueSide);
+  wait(30,seconds);
+  lookForRed2.stop();
+  chassis.drive_stop(coast);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,1,1);
+  wait(0.1,sec);
+  checkCoordinatesWithGPS();
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction();
+  cs2.stop();
+  score_in_middle(100);
+}
+
+void checkCoordinatesWithGPS() {
+  if(chassis.get_X_position() > GPSSensor.xPosition() - 4 && chassis.get_X_position() < GPSSensor.xPosition() + 4){
+    chassis.set_coordinates(GPSSensor.xPosition(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  }
+  if(chassis.get_Y_position() > GPSSensor.yPosition() - 4 && chassis.get_Y_position() < GPSSensor.yPosition() + 4){
+    chassis.set_coordinates(chassis.get_X_position(), GPSSensor.yPosition(), chassis.get_absolute_heading());
+  }
+  if(chassis.get_absolute_heading() > GPSSensor.heading() - 4 && chassis.get_absolute_heading() < GPSSensor.heading() + 4){
+    chassis.set_heading(GPSSensor.heading());
+  }
 }
 
 void other_side_interaction_blue(){
@@ -252,6 +324,12 @@ void go_to_blue_mid_goal_interaction(){
   drive_until_bump(315);
 }
 
+void go_to_blue_mid_goal_interaction_unloader_up(){
+  odom_constants();
+  chassis.turn_to_point(24,-24,315);
+  go_to_pos(24,-24,315);
+  drive_until_bump(315);
+}
 
 void drive_until_bump(float angle) {
   chassis.drive_with_voltage(3,3);
@@ -273,7 +351,6 @@ void drive_until_bump(float angle) {
   }
 }
 
-
 void go_to_BR_loader_interaction(){
   odom_constants();
   go_to_pos(get_MAP_LOADER_X_ABS(),get_MAP_LOADER_Y_ABS()+1.5,90);
@@ -284,13 +361,7 @@ void go_to_RR_loader_interaction(){
   go_to_pos(-get_MAP_LOADER_X_ABS(),-(get_MAP_LOADER_Y_ABS()+1.5),270);
 }
 
-void slow_turn(){
-  chassis.DriveL.spin(reverse,5,percent);
-  chassis.DriveR.spin(forward,5,percent);
-}
-
-void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
-  vex::task cs = vex::task(color_sort_blue_mid);
+int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
   for(int i = 0; i < seconds * 2; i++){
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
@@ -308,8 +379,9 @@ void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
       go_to_pos(blockX_inches, blockY_inches);
+      chassis.drive_distance(3);
       wait(1,sec);
-      chassis.drive_distance(-6);
+      chassis.drive_distance(-9);
       //add 2.5 sec to passed seconds
       i+= 5;
       }
@@ -322,6 +394,45 @@ void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       }
       wait(0.4,sec);
     }
+    return 0;
+  }
+
+  int get_red_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
+  int noBlockCounter = 0;
+  for(int i = 0; i < seconds * 2; i++){
+    chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
+    wait(0.1,sec);
+    DETECTION_OBJECT nearestBlock = findTarget(BallRed);
+    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
+    Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
+      float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
+      blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
+      float blockDist_inches = nearestBlock.depth * 39.3701;
+      float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
+      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
+      go_to_pos(blockX_inches, blockY_inches);
+      chassis.drive_distance(3);
+      wait(1,sec);
+      chassis.drive_distance(-9);
+      //add 2.5 sec to passed seconds
+      i+= 5;
+      }
+      else{
+        Controller.rumble("-");
+      }
+      //if bumping, needs testing
+      if (LeftFront.current(amp) >= 1.8 || RightFront.current(amp) >= 1.8) {
+        chassis.drive_distance(-6);
+        checkCoordinatesWithGPS();
+        wait(0.1,sec);
+      }
+      wait(0.4,sec);
+    }
+    return 0;
   }
 
 bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, int maxY){
