@@ -298,7 +298,7 @@ void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
     DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
     Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
     Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
-      float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
+      float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
       blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
       float blockDist_inches = nearestBlock.depth * 39.3701;
       float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
@@ -313,8 +313,11 @@ void get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       //add 2.5 sec to passed seconds
       i+= 5;
       }
+      else{
+        Controller.rumble("-");
+      }
       //if bumping, needs testing
-      if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      if (LeftFront.current(amp) >= 1.8 || RightFront.current(amp) >= 1.8) {
         chassis.drive_distance(-6);
       }
       wait(0.4,sec);
