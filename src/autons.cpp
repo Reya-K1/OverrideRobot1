@@ -198,6 +198,7 @@ void score_unloader_interaction_blue(){
   if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
     chassis.set_heading(315);
   }
+  chassis.drive_distance(-20);
   wait(0.5,seconds);
   chassis.turn_to_angle(180);
   chassis.drive_distance(-2);
@@ -208,19 +209,22 @@ void score_unloader_interaction_blue(){
   // //go_to_aisle
   vex::task colorSort2 = vex::task(color_sort_blue_high);
   go_to_pos(36,-60,270);
-  chassis.drive_distance(50,6,6);
-  chassis.drive_distance(-52,6,6);
+  wait(0.1,sec);
+  chassis.drive_distance(50);
+  chassis.drive_distance(-52);
   go_to_blue_mid_goal_interaction_unloader_up();
   colorSort2.stop();
   intake_stop();
   score_in_middle(100);
   wait(7,sec);
   chassis.drive_distance(-20);
+  RollerFrontBottom.spin(reverse);
+  wait(1,sec);
   intake_stop();
   //scored from aisle in first mid goal
   vex::task cs = vex::task(color_sort_blue_high);
   vex::task hunt = vex::task (lookOnBlueLeft);
-  wait(50,sec);
+  wait(40,sec);
   hunt.stop();
   chassis.drive_stop(coast);
   checkCoordinatesWithGPS();
@@ -380,9 +384,9 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
       go_to_pos(blockX_inches, blockY_inches);
-      chassis.drive_distance(3);
+      chassis.drive_distance(6);
       wait(1,sec);
-      chassis.drive_distance(-9);
+      chassis.drive_distance(-12);
       //add 2.5 sec to passed seconds
       i+= 5;
       }
@@ -416,9 +420,9 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
       go_to_pos(blockX_inches, blockY_inches);
-      chassis.drive_distance(3);
+      chassis.drive_distance(6);
       wait(1,sec);
-      chassis.drive_distance(-9);
+      chassis.drive_distance(-12);
       //add 2.5 sec to passed seconds
       i+= 5;
       }
