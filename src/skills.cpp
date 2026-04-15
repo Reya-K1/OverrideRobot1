@@ -65,6 +65,7 @@ void step_1() { // use for risky skills as well
 
   //turn to face low goal
   chassis.drive_distance(4);
+  unloader_up();
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
@@ -176,7 +177,7 @@ void risky_step_2(){
   wait(2, sec);
 
   // ACTION: Bullseye
-  chassis.drive_distance(-8);
+  chassis.drive_distance(-8.5);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28);
   score_in_low();
@@ -184,7 +185,7 @@ void risky_step_2(){
   intake_stop();
 
   // ACTION: Go park in blue zone
-  chassis.drive_distance(-12);
+  chassis.drive_distance(-13);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   wait(1.5, seconds);
