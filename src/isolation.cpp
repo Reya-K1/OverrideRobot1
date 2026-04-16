@@ -175,12 +175,12 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     // ACTION: Go to high goal and score
     RollerFrontTop.spin(reverse,100,percent);
-    wait(0.1,seconds);
+    wait(0.3,seconds);
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_red_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.4,seconds);
+    wait(0.2,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -191,7 +191,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.9,seconds);
+    wait(1,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,70,percent);
@@ -247,7 +247,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(0.9,seconds);
+    wait(1,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,70,percent);

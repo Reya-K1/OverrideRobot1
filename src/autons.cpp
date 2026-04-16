@@ -21,7 +21,7 @@ int wait_unloader_down(){
 }
 
 int lookOnBlueSide() {
-  get_red_blocks(100,0,72,-72,72);
+  get_red_blocks(0,72,-72,72);
   return 0;
 }
 
@@ -402,9 +402,9 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
     return 0;
   }
 
-  int get_red_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
+  int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
-  for(int i = 0; i < seconds * 2; i++){
+  while(true){
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
     wait(0.1,sec);
     DETECTION_OBJECT nearestBlock = findTarget(BallRed);
@@ -420,21 +420,27 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
       go_to_pos(blockX_inches, blockY_inches);
-      chassis.drive_distance(6);
+      chassis.drive_distance(8);
       wait(1,sec);
-      chassis.drive_distance(-12);
-      //add 2.5 sec to passed seconds
-      i+= 5;
+      chassis.drive_distance(-14);
       }
       else{
-        Controller.rumble("-");
+        noBlockCounter++;
       }
-      //if bumping, needs testing
-      if (LeftFront.current(amp) >= 1.8 || RightFront.current(amp) >= 1.8) {
+      //if bumping, doesn't work bc of timeout
+      if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
         chassis.drive_distance(-6);
         checkCoordinatesWithGPS();
+        Controller.rumble("-");
+        Controller.Screen.clearScreen();
+        Controller.Screen.print("bumping");
         wait(0.1,sec);
       }
+      if(noBlockCounter >= 8){
+        chassis.drive_distance(10);
+      }
+      checkCoordinatesWithGPS();
+      set_robot_dist_pos(50,3,3);
       wait(0.4,sec);
     }
     return 0;
@@ -443,9 +449,9 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
 bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, int maxY){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
   float noGoZones[9][4] = {
-    {-20, 20, -20, 20},   // [0] midGoals
-    {-27, 27, 44, 52},    // [1] topLongGoal
-    {-27, 27, -52, 44},   // [2] botLongGoal
+    {-16, 16, -16, 16},   // [0] midGoals
+    {-25, 25, 44, 52},    // [1] topLongGoal
+    {-25, 25, -52, 44},   // [2] botLongGoal
     {50, 72, -12, 12},    // [3] blueParkZone
     {-72, -50, -12, 12},  // [4] redParkZone
     {-72, -66, 45, 51},   // [5] RLLoader
