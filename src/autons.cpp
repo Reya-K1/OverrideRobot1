@@ -26,11 +26,85 @@ int lookOnBlueSide() {
 }
 
 void other_side_interaction_red(){
+wait(0.5,sec);
+  intake_stop();
+  vex::task cs = vex::task(color_sort_red_mid);
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 138 && chassis.get_absolute_heading() > 132){
+    chassis.set_heading(135);
+  }
+  //if ended at the right place
+  if(chassis.get_X_position() < -13 && chassis.get_X_position() > -16 && chassis.get_Y_position() < 16 && chassis.get_Y_position() > 13){
+    chassis.set_coordinates(14.5,14.5,chassis.get_absolute_heading());
+  }
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  unloader_up();
+  go_to_pos(40,16,180);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-48);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  
+  //round 1 of block hunting
+  vex::task lookForRed1 = vex::task(lookOnBlueSide);
+  wait(30,seconds);
+  lookForRed1.stop();
+  chassis.drive_stop(coast);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,1,1);
+  wait(0.1,sec);
+  checkCoordinatesWithGPS();
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction_unloader_up();
+  cs.stop();
+  score_in_middle(100);
+  wait(7,seconds);
 
+  //round 2 of block hunting
+  intake_stop();
+  unloader_up();
+  chassis.drive_distance(-20);
+  vex::task cs2 = vex::task(color_sort_red_mid);
+  vex::task lookForRed2 = vex::task(lookOnBlueSide);
+  wait(30,seconds);
+  lookForRed2.stop();
+  chassis.drive_stop(coast);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,1,1);
+  wait(0.1,sec);
+  checkCoordinatesWithGPS();
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction_unloader_up();
+  cs2.stop();
+  score_in_middle(100);
 }
 
 void other_side_interaction_blue(){
   
+}
+
+void checkCoordinatesWithGPS() {
+  if(chassis.get_X_position() > GPSSensor.xPosition() - 4 && chassis.get_X_position() < GPSSensor.xPosition() + 4){
+    chassis.set_coordinates(GPSSensor.xPosition(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  }
+  if(chassis.get_Y_position() > GPSSensor.yPosition() - 4 && chassis.get_Y_position() < GPSSensor.yPosition() + 4){
+    chassis.set_coordinates(chassis.get_X_position(), GPSSensor.yPosition(), chassis.get_absolute_heading());
+  }
+  if(chassis.get_absolute_heading() > GPSSensor.heading() - 4 && chassis.get_absolute_heading() < GPSSensor.heading() + 4){
+    chassis.set_heading(GPSSensor.heading());
+  }
+}
+
+void go_to_blue_mid_goal_interaction_unloader_up(){
+  odom_constants();
+  chassis.turn_to_point(24,-24,315);
+  go_to_pos(24,-24,315);
+  drive_until_bump(315);
 }
 
 void score_unloader_interaction_red(){
@@ -342,28 +416,33 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
       if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
-      go_to_pos(blockX_inches, blockY_inches);
-      chassis.drive_distance(8);
-      wait(1,sec);
-      chassis.drive_distance(-14);
+      chassis.turn_to_point(blockX_inches, blockY_inches);
+      bool bumped = false;
+      while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
+            (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
+              chassis.drive_with_voltage(6,6);
+              if(LeftFront.current(amp) >= 2 || RightFront.current(amp) >= 2){
+                bumped = true;
+                break;
+              }
+              wait(20, msec);
+      }
+        if(bumped == false){
+          chassis.drive_distance(6);
+          chassis.drive_distance(-12);
+        }
+        else{
+          chassis.drive_distance(-6);
+        }
       }
       else{
         noBlockCounter++;
       }
-      //if bumping, doesn't work bc of timeout
-      if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
-        chassis.drive_distance(-6);
-        checkCoordinatesWithGPS();
-        Controller.rumble("-");
-        Controller.Screen.clearScreen();
-        Controller.Screen.print("bumping");
-        wait(0.1,sec);
-      }
       if(noBlockCounter >= 8){
         chassis.drive_distance(10);
       }
-      checkCoordinatesWithGPS();
-      set_robot_dist_pos(50,3,3);
+      //checkCoordinatesWithGPS();
+      //set_robot_dist_pos(50,3,3);
       wait(0.4,sec);
     }
     return 0;
