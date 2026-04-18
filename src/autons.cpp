@@ -52,14 +52,14 @@ wait(0.5,sec);
   
   //round 1 of block hunting
   vex::task lookForRed1 = vex::task(lookOnBlueSide);
-  wait(30,seconds);
+  wait(25,seconds);
   lookForRed1.stop();
   chassis.drive_stop(coast);
+  go_to_pos(48,-30,180);
   wait(0.1,sec);
-  set_robot_dist_pos(50,1,1);
+  set_robot_dist_pos(50,9,9);
   wait(0.1,sec);
-  checkCoordinatesWithGPS();
-  wait(0.1,sec);
+  //checkCoordinatesWithGPS();
   go_to_blue_mid_goal_interaction_unloader_up();
   cs.stop();
   score_in_middle(100);
@@ -71,13 +71,14 @@ wait(0.5,sec);
   chassis.drive_distance(-20);
   vex::task cs2 = vex::task(color_sort_red_mid);
   vex::task lookForRed2 = vex::task(lookOnBlueSide);
-  wait(30,seconds);
+  wait(25,seconds);
   lookForRed2.stop();
   chassis.drive_stop(coast);
+  go_to_pos(48,-30,180);
   wait(0.1,sec);
-  set_robot_dist_pos(50,1,1);
+  set_robot_dist_pos(50,9,9);
   wait(0.1,sec);
-  checkCoordinatesWithGPS();
+  //checkCoordinatesWithGPS();
   wait(0.1,sec);
   go_to_blue_mid_goal_interaction_unloader_up();
   cs2.stop();
@@ -421,19 +422,23 @@ int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
             (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
               chassis.drive_with_voltage(6,6);
-              if(LeftFront.current(amp) >= 2 || RightFront.current(amp) >= 2){
+              if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
                 bumped = true;
                 break;
               }
               wait(20, msec);
       }
-        if(bumped == false){
-          chassis.drive_distance(6);
-          chassis.drive_distance(-12);
+      if(bumped == false){
+        for(int i = 0; i < 20; i++){
+          chassis.drive_with_voltage(6,6);
+          if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
+            break;
+          }
+          wait(20, msec);
         }
-        else{
-          chassis.drive_distance(-6);
-        }
+        chassis.drive_distance(-6);
+      }
+      chassis.drive_distance(-6);
       }
       else{
         noBlockCounter++;
@@ -452,14 +457,14 @@ bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, 
   //Make no-go zones in the format (minX, maxX, minY, maxY)
   float noGoZones[9][4] = {
     {-16, 16, -16, 16},   // [0] midGoals
-    {-25, 25, 44, 52},    // [1] topLongGoal
-    {-25, 25, -52, 44},   // [2] botLongGoal
-    {50, 72, -12, 12},    // [3] blueParkZone
-    {-72, -50, -12, 12},  // [4] redParkZone
-    {-72, -66, 45, 51},   // [5] RLLoader
-    {-72, -66, -51, -45}, // [6] RRLoader
-    {66, 72, -51, -45},   // [7] BLLoader
-    {66, 72, 45, 51}      // [8] BRLoader
+    {-28, 28, 44, 75},    // [1] topLongGoal
+    {-28, 28, -75, -44},   // [2] botLongGoal
+    {50, 75, -12, 12},    // [3] blueParkZone
+    {-75, -50, -12, 12},  // [4] redParkZone
+    {-75, -66, 45, 51},   // [5] RLLoader
+    {-75, -66, -51, -45}, // [6] RRLoader
+    {66, 75, -51, -45},   // [7] BLLoader
+    {66, 75, 45, 51}      // [8] BRLoader
   };
     
     for(int i = 0; i < 9; i++){
