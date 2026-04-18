@@ -182,64 +182,81 @@ void score_unloader_interaction_red(){
   wait(25, seconds);
 }
 
+int lookOnBlueLeft() {
+  get_blue_blocks(0,72,-72,0);
+  return 0;
+}
+
 void score_unloader_interaction_blue(){
   color_sorter_piston_up();
   wait(2,seconds);
   intake_stop();
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 138 && chassis.get_absolute_heading() > 132){
+    chassis.set_heading(135);
+  }
+  //if ended at the right place
+  if(chassis.get_X_position() < -13 && chassis.get_X_position() > -16 && chassis.get_Y_position() < 16 && chassis.get_Y_position() > 13){
+    chassis.set_coordinates(14.5,14.5,chassis.get_absolute_heading());
+  }
+  wait(0.1,sec);
   chassis.drive_distance(-20);
   unloader_up();
   wait(0.5,seconds);
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
     chassis.set_heading(315);
   }
+  chassis.drive_distance(-20);
   wait(0.5,seconds);
   chassis.turn_to_angle(180);
   chassis.drive_distance(-2);
   chassis.drive_stop(brake);
   wait(1,sec);
   set_robot_dist_pos(45,7,7);
-  wait(25,sec);
-  // chassis.drive_distance(-6);
-  // go_to_blue_mid_goal_interaction();
-  // score_in_middle();
-  // wait(4,sec);
-  // intake_stop();
-  // chassis.drive_distance(-20);
   unloader_up();
-  // //go_to_side blocks
+  // //go_to_aisle
   vex::task colorSort2 = vex::task(color_sort_blue_high);
-  // chassis.drive_distance(-50);
-  go_to_pos(48,-48);
-  wait(0.5,seconds);
-  //
-  //replace following block with blockfinding code
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  wait(0.5, seconds);
-  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  wait(0.5, seconds);
-  chassis.drive_distance(-20,chassis.get_absolute_heading(),6,6);
-  
-  chassis.turn_to_angle(180);
-  wait(0.5,sec);
-  set_robot_dist_pos(35,7,7);
-  wait(0.5,sec);
-  go_to_blue_mid_goal_interaction();
+  go_to_pos(36,-60,270);
+  wait(0.1,sec);
+  chassis.drive_distance(50);
+  chassis.drive_distance(-52);
+  go_to_blue_mid_goal_interaction_unloader_up();
   colorSort2.stop();
   intake_stop();
-  RollerFrontBottom.spin(reverse,100,percent);
-  wait(1,seconds);
+  score_in_middle(100);
+  wait(7,sec);
+  chassis.drive_distance(-20);
+  RollerFrontBottom.spin(reverse);
+  wait(1,sec);
+  intake_stop();
+  //scored from aisle in first mid goal
+  vex::task cs = vex::task(color_sort_blue_high);
+  vex::task hunt = vex::task (lookOnBlueLeft);
+  wait(30,sec);
+  hunt.stop();
+  chassis.drive_stop(coast);
+  //checkCoordinatesWithGPS();
+  go_to_pos(48,-30,180);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,9,9);
+  wait(0.1,sec);
+  go_to_blue_mid_goal_interaction();
+  cs.stop();
   intake_stop();
   score_in_middle(100);
-  wait(20, seconds);
+  wait(7, seconds);
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
   chassis.drive_distance(-10);
+  RollerFrontBottom.spin(reverse);
+  wait(1,sec);
+  intake_stop();
   chassis.set_coordinates(21,-21,chassis.get_absolute_heading());
+  wait(0.1,sec);
   vex::task unloader_down_task = vex::task(wait_unloader_down);
+  go_to_pos(48,30,0);
+  set_robot_dist_pos(50,6,6);
+  wait(0.1,sec);
   go_to_BR_loader();
   unload_from_loader_slow();
   unloader_down_task.stop();
@@ -254,7 +271,6 @@ void score_unloader_interaction_blue(){
   wait(1,seconds);
   intake_stop();
   score_in_middle(100);
-  wait(25, seconds);
 }
 
 void score_unloader_aisle_red(){
@@ -369,43 +385,65 @@ void slow_turn(){
   chassis.DriveR.spin(forward,5,percent);
 }
 
-int get_blue_blocks(int seconds, int xMin, int xMax, int yMin, int yMax){
-  vex::task cs = vex::task(color_sort_blue_mid);
-  int prevDepth = 0;
-  for(int i = 0; i < seconds * 10; i++){
-    slow_turn();
-    DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
-    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
-      if(nearestBlock.depth != prevDepth && nearestBlock.depth < 4 && nearestBlock.depth > 0.2){
-        chassis.drive_stop(brake);
-        prevDepth = nearestBlock.depth;
-      } 
-      float blockAngleOffset = atan2(nearestBlock.mapLocation.x, nearestBlock.mapLocation.y);
-      blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
-      float blockDist_inches = nearestBlock.depth * 39.3701;
-      float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-      float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-      Brain.Screen.printAt(5, 40, "x: %.2f", blockX_inches);
-      Brain.Screen.printAt(5, 60, "y: %.2f", blockY_inches);
-      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
-      go_to_pos(blockX_inches, blockY_inches);
-      wait(1,sec);
-      chassis.drive_distance(-6);
-      //add 2.5 sec to passed seconds
-      i+= 25;
-      }
-      continue;
-      wait(100,msec);
-    }
-    return 0;
-  }
-
   int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
   while(true){
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
     wait(0.1,sec);
     DETECTION_OBJECT nearestBlock = findTarget(BallRed);
+    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
+    Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
+      float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
+      blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
+      float blockDist_inches = nearestBlock.depth * 39.3701;
+      float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
+      Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
+      Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
+      Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
+      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
+      chassis.turn_to_point(blockX_inches, blockY_inches);
+      bool bumped = false;
+      while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
+            (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
+              chassis.drive_with_voltage(6,6);
+              if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
+                bumped = true;
+                break;
+              }
+              wait(20, msec);
+      }
+      if(bumped == false){
+        for(int i = 0; i < 20; i++){
+          chassis.drive_with_voltage(6,6);
+          if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
+            break;
+          }
+          wait(20, msec);
+        }
+        chassis.drive_distance(-6);
+      }
+      chassis.drive_distance(-6);
+      }
+      else{
+        noBlockCounter++;
+      }
+      if(noBlockCounter >= 8){
+        chassis.drive_distance(10);
+      }
+      //checkCoordinatesWithGPS();
+      //set_robot_dist_pos(50,3,3);
+      wait(0.4,sec);
+    }
+    return 0;
+  }
+
+  int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
+  int noBlockCounter = 0;
+  while(true){
+    chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
+    wait(0.1,sec);
+    DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
     Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
     Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
       float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
