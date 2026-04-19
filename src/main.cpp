@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_blue_middle();
+  score_in_low(50);
 }
 
 void auto_Interaction(void) {

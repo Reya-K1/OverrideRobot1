@@ -71,10 +71,10 @@ void intake_block_in(){
 }
 
 void score_in_low(float p = 100){
-  RollerFrontBottom.spin(reverse,p*0.70,percent);
-  RollerBackTop.spin(reverse,p*0.70,percent);
+  RollerFrontBottom.spin(reverse,p*0.60,percent);
+  RollerBackTop.spin(reverse,p,percent);
   RollerFrontTop.spin(reverse);
-  FlexWheelAdjuster.spin(forward,p*0.8,percent);
+  FlexWheelAdjuster.spin(forward,p,percent);
 }
 
 void score_in_high(float p = 100){
