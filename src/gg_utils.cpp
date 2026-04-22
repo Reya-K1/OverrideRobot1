@@ -450,7 +450,7 @@ void go_to_blue_mid_goal(){
 }
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(18.5,23,225); //(24,24) is symmetric
+  go_to_pos(20.5,20,225); //(24,24) is symmetric
   chassis.drive_distance(13); 
 }
 

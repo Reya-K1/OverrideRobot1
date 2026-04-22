@@ -109,9 +109,7 @@ void step_2() {
   //colorsorts2.stop();
   chassis.drive_stop(hold);
   score_in_low(50); //scores first block faster so it doesn't fall out, then waits to score the rest
-  wait(0.5, sec);
-  score_in_low_fast();
-  wait(3, sec);
+  wait(3.5, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
@@ -124,7 +122,7 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-32, 37, 135); //(-32,32) would have been symmetric
+  go_to_pos(-31.5, 33, 135); //(-32,32) would have been symmetric
 }
 
 void score_in_low_fast(){
@@ -171,9 +169,7 @@ void risky_step_2(){
   //colorsorts2.stop();
   chassis.drive_stop(hold);
   score_in_low(50); //scores first block faster so it doesn't fall out, then waits to score the rest
-  wait(0.5, sec);
-  score_in_low_fast();
-  wait(2, sec);
+  wait(3, sec);
 
   // ACTION: Bullseye
   chassis.drive_distance(-12);
