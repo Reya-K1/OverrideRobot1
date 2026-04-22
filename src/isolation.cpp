@@ -124,7 +124,7 @@ int score_task_red(){
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
-    wait(1.25,seconds);
+    wait(1.4,seconds);
 
     //move back from the loader
     chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);

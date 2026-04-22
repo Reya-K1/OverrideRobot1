@@ -102,9 +102,11 @@ void checkCoordinatesWithGPS() {
 }
 
 void go_to_blue_mid_goal_interaction_unloader_up(){
+  vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
   chassis.turn_to_point(24,-24,315);
   go_to_pos(24,-24,315);
+  cs.stop();
   drive_until_bump(315);
 }
 
@@ -232,14 +234,14 @@ void score_unloader_interaction_blue(){
   //scored from aisle in first mid goal
   vex::task cs = vex::task(color_sort_blue_high);
   vex::task hunt = vex::task (lookOnBlueLeft);
-  wait(30,sec);
+  wait(35,sec);
   hunt.stop();
   chassis.drive_stop(coast);
   //checkCoordinatesWithGPS();
-  go_to_pos(48,-30,180);
-  wait(0.1,sec);
-  set_robot_dist_pos(50,9,9);
-  wait(0.1,sec);
+  // go_to_pos(48,-30,180);
+  // wait(0.1,sec);
+  // set_robot_dist_pos(50,9,9);
+  // wait(0.1,sec);
   go_to_blue_mid_goal_interaction();
   cs.stop();
   intake_stop();
@@ -262,7 +264,7 @@ void score_unloader_interaction_blue(){
   unloader_down_task.stop();
   wait(0.1,seconds);
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,3,3);
+  set_robot_dist_pos(30,4,4);
   wait(0.1,seconds);
   go_to_blue_mid_goal_interaction();
   colorSort3.stop();
@@ -341,15 +343,18 @@ void go_to_red_mid_goal_interaction(){
 }
 
 void go_to_blue_mid_goal_interaction(){
+  vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
   chassis.turn_to_point(24,-24,315);
   unloader_down();
   go_to_pos(24,-24,315);
+  cs.stop();
+  intake_stop();
   drive_until_bump(315);
 }
 
 
-void drive_until_bump(float angle) {
+void drive_until_bump(float angle) { 
   chassis.drive_with_voltage(3,3);
   
   // Allow time for motors to spin up so we don't trigger false positives
@@ -360,9 +365,11 @@ void drive_until_bump(float angle) {
   while (!bumping) {
     if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
       chassis.drive_stop(brake);
+      RollerFrontBottom.spin(reverse);
       chassis.drive_distance(-5);
       chassis.turn_to_angle(angle);
       chassis.drive_distance(3.5);
+      RollerFrontBottom.stop();
       bumping = true;
     }
     wait(20, msec);
@@ -485,7 +492,7 @@ void slow_turn(){
         chassis.drive_distance(10);
       }
       //checkCoordinatesWithGPS();
-      //set_robot_dist_pos(50,3,3);
+      set_robot_dist_pos(50,3,3);
       wait(0.4,sec);
     }
     return 0;
