@@ -450,7 +450,7 @@ void go_to_blue_mid_goal(){
 }
 void go_to_blue_low_goal(){
   odom_constants();
-  go_to_pos(20,22,225); //(24,24) is symmetric
+  go_to_pos(20.5,20,225); //(24,24) is symmetric
   chassis.drive_distance(13); 
 }
 
@@ -461,11 +461,11 @@ void go_to_BL_loader(){
 }
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-0.5),270);
+  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS),270); 
 }
 void go_to_RL_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
+  go_to_pos(-MAP_LOADER_x_ABS-0.5, MAP_LOADER_Y_ABS-0.5,270);
 }
 void go_to_BR_loader(){
   odom_constants();

@@ -26,12 +26,12 @@ void step_1() { // use for risky skills as well
   // ACTION: Go to RR loader and unload
   unloader_down();
   go_to_RR_loader(); //in front of the first loader
-  vex::task colorsorts1 = vex::task(color_sort_blue_high);
+  //vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
   color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
-  colorsorts1.stop(); //color sort done
+  //colorsorts1.stop(); //color sort done
   chassis.drive_distance(4);
   //finished unloading from first loader
 
@@ -108,10 +108,8 @@ void step_2() {
   chassis.drive_distance(6, 225, 100);
   //colorsorts2.stop();
   chassis.drive_stop(hold);
-  score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
-  wait(0.5, sec);
-  score_in_low_fast();
-  wait(3, sec);
+  score_in_low(50); //scores first block faster so it doesn't fall out, then waits to score the rest
+  wait(3.5, sec);
 
   // ACTION: Go park in blue zone
   chassis.drive_distance(-22.5);
@@ -124,7 +122,7 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-32, 32, 135); //(-32,32) would have been symmetric
+  go_to_pos(-31.5, 33, 135); //(-32,32) would have been symmetric
 }
 
 void score_in_low_fast(){
@@ -170,21 +168,19 @@ void risky_step_2(){
   chassis.drive_distance(6, 225, 100);
   //colorsorts2.stop();
   chassis.drive_stop(hold);
-  score_in_low(); //scores first block faster so it doesn't fall out, then waits to score the rest
-  wait(0.5, sec);
-  score_in_low_fast();
-  wait(2, sec);
+  score_in_low(50); //scores first block faster so it doesn't fall out, then waits to score the rest
+  wait(3, sec);
 
   // ACTION: Bullseye
   chassis.drive_distance(-12);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(60);
-  score_in_low();
-  wait(1,sec);
-  intake_stop();
+  chassis.drive_distance(19);
+  // score_in_low(50);
+  // wait(1,sec);
+  // intake_stop();
 
   // ACTION: Go park in blue zone
-  chassis.drive_distance(-30);
+  //chassis.drive_distance(-30);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   wait(1.5, seconds);
