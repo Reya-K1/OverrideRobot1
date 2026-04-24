@@ -268,10 +268,10 @@ void score_in_middle_no_intake(float p = 100){
     score_in_middle(100);
   }
    
-void go_to_pos_slow(float x, float y, float heading){
+void go_to_pos_slow(float x, float y, float heading){ //half regular speed
   odom_constants();
   chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),heading,6,6);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),heading,3,3);
   chassis.turn_to_angle(heading);
 }
 

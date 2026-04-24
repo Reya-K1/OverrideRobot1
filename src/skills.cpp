@@ -26,12 +26,12 @@ void step_1() { // use for risky skills as well
   // ACTION: Go to RR loader and unload
   unloader_down();
   go_to_RR_loader(); //in front of the first loader
-  //vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
+  vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
   color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
-  //colorsorts1.stop(); //color sort done
+  colorsorts1.stop(); //color sort done
   chassis.drive_distance(4);
   //finished unloading from first loader
 
@@ -92,6 +92,7 @@ void step_2() {
   score_in_middle(100);
   wait(6, sec);
   intake_stop();
+  unloader_up();
 
   // ACTION: Go to low goal and score
   chassis.drive_distance(-19);
@@ -122,7 +123,7 @@ void step_2() {
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos(-31.5, 33, 135); //(-32,32) would have been symmetric
+  go_to_pos_slow(-31.5, 33, 135); //(-32,32) would have been symmetric
 }
 
 void score_in_low_fast(){
@@ -139,6 +140,7 @@ void risky_step_2(){
   // ACTION: Go to mid goal stack
  
   go_to_mid_goal_stack();
+
   wait(0.1, seconds);
   intake_block_in(); //if blocks r jamming on mid goal, stop intake
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
@@ -174,7 +176,7 @@ void risky_step_2(){
   // ACTION: Bullseye
   chassis.drive_distance(-12);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(19);
+  chassis.drive_distance(20.5);
   // score_in_low(50);
   // wait(1,sec);
   // intake_stop();
