@@ -185,7 +185,7 @@ void score_unloader_interaction_red(){
 }
 
 int lookOnBlueLeft() {
-  get_blue_blocks(0,72,-72,0);
+  get_blue_blocks(0,75,-75,0);
   return 0;
 }
 
@@ -232,7 +232,7 @@ void score_unloader_interaction_blue(){
   wait(1,sec);
   intake_stop();
   //scored from aisle in first mid goal
-  vex::task cs = vex::task(color_sort_blue_high);
+  vex::task cs = vex::task(color_sort_blue_hunt);
   vex::task hunt = vex::task (lookOnBlueLeft);
   wait(35,sec);
   hunt.stop();
@@ -448,6 +448,7 @@ void slow_turn(){
   int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
   while(true){
+    vex::task cs = vex::task(color_sort_blue_high);
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
     wait(0.1,sec);
     DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
@@ -518,6 +519,7 @@ bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, 
       && blockY > noGoZones[i][2]
       && blockY < noGoZones[i][3]){
       Brain.Screen.printAt(5,80,"Unreachable, zone: %.2f", i);
+      Controller.rumble("-");
       return false;
       }
     }
@@ -529,3 +531,37 @@ bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, 
   return false;
 }
 
+int color_sort_blue_hunt(){
+LowOpticalSensor.setLightPower(100,percent);
+int counter =0;
+while(true){
+   if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
+      RollerBackTop.spin(forward,100,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,90,percent);
+    }
+    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
+      RollerBackTop.spin(reverse,15,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,90,percent);
+    }
+  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
+      RollerBackTop.spin(forward,30,percent);
+      FlexWheelAdjuster.spin(forward,100,percent);
+      RollerFrontTop.spin(forward,100,percent);
+      RollerFrontBottom.spin(forward,90,percent);
+  }
+  wait(5,msec);
+  counter++;
+  //every 5 sec, check that unloader sin't stuck
+  if(counter > 1000){
+    intake_stop();
+    RollerFrontBottom.spin(reverse);
+    wait(0.5,sec);
+    counter = 0;
+  }
+}
+return 1;
+}
