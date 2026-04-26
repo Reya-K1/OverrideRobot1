@@ -194,8 +194,8 @@ void score_unloader_interaction_blue(){
   wait(2,seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 138 && chassis.get_absolute_heading() > 132){
-    chassis.set_heading(135);
+  if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
+    chassis.set_heading(315);
   }
   //if ended at the right place
   if(chassis.get_X_position() < -13 && chassis.get_X_position() > -16 && chassis.get_Y_position() < 16 && chassis.get_Y_position() > 13){
@@ -205,9 +205,6 @@ void score_unloader_interaction_blue(){
   chassis.drive_distance(-20);
   unloader_up();
   wait(0.5,seconds);
-  if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
-    chassis.set_heading(315);
-  }
   chassis.drive_distance(-20);
   wait(0.5,seconds);
   chassis.turn_to_angle(180);
@@ -470,7 +467,12 @@ void slow_turn(){
               chassis.drive_with_voltage(6,6);
               if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
                 bumped = true;
-                break;
+                chassis.drive_distance(-6);
+                cs.stop();
+                intake_stop();
+                RollerFrontBottom.spin(reverse);
+                wait(0.5,sec);
+                continue;
               }
               wait(20, msec);
       }
@@ -482,15 +484,14 @@ void slow_turn(){
           }
           wait(20, msec);
         }
-        chassis.drive_distance(-6);
+        chassis.drive_distance(-12);
       }
-      chassis.drive_distance(-6);
       }
       else{
         noBlockCounter++;
       }
       if(noBlockCounter >= 8){
-        chassis.drive_distance(10);
+        go_to_pos(36,0);
       }
       //checkCoordinatesWithGPS();
       set_robot_dist_pos(50,3,3);
