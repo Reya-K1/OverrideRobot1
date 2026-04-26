@@ -243,6 +243,7 @@ void score_unloader_interaction_blue(){
   cs.stop();
   intake_stop();
   score_in_middle(100);
+  set_robot_dist_pos(50,3,3);
   wait(7, seconds);
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
@@ -254,6 +255,7 @@ void score_unloader_interaction_blue(){
   wait(0.1,sec);
   vex::task unloader_down_task = vex::task(wait_unloader_down);
   go_to_pos(48,30,0);
+  wait(0.1,sec);
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
   go_to_BR_loader();
@@ -271,7 +273,7 @@ void score_unloader_interaction_blue(){
   intake_stop();
   score_in_middle(100);
 }
-
+   
 void score_unloader_aisle_red(){
   color_sorter_piston_up();
   wait(2,seconds);
@@ -465,7 +467,7 @@ void slow_turn(){
       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
             (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
               chassis.drive_with_voltage(6,6);
-              if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
+              if(LeftFront.current(amp) >= 2.3 || RightFront.current(amp) >= 2.3){
                 bumped = true;
                 chassis.drive_distance(-6);
                 cs.stop();
@@ -479,7 +481,7 @@ void slow_turn(){
       if(bumped == false){
         for(int i = 0; i < 20; i++){
           chassis.drive_with_voltage(6,6);
-          if(LeftFront.current(amp) >= 2.2 || RightFront.current(amp) >= 2.2){
+          if(LeftFront.current(amp) >= 2.3 || RightFront.current(amp) >= 2.3){
             break;
           }
           wait(20, msec);

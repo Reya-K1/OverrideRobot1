@@ -74,13 +74,12 @@ int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   wait(1.5,seconds);
   color_sorter_piston_up();
-  
   //wait(0.3,seconds);
   color_sorter_piston_down();
-  wait(0.2, seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
+  wait(0.2, seconds);
   return(0);
 }
 
@@ -249,7 +248,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1,seconds);
+    wait(1.2,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,70,percent);
