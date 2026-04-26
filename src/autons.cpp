@@ -198,8 +198,9 @@ void score_unloader_interaction_blue(){
     chassis.set_heading(315);
   }
   //if ended at the right place
-  if(chassis.get_X_position() < -13 && chassis.get_X_position() > -16 && chassis.get_Y_position() < 16 && chassis.get_Y_position() > 13){
-    chassis.set_coordinates(14.5,14.5,chassis.get_absolute_heading());
+  if(chassis.get_X_position() < -13 && chassis.get_X_position() > -19 && chassis.get_Y_position() < 19 && chassis.get_Y_position() > 13){
+    chassis.set_coordinates(15.5,15.5,chassis.get_absolute_heading());
+    Controller.rumble("-");
   }
   wait(0.1,sec);
   chassis.drive_distance(-20);
@@ -467,7 +468,8 @@ void slow_turn(){
       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
             (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
               chassis.drive_with_voltage(6,6);
-              if(LeftFront.current(amp) >= 2.3 || RightFront.current(amp) >= 2.3){
+              wait(0.1,sec);
+              if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
                 bumped = true;
                 chassis.drive_distance(-6);
                 cs.stop();
@@ -481,7 +483,8 @@ void slow_turn(){
       if(bumped == false){
         for(int i = 0; i < 20; i++){
           chassis.drive_with_voltage(6,6);
-          if(LeftFront.current(amp) >= 2.3 || RightFront.current(amp) >= 2.3){
+          wait(0.1,sec);
+          if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
             break;
           }
           wait(20, msec);
@@ -496,8 +499,9 @@ void slow_turn(){
         go_to_pos(36,0);
       }
       //checkCoordinatesWithGPS();
-      set_robot_dist_pos(50,3,3);
-      wait(0.4,sec);
+      wait(0.1,sec);
+      set_robot_dist_pos(60,4,4);
+      wait(0.3,sec);
     }
     return 0;
   }

@@ -54,8 +54,6 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  intake_stop();
-  wait(60,sec);
   score_unloader_interaction_blue();
 }
 
@@ -68,8 +66,6 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  intake_stop();
-  wait(60,sec);
   score_unloader_interaction_blue();
 }
 
