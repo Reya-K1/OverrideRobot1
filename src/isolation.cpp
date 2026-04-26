@@ -85,13 +85,13 @@ int score_task_blue(){
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
-  wait(1.2,seconds);
+  wait(1.5,seconds);
   color_sorter_piston_up();
+  color_sorter_piston_down();
   cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.3,seconds);
-  color_sorter_piston_down();
+  wait(0.2,seconds);
   return(0);
 }
 
@@ -176,12 +176,12 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     // ACTION: Go to high goal and score
     RollerFrontTop.spin(reverse,100,percent);
-    wait(0.3,seconds);
+    wait(0.1,seconds);
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_red_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.2,seconds);
+    wait(0.4,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -198,9 +198,9 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontBottom.spin(reverse,70,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
-    wait(0.1,seconds);
-    chassis.set_coordinates(-54,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,0.1);
+    wait(0.05,seconds);
+    chassis.set_coordinates(-53,48.5,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,0.1,3);
     wait(0.05,seconds);
 
     //start to bring blocks up
@@ -248,15 +248,15 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     score_in_high(100);
-    wait(1.2,seconds);
+    wait(1,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,70,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
-    wait(0.1,seconds);
-    chassis.set_coordinates(-54,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,3,0.1);
+    wait(0.05,seconds);
+    chassis.set_coordinates(-53,48.5,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,0.1,3);
     wait(0.05,seconds);
 
     //start to bring blocks up
@@ -267,6 +267,7 @@ void score_in_middle_no_intake(float p = 100){
     go_to_mid_goal_awp(); //used for blue side as well
     mid_score_task.stop();
     score_in_middle(100);
+    //set_robot_dist_pos(50,1,1);
   }
 
 void go_to_pos_slow(float x, float y){
