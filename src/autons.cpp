@@ -189,9 +189,21 @@ int lookOnBlueLeft() {
   return 0;
 }
 
+void go_to_pos_unless_bump(float x, float y, float h){
+  chassis.turn_to_point(x,y);
+  while((chassis.get_X_position() > x+0.5 || chassis.get_X_position() < x-0.5) &&
+            (chassis.get_Y_position() > y+0.5 || chassis.get_Y_position() < y-0.5)){
+              chassis.drive_with_voltage(6,6);
+              wait(0.1,sec);
+              if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
+                break;
+              }
+}
+}
+
 void score_unloader_interaction_blue(){
   color_sorter_piston_up();
-  wait(2,seconds);
+  wait(1.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
@@ -210,7 +222,6 @@ void score_unloader_interaction_blue(){
   wait(0.5,seconds);
   chassis.turn_to_angle(180);
   chassis.drive_distance(-2);
-  chassis.drive_stop(brake);
   wait(1,sec);
   set_robot_dist_pos(45,7,7);
   unloader_up();
@@ -218,8 +229,9 @@ void score_unloader_interaction_blue(){
   vex::task colorSort2 = vex::task(color_sort_blue_high);
   go_to_pos(36,-60,270);
   wait(0.1,sec);
-  chassis.drive_distance(50);
-  chassis.drive_distance(-52);
+  go_to_pos_unless_bump(-14,-60,270);
+  wait(0.5,sec);
+  chassis.drive_distance(-54);
   go_to_blue_mid_goal_interaction_unloader_up();
   colorSort2.stop();
   intake_stop();

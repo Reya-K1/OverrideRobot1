@@ -26,6 +26,7 @@ void go_to_red_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction_unloader_up();
 void checkCoordinatesWithGPS();
+void go_to_pos_unless_bump(float x, float y, float h);
 
 int get_blue_blocks(int xMin, int xMax, int yMin, int yMax);
 int get_red_blocks(int xMin, int xMax, int yMin, int yMax);
