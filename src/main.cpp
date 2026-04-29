@@ -50,7 +50,12 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_blue();
+  //isolation_blue();
+  risky_step_1();
+  risky_step_2();
+  // chassis.set_coordinates(-24,-24,0);
+  // wait(0.1, seconds);
+  // go_to_RR_high_goal();
 }
 
 void auto_Interaction(void) {

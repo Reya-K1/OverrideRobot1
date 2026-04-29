@@ -32,6 +32,7 @@ void step_1() { //safe skills
   intake_block_in();
   unload_from_loader_with_mesh();
   colorsorts1.stop(); //color sort done
+  intake_stop();
   chassis.drive_distance(4);
   //finished unloading from first loader
 
@@ -124,7 +125,7 @@ void step_2() { //safe skills
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos_slow(-31.5, 33, 135); //(-32,32) would have been symmetric
+  go_to_pos_slow(-32.5, 31, 135); //(-32,32) would have been symmetric
 }
 
 void score_in_low_fast(){
@@ -158,7 +159,7 @@ void risky_step_1(){
   // ACTION: Go to RR loader and unload
   go_to_RR_loader(); //in front of the first loader
   vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
-  //color_sorter_piston_down();
+  color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
@@ -169,11 +170,13 @@ void risky_step_1(){
 
   // ACTION: Score in RR high goal
   score_in_high(50);
+  //wait(10,seconds);
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-7);
   chassis.turn_to_angle(startAngle+180);
-  go_to_RR_high_goal();
+  //go_to_RR_high_goal(); //causing problems so we are not using it for now
+  chassis.drive_distance(15);
   score_in_high();
   wait(2,seconds);
   intake_stop();
@@ -188,7 +191,7 @@ void risky_step_1(){
   unloader_down();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 9, 9);
 
-  //color_sorter_piston_up();
+  color_sorter_piston_up();
   intake_stop();
   chassis.drive_distance(17);  //knock blocks away
   chassis.drive_distance(-14);
@@ -196,7 +199,7 @@ void risky_step_1(){
 
   // ACTION: Go to RL loader and unload
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
-  //color_sorter_piston_down();
+  color_sorter_piston_down();
   unloader_down();//down earlier bc of short distance to loader
   go_to_RL_loader(); //in front of the second loader
 
@@ -211,7 +214,7 @@ void risky_step_1(){
   intake_stop();
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
-  //color_sorter_piston_up(); //color sort done
+  color_sorter_piston_up(); //color sort done
   chassis.set_coordinates(-52,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,6,3);
 }
@@ -249,6 +252,7 @@ void risky_step_2(){
   unload_from_loader_with_mesh(); //finished unloading from second loader
   unloader_up();
   colorsorts2.stop();
+  intake_stop();
   chassis.drive_distance(4);
   //finished unloading from  loader
   
