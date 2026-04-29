@@ -195,7 +195,7 @@ void go_to_pos_unless_bump(float x, float y, float h){
             (chassis.get_Y_position() > y+0.5 || chassis.get_Y_position() < y-0.5)){
               chassis.drive_with_voltage(6,6);
               wait(0.1,sec);
-              if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
+              if(LeftFront.current(amp) >= 2.4 || RightFront.current(amp) >= 2.4){
                 break;
               }
 }
@@ -237,6 +237,35 @@ void score_unloader_interaction_blue(){
   intake_stop();
   score_in_middle(100);
   wait(7,sec);
+
+  //go to loader
+  vex::task colorSort3 = vex::task(color_sort_blue_high);
+  chassis.drive_distance(-10);
+  RollerFrontBottom.spin(reverse);
+  wait(1,sec);
+  intake_stop();
+  vex::task unloader_down_task = vex::task(wait_unloader_down);
+  go_to_pos(48,30,0);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,6,6);
+  wait(0.1,sec);
+  //go to loader pos
+  go_to_pos(45, 49, 90);
+  unload_from_loader_slow();
+  unloader_down_task.stop();
+  wait(0.1,seconds);
+  chassis.set_coordinates(48,48,chassis.get_absolute_heading());
+  set_robot_dist_pos(30,4,4);
+  wait(0.1,seconds);
+  go_to_blue_mid_goal_interaction();
+  colorSort3.stop();
+  intake_stop();
+  RollerFrontBottom.spin(reverse,100,percent);
+  wait(1,seconds);
+  intake_stop();
+  score_in_middle(100);
+  wait(7,sec);
+  unloader_up();
   chassis.drive_distance(-20);
   RollerFrontBottom.spin(reverse);
   wait(1,sec);
@@ -254,35 +283,6 @@ void score_unloader_interaction_blue(){
   // wait(0.1,sec);
   go_to_blue_mid_goal_interaction();
   cs.stop();
-  intake_stop();
-  score_in_middle(100);
-  set_robot_dist_pos(50,3,3);
-  wait(7, seconds);
-  //go to loader
-  vex::task colorSort3 = vex::task(color_sort_blue_high);
-  chassis.drive_distance(-10);
-  RollerFrontBottom.spin(reverse);
-  wait(1,sec);
-  intake_stop();
-  chassis.set_coordinates(21,-21,chassis.get_absolute_heading());
-  wait(0.1,sec);
-  vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_pos(48,30,0);
-  wait(0.1,sec);
-  set_robot_dist_pos(50,6,6);
-  wait(0.1,sec);
-  go_to_BR_loader();
-  unload_from_loader_slow();
-  unloader_down_task.stop();
-  wait(0.1,seconds);
-  chassis.set_coordinates(48,48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,4,4);
-  wait(0.1,seconds);
-  go_to_blue_mid_goal_interaction();
-  colorSort3.stop();
-  intake_stop();
-  RollerFrontBottom.spin(reverse,100,percent);
-  wait(1,seconds);
   intake_stop();
   score_in_middle(100);
 }
