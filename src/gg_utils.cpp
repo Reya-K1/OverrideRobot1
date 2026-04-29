@@ -491,7 +491,7 @@ void go_to_BL_high_goal(){
 }
 void go_to_RR_high_goal(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS+6.5,MAP_HG_Y_ABS+3.5);
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS+3.5);
   chassis.drive_distance(2);
 }
 void go_to_RL_high_goal(){
