@@ -125,7 +125,7 @@ void step_2() { //safe skills
 }
 
 void go_to_mid_goal_stack(){
-  go_to_pos_slow(-32.5, 31, 135); //(-32,32) would have been symmetric
+  go_to_pos_slow(-32, 32, 135); //(-32,32) would have been symmetric
 }
 
 void score_in_low_fast(){
@@ -169,19 +169,19 @@ void risky_step_1(){
   //finished unloading from first loader
 
   // ACTION: Score in RR high goal
-  score_in_high(50);
+  score_in_high(20);
   //wait(10,seconds);
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-7);
-  chassis.turn_to_angle(startAngle+180);
+  chassis.turn_to_angle(startAngle+182);
   //go_to_RR_high_goal(); //causing problems so we are not using it for now
-  chassis.drive_distance(15);
+  chassis.drive_distance(13);
   score_in_high();
   wait(2,seconds);
   intake_stop();
   RollerFrontTop.spin(reverse,100,percent);
-  chassis.drive_distance(-10); //make this the same distance as go_to_RR_high_goal(); in opposite direction
+  chassis.drive_distance(-15); //make this the same distance as go_to_RR_high_goal(); in opposite direction
 
   // ACTION: Go to RL stack and knock it off
   
