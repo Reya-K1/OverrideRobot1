@@ -237,8 +237,8 @@ void score_unloader_interaction_blue(){
   go_to_pos_unless_bump(-14,-60,270);
   wait(0.5,sec);
   chassis.drive_distance(-54);
-  go_to_blue_mid_goal_interaction_unloader_up();
   colorSort2.stop();
+  go_to_blue_mid_goal_interaction_unloader_up();
   intake_stop();
   score_in_middle(100);
   wait(7,sec);
@@ -263,11 +263,8 @@ void score_unloader_interaction_blue(){
   set_robot_dist_pos(30,4,4);
   wait(0.1,seconds);
   unloader_up();
-  go_to_blue_mid_goal_interaction_unloader_up();
   colorSort3.stop();
-  intake_stop();
-  RollerFrontBottom.spin(reverse,100,percent);
-  wait(1,seconds);
+  go_to_blue_mid_goal_interaction_unloader_up();
   intake_stop();
   score_in_middle(100);
   wait(7,sec);
