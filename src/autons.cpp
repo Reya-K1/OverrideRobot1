@@ -20,8 +20,13 @@ int wait_unloader_down(){
   return 0;
 }
 
-int lookOnBlueSide() {
-  get_red_blocks(0,72,-72,72);
+int lookOnBlueSideForRed() {
+  get_red_blocks(0,75,-75,75);
+  return 0;
+}
+
+int lookOnRedSideForblue() {
+  get_red_blocks(-75,0,-75,75);
   return 0;
 }
 

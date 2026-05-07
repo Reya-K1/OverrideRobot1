@@ -20,6 +20,7 @@ void score_unloader_interaction_blue();
 void score_unloader_aisle_red();
 void score_unloader_aisle_blue();
 int color_sort_blue_hunt();
+int lookOnBlueSide();
 
 void unload_from_loader_slow();
 void go_to_red_mid_goal_interaction();
