@@ -84,13 +84,12 @@ int score_task_blue(){
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
-  wait(1.5,seconds);
-  color_sorter_piston_up();
-  color_sorter_piston_down();
+  wait(1.3,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
   wait(0.2,seconds);
+  color_sorter_piston_down();
   return(0);
 }
 
@@ -194,7 +193,7 @@ void score_in_middle_no_intake(float p = 100){
     wait(1,seconds);
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,70,percent);
+    RollerFrontBottom.spin(reverse,80,percent);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.05,seconds);
@@ -210,6 +209,7 @@ void score_in_middle_no_intake(float p = 100){
     go_to_mid_goal_awp(); //used for blue side as well
     mid_score_task.stop();
     score_in_middle(100);
+    //set_robot_dist_pos(50,1,1);
   }
 
 //works bc field corners are mirrored
