@@ -209,16 +209,17 @@ void risky_step_1(){
   unloader_up();
   colorsorts2.stop();
 
-  //turn to face low goal
+  //turn to face middle goal
   chassis.drive_distance(4);
   intake_stop();
+  wait(0.2,sec);
+  set_robot_dist_pos(30,10,3);
+  wait(0.1,sec);
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
   color_sorter_piston_up(); //color sort done
   chassis.set_coordinates(-52,48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,6,3);
 }
-
 
 void risky_step_2(){
   float startAngle = 270; //same as step 1
@@ -254,6 +255,7 @@ void risky_step_2(){
   colorsorts2.stop();
   intake_stop();
   chassis.drive_distance(4);
+  set_robot_dist_pos(30,6,3);
   //finished unloading from  loader
   
   // ACTION: Go to BR high goal and score

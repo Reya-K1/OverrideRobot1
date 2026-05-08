@@ -227,11 +227,11 @@ void score_unloader_interaction_blue(){
   wait(1, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 318 && chassis.get_absolute_heading() > 312){
+  if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
     chassis.set_heading(315);
   }
   //if ended at the right place
-  if(chassis.get_Y_position() < -13 && chassis.get_Y_position() > -19 && chassis.get_X_position() < 19 && chassis.get_X_position() > 13){
+  if(chassis.get_Y_position() < -10 && chassis.get_Y_position() > -22 && chassis.get_X_position() < 22 && chassis.get_X_position() > 10){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
     Controller.rumble("-");
   }
