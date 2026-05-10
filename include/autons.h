@@ -22,6 +22,8 @@ void score_unloader_aisle_blue();
 int color_sort_blue_hunt();
 int lookOnBlueSide();
 
+void printZ();
+
 void unload_from_loader_slow();
 void go_to_red_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction();

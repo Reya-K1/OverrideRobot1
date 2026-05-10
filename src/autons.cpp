@@ -110,7 +110,7 @@ void go_to_blue_mid_goal_interaction_unloader_up(){
   vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
   chassis.turn_to_point(24,-24,315);
-  go_to_pos(24,-24,315);
+  go_to_pos_unless_bump(24,-24,315);
   cs.stop();
   drive_until_bump(315);
 }
@@ -211,15 +211,20 @@ int lookOnRedSide() {
 
 void go_to_pos_unless_bump(float x, float y, float h){
   chassis.turn_to_point(x,y);
+  chassis.drive_with_voltage(6,6);
+  wait(0.2,seconds);
   while((chassis.get_X_position() > x+0.5 || chassis.get_X_position() < x-0.5) &&
             (chassis.get_Y_position() > y+0.5 || chassis.get_Y_position() < y-0.5)){
               chassis.drive_with_voltage(6,6);
-              wait(0.1,sec);
-              if(LeftFront.current(amp) >= 2.5 || RightFront.current(amp) >= 2.5){
-                break;
+              wait(10, msec);
+              if(LeftFront.current(amp) >= 2.5 && RightFront.current(amp) >= 2.5){
+                chassis.drive_distance(-6);
+                return;
               }
-}
-chassis.drive_stop(coast);
+  }
+  chassis.drive_stop(coast);
+  wait(0.3,sec);
+  chassis.turn_to_angle(h);
 }
 
 void score_unloader_interaction_blue(){
@@ -254,14 +259,14 @@ void score_unloader_interaction_blue(){
   vex::task colorSort2 = vex::task(color_sort_blue_high);
   go_to_pos(36,-60,270);
   wait(0.1,sec);
-  go_to_pos_unless_bump(-14,-60,270);
+  go_to_pos(0,-60,270);
   wait(0.5,sec);
-  chassis.drive_distance(-54);
+  chassis.drive_distance(-(chassis.get_X_position()+40));
   colorSort2.stop();
   go_to_blue_mid_goal_interaction_unloader_up();
   intake_stop();
   score_in_middle(100);
-  wait(7,sec);
+  wait(5,sec);
 
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
@@ -270,7 +275,7 @@ void score_unloader_interaction_blue(){
   wait(1,sec);
   intake_stop();
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_pos(48,30,0);
+  go_to_pos_unless_bump(48,30,0);
   wait(0.1,sec);
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
@@ -296,14 +301,14 @@ void score_unloader_interaction_blue(){
   //scored from aisle in first mid goal
   //vex::task cs = vex::task(color_sort_blue_hunt);
   vex::task hunt = vex::task (lookOnBlueSide);
-  wait(35,sec);
+  wait(30,sec);
   hunt.stop();
   chassis.drive_stop(coast);
-  //checkCoordinatesWithGPS();
-  // go_to_pos(48,-30,180);
-  // wait(0.1,sec);
-  // set_robot_dist_pos(50,9,9);
-  // wait(0.1,sec);
+  checkCoordinatesWithGPS();
+  go_to_pos(48,-30,180);
+  wait(0.1,sec);
+  set_robot_dist_pos(50,9,9);
+  wait(0.1,sec);
   go_to_blue_mid_goal_interaction();
   //cs.stop();
   intake_stop();
@@ -534,6 +539,13 @@ void slow_turn(){
     return 0;
   }
 
+  void printZ(){
+    while(true){
+    DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
+    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.mapLocation.z);
+    }
+  }
+
   int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
   while(true){
@@ -551,7 +563,7 @@ void slow_turn(){
       Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
       Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
       Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
-      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax)){
+      if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax) && nearestBlock.mapLocation.z < -0.15){
       chassis.turn_to_point(blockX_inches, blockY_inches);
       bool bumped = false;
       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) &&
@@ -574,16 +586,16 @@ void slow_turn(){
           chassis.drive_with_voltage(6,6);
           wait(0.1,sec);
           if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
-            break;
+            continue;
           }
           wait(20, msec);
         }
         chassis.drive_distance(-12);
       }
-      }
-      else{
+    }
+    else{
         noBlockCounter++;
-      }
+    }
       if(noBlockCounter >= 8){
         go_to_pos(36,0);
       }
@@ -591,7 +603,7 @@ void slow_turn(){
       wait(0.1,sec);
       set_robot_dist_pos(60,4,4);
       wait(0.3,sec);
-    }
+  }
     return 0;
   }
 
