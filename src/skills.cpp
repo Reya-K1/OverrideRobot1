@@ -169,7 +169,7 @@ void risky_step_1(){
   //finished unloading from first loader
 
   // ACTION: Score in RR high goal
-  score_in_high(20);
+  score_in_high(30);
   //wait(10,seconds);
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
@@ -229,21 +229,23 @@ void risky_step_2(){
   go_to_mid_goal_stack();
 
   wait(0.1, seconds);
-  intake_block_in(); //if blocks r jamming on mid goal, stop intake
+  //intake_block_in(); //if blocks r jamming on mid goal, stop intake
   //vex::task colorsorts2 = vex::task(color_sort_blue_high); //jamming so removing for now
 
   // ACTION: Go to middle goal and score
+  score_in_middle(20);
   chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
   //colorsorts2.stop();
-  intake_stop(); //stop intake for scoring 
-  score_in_middle(20);
+  //intake_stop(); //stop intake for scoring 
   chassis.drive_distance(11, 135);
   score_in_middle(100);
   wait(4, sec);
-  intake_stop();
+  //intake_stop();
   chassis.drive_distance(-20);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(50);
+  chassis.drive_distance(25);
+  intake_stop();
+  chassis.drive_distance(25);
 
   // ACTION: Go to BR loader and unload
   unloader_down();
