@@ -201,6 +201,7 @@ void score_unloader_interaction_red(){
   intake_stop();
   //scored from aisle in first mid goal
   //vex::task cs = vex::task(color_sort_blue_hunt);
+  
   vex::task hunt = vex::task (lookOnRedSide);
   wait(30,sec);
   hunt.stop();

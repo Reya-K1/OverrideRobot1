@@ -174,6 +174,7 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     // ACTION: Go to high goal and score
     RollerFrontTop.spin(reverse,100,percent);
+    
     wait(0.1,seconds);
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_red_mid);
