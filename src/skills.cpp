@@ -174,7 +174,7 @@ void risky_step_1(){
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,3);
   chassis.drive_distance(-7);
-  chassis.turn_to_angle(startAngle+182);
+  chassis.turn_to_angle(startAngle+183);
   //go_to_RR_high_goal(); //causing problems so we are not using it for now
   chassis.drive_distance(13);
   score_in_high();
@@ -193,8 +193,8 @@ void risky_step_1(){
 
   color_sorter_piston_up();
   intake_stop();
-  chassis.drive_distance(17);  //knock blocks away
-  chassis.drive_distance(-14);
+  chassis.drive_distance(17); //knock blocks away
+  chassis.drive_distance(-14); 
   set_robot_dist_pos(50,3,3);
 
   // ACTION: Go to RL loader and unload
