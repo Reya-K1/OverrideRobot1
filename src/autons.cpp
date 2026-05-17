@@ -61,9 +61,9 @@ void other_side_interaction_red(){
   cs.stop();
 
   //round 1 of block hunting
-  vex::task lookForBlue1 = vex::task(lookForBlueOnRedSide);
+  vex::task lookForRed1 = vex::task(lookForRedOnBlueSide);
   wait(20,seconds);
-  lookForBlue1.stop();
+  lookForRed1.stop();
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_red_mid);
   go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
@@ -120,6 +120,7 @@ void other_side_interaction_blue(){
   else{
     go_to_red_mid_goal_interaction_unloader_up();
   }
+  
   vex::task cs = vex::task(color_sort_blue_mid);
   wait(0.1,sec);
   chassis.drive_distance(-30);
@@ -135,8 +136,49 @@ void other_side_interaction_blue(){
   chassis.drive_distance(-30);
   cs.stop();
 
+  //round 1 of block hunting
+  vex::task lookForBlue1 = vex::task(lookForBlueOnRedSide);
+  wait(20,seconds);
+  lookForBlue1.stop();
+  chassis.drive_stop(coast);
+  vex::task cs2 = vex::task(color_sort_blue_mid);
+  go_to_pos_unless_bump(-36,-36,chassis.get_absolute_heading());
+  go_to_pos(-36,-36,chassis.get_absolute_heading());
+  wait(0.1,seconds);
+  go_to_pos_unless_bump(36, -36, 180);
+  go_to_pos(36, -36, 180);
+  wait(0.1,sec);
+  set_robot_dist_pos(52,9,9);
+  wait(0.1,sec);
+  //checkCoordinatesWithGPS();
+  //go to goal
+  cs.stop();
+  intake_stop();
+  go_to_pos(19,-19,315);
+  drive_until_bump(315);
+  score_in_middle(100);
+  wait(5,seconds);
 
-
+  //round 2 of block hunting
+  intake_stop();
+  unloader_up();
+  chassis.drive_distance(-20);
+  go_to_pos_unless_bump(-36, -36, 270);
+  go_to_pos(-36,-36,270);
+  vex::task lookForBlue2 = vex::task(lookForBlueOnRedSide);
+  wait(20,seconds);
+  lookForBlue2.stop();
+  chassis.drive_stop(coast);
+  go_to_pos_unless_bump(-36,-36,chassis.get_absolute_heading());
+   go_to_pos(-36,-36,chassis.get_absolute_heading());
+  wait(0.1,seconds);
+  go_to_pos_unless_bump(36,-36,90);
+   go_to_pos(36,-36,90);
+  wait(0.1,sec);
+  set_robot_dist_pos(52,9,9);
+  wait(0.1,sec);
+  go_to_red_mid_goal_interaction_unloader_up();
+  score_in_middle(100);
 }
 
 void checkCoordinatesWithGPS() {
