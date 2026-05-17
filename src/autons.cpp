@@ -45,6 +45,7 @@ void other_side_interaction_red(){
   else{
     go_to_red_mid_goal_interaction_unloader_up();
   }
+  vex::task cs = vex::task(color_sort_red_mid);
   wait(0.1,sec);
   chassis.drive_distance(-30);
   unloader_up();
@@ -57,15 +58,18 @@ void other_side_interaction_red(){
   set_robot_dist_pos(45,4,4);
   wait(0.1,sec);
   chassis.drive_distance(-30);
-  
+  cs.stop();
+
   //round 1 of block hunting
-  vex::task lookForRed1 = vex::task(lookForRedOnBlueSide);
+  vex::task lookForBlue1 = vex::task(lookForBlueOnRedSide);
   wait(20,seconds);
-  lookForRed1.stop();
+  lookForBlue1.stop();
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(36,-24,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
+  go_to_pos(36,36,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(-36,-24,180);
+  go_to_pos_unless_bump(-36, 36, 0);
+  go_to_pos(-36, 36, 0);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -78,14 +82,17 @@ void other_side_interaction_red(){
   intake_stop();
   unloader_up();
   chassis.drive_distance(-20);
-  go_to_pos_unless_bump(36,-24, chassis.get_absolute_heading());
+  go_to_pos_unless_bump(36, 36, 90);
+  go_to_pos(36,36,90);
   vex::task lookForRed2 = vex::task(lookForRedOnBlueSide);
   wait(20,seconds);
   lookForRed2.stop();
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(36,-24,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
+   go_to_pos(36,36,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(-36,-24,180);
+  go_to_pos_unless_bump(-36,36,-90);
+   go_to_pos(-36,36,-90);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -94,7 +101,37 @@ void other_side_interaction_red(){
 }
 
 void other_side_interaction_blue(){
-  
+  color_sorter_piston_up();
+  wait(0.5, seconds);
+  intake_stop();
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 310 && chassis.get_absolute_heading() > 320){
+    chassis.set_heading(315);
+  }
+  //if ended at the right place
+  if(chassis.get_Y_position() > -22 && chassis.get_Y_position() < -10 && chassis.get_X_position() > 10 && chassis.get_X_position() < 22){
+    chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
+  }
+  else{
+    go_to_red_mid_goal_interaction_unloader_up();
+  }
+  vex::task cs = vex::task(color_sort_blue_mid);
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  unloader_up();
+  go_to_pos(-40,-16,0);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-48);
+  chassis.drive_distance(48);
+  set_robot_dist_pos(45,4,4);
+  wait(0.1,sec);
+  chassis.drive_distance(-30);
+  cs.stop();
+
+
+
 }
 
 void checkCoordinatesWithGPS() {
