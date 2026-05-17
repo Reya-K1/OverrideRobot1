@@ -65,6 +65,7 @@ void other_side_interaction_red(){
   wait(20,seconds);
   lookForBlue1.stop();
   chassis.drive_stop(coast);
+  vex::task cs2 = vex::task(color_sort_red_mid);
   go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
   go_to_pos(36,36,chassis.get_absolute_heading());
   wait(0.1,seconds);
@@ -74,7 +75,11 @@ void other_side_interaction_red(){
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
-  go_to_red_mid_goal_interaction_unloader_up();
+  //go to goal
+  cs.stop();
+  intake_stop();
+  go_to_pos(-19,19,135);
+  drive_until_bump(135);
   score_in_middle(100);
   wait(5,seconds);
 
