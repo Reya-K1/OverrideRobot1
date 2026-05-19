@@ -66,11 +66,11 @@ void other_side_interaction_red(){
   lookForRed1.stop();
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_red_mid);
-  go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
-  go_to_pos(36,36,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(36,24,chassis.get_absolute_heading());
+  go_to_pos(36,24,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(-36, 36, 0);
-  go_to_pos(-36, 36, 0);
+  go_to_pos_unless_bump(-36, 24, 0);
+  go_to_pos(-36, 24, 0);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -87,17 +87,17 @@ void other_side_interaction_red(){
   intake_stop();
   unloader_up();
   chassis.drive_distance(-20);
-  go_to_pos_unless_bump(36, 36, 90);
-  go_to_pos(36,36,90);
+  go_to_pos_unless_bump(36, 24, 90);
+  go_to_pos(36, 24, 90);
   vex::task lookForRed2 = vex::task(lookForRedOnBlueSide);
   wait(20,seconds);
   lookForRed2.stop();
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(36,36,chassis.get_absolute_heading());
-   go_to_pos(36,36,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(36, 24,chassis.get_absolute_heading());
+   go_to_pos(36, 24,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(-36,36,-90);
-   go_to_pos(-36,36,-90);
+  go_to_pos_unless_bump(-36,24,-90);
+   go_to_pos(-36,24,-90);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -142,11 +142,11 @@ void other_side_interaction_blue(){
   lookForBlue1.stop();
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_blue_mid);
-  go_to_pos_unless_bump(-36,-36,chassis.get_absolute_heading());
-  go_to_pos(-36,-36,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(-36,-24,chassis.get_absolute_heading());
+  go_to_pos(-36,-24,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(36, -36, 180);
-  go_to_pos(36, -36, 180);
+  go_to_pos_unless_bump(36, -24, 180);
+  go_to_pos(36, -24, 180);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -163,17 +163,17 @@ void other_side_interaction_blue(){
   intake_stop();
   unloader_up();
   chassis.drive_distance(-20);
-  go_to_pos_unless_bump(-36, -36, 270);
-  go_to_pos(-36,-36,270);
+  go_to_pos_unless_bump(-36, -24, 270);
+  go_to_pos(-36,-24,270);
   vex::task lookForBlue2 = vex::task(lookForBlueOnRedSide);
   wait(20,seconds);
   lookForBlue2.stop();
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(-36,-36,chassis.get_absolute_heading());
-   go_to_pos(-36,-36,chassis.get_absolute_heading());
+  go_to_pos_unless_bump(-36,-24,chassis.get_absolute_heading());
+   go_to_pos(-36,-24,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  go_to_pos_unless_bump(36,-36,90);
-   go_to_pos(36,-36,90);
+  go_to_pos_unless_bump(36,-24,90);
+   go_to_pos(36,-24,90);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
@@ -201,6 +201,7 @@ void go_to_blue_mid_goal_interaction_unloader_up(){
   go_to_pos(19,-19,315);
   cs.stop();
   drive_until_bump(315);
+  chassis.drive_stop(hold);
 }
 
 void go_to_red_mid_goal_interaction_unloader_up(){
@@ -307,7 +308,7 @@ int lookForRedOnBlueSide() {
 }
 
 int lookForBlueOnRedSide() {
-  get_red_blocks(-75,0,-75,75);
+  get_blue_blocks(-75,0,-75,75);
   return 0;
 }
 
@@ -556,6 +557,7 @@ void go_to_blue_mid_goal_interaction(){
   cs.stop();
   intake_stop();
   drive_until_bump(315);
+  chassis.drive_stop(hold);
 }
 
 
