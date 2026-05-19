@@ -66,7 +66,8 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  score_unloader_interaction_blue();
+  color_sorter_piston_down();
+  score_in_middle(100);
 }
 
 /*----------------------------------------------------------------------------*/
