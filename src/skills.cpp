@@ -250,9 +250,11 @@ void risky_step_2(){
   // ACTION: Go to BR loader and unload
   unloader_down();
   go_to_BR_loader();
+  chassis.set_coordinates(48,48,90);
   vex::task colorsorts2 = vex::task(color_sort_red_high);
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
+  color_sorter_piston_up();
   unloader_up();
   colorsorts2.stop();
   intake_stop();
@@ -262,6 +264,7 @@ void risky_step_2(){
   
   // ACTION: Go to BR high goal and score
   chassis.drive_distance(-7);
+  chassis.set_coordinates(48,48,90);
   go_to_BR_high_goal();
   score_in_high();
   wait(2,seconds);
@@ -270,7 +273,7 @@ void risky_step_2(){
   // ACTION: Go park in blue zone
   chassis.drive_distance(-12);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(50);
+  chassis.drive_distance(48);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   wait(1.5, seconds);
