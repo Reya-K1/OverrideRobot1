@@ -50,8 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  risky_step_1();
-  risky_step_2();
+  isolation_blue();
 }
 
 void auto_Interaction(void) {

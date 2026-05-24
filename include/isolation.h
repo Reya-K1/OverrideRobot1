@@ -15,3 +15,5 @@ int mid_score_task_awp();
 void go_to_mid_goal_awp();
 void unload_from_loader_cb();
 void go_to_pos_slow(float x, float y);
+int score_in_high_blue();
+int score_in_high_red();

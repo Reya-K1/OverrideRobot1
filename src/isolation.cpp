@@ -73,11 +73,11 @@ int mid_score_task_awp(){
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   color_sorter_piston_up();
-  wait(1.3,seconds);
+  wait(1.4,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
-  wait(0.2,seconds);
+  wait(0.1,seconds);
   color_sorter_piston_down();
   return(0);
 }
@@ -119,7 +119,7 @@ int score_task_red(){
     chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
 
-    wait(0.5,seconds);
+    wait(0.7,seconds);
     // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
@@ -232,13 +232,15 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     // ACTION: Go to high goal and score
     RollerFrontTop.spin(reverse,100,percent);
-    RollerBackTop.spin(forward,50,percent);
+    RollerBackTop.spin(forward,70,percent);
+    RollerFrontBottom.spin(reverse,50,percent);
     wait(0.2,seconds);
+    RollerFrontBottom.stop();
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_blue_mid);
     chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,3);
-    wait(0.3,seconds);
+    wait(0.2,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -248,8 +250,10 @@ void score_in_middle_no_intake(float p = 100){
    // chassis.drive_distance(8);
     s.stop();
     intake_stop();
-    score_in_high(100);
-    wait(1.1,seconds);
+    vex::task score = vex::task(score_in_high_blue);
+    wait(1,seconds);
+    score.stop();
+    intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,80,percent);
@@ -270,6 +274,49 @@ void score_in_middle_no_intake(float p = 100){
     score_in_middle(100);
     //set_robot_dist_pos(50,1,1);
   }
+
+int score_in_high_blue(){
+  float p = 100;
+  LowOpticalSensor.setLightPower(100,percent);
+  while(true){
+    //if red detected
+    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
+      RollerBackTop.spin(reverse, p, percent);
+      RollerFrontBottom.stop();
+      RollerFrontTop.spin(forward, p ,percent);
+      FlexWheelAdjuster.spin(forward, p, percent);
+    }
+    else{ 
+      RollerBackTop.spin(reverse, p, percent);
+      RollerFrontBottom.spin(forward), p, percent;
+      RollerFrontTop.spin(forward, p ,percent);
+      FlexWheelAdjuster.spin(forward, p, percent);
+    }
+  wait(5,msec);
+  }
+} 
+
+int score_in_high_red(){
+  float p = 100;
+  LowOpticalSensor.setLightPower(100,percent);
+  while(true){
+    //if blue detected
+    if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
+      RollerBackTop.spin(reverse, p, percent);
+      RollerFrontBottom.stop();
+      RollerFrontTop.spin(forward, p ,percent);
+      FlexWheelAdjuster.spin(forward, p, percent);
+    }
+    else{ 
+      RollerBackTop.spin(reverse, p, percent);
+      RollerFrontBottom.spin(forward), p, percent;
+      RollerFrontTop.spin(forward, p ,percent);
+      FlexWheelAdjuster.spin(forward, p, percent);
+    }
+  wait(5,msec);
+  }
+} 
+
 
 void go_to_pos_slow(float x, float y){
   odom_constants();
