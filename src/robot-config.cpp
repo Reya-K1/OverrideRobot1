@@ -16,7 +16,7 @@ motor RightBackBottom = motor(PORT17, ratio6_1, false);
 motor RightBackTop = motor(PORT16, ratio6_1, true);
 
 //Scoring motors 
-motor RollerBackTop = motor(PORT13, ratio6_1, false);
+motor RollerBackTop = motor(PORT12, ratio6_1, false);
 motor RollerFrontBottom = motor(PORT2, ratio6_1, false);
 motor RollerFrontTop = motor(PORT4, ratio6_1, false);
 motor FlexWheelAdjuster = motor(PORT10, ratio6_1, false);
