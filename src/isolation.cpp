@@ -238,7 +238,7 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,70,percent);
     RollerFrontBottom.spin(reverse,50,percent);
-    wait(0.2,seconds);
+    wait(0.4,seconds);
     RollerFrontBottom.stop();
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_blue_mid);

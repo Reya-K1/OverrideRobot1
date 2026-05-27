@@ -14,7 +14,7 @@ void default_constants(){
   chassis.set_swing_exit_conditions(1, 300, 3000);
 }
 
-int wait_unloader_down(){
+int wait_unloader_down() {
   wait(0.5,seconds);
   unloader_down();
   return 0;
@@ -329,7 +329,7 @@ void go_to_pos_unless_bump(float x, float y, float h){
   wait(0.2,seconds);
   while((chassis.get_X_position() > x+0.5 || chassis.get_X_position() < x-0.5) &&
             (chassis.get_Y_position() > y+0.5 || chassis.get_Y_position() < y-0.5)){
-              chassis.drive_with_voltage(6,6);
+              chassis.drive_with_voltage(5.5,5.5);
               wait(10, msec);
               if(LeftFront.current(amp) >= 2.5 && RightFront.current(amp) >= 2.5){
                 chassis.drive_distance(-6);
@@ -356,37 +356,28 @@ void score_unloader_interaction_blue(){
   else{
     go_to_blue_mid_goal_interaction_unloader_up();
   }
-  wait(0.1,sec);
-  chassis.drive_distance(-20);
-  unloader_up();
-  wait(0.5,seconds);
-  chassis.drive_distance(-20);
-  wait(0.5,seconds);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(-2);
   wait(1,sec);
+  unloader_up();
+
+  //block opponent unloading
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(90);
+  wait(0.5,sec);
+  set_robot_dist_pos(50,6,6);
+  wait(0.1,sec);
+  go_to_pos(48,-48,90);
+  chassis.drive_distance(-15);
+  chassis.drive_stop(hold);
+  wait(8,sec);
   set_robot_dist_pos(45,7,7);
   unloader_up();
-  
-  // //go_to_aisle
-  vex::task colorSort2 = vex::task(color_sort_blue_high);
-  go_to_pos(36,-60,270);
-  wait(0.1,sec);
-  go_to_pos(0,-60,270);
+  chassis.drive_distance(10);
   wait(0.5,sec);
-  chassis.drive_distance(-(chassis.get_X_position()+40));
-  colorSort2.stop();
-  go_to_blue_mid_goal_interaction_unloader_up();
-  intake_stop();
-  score_in_middle(100);
-  wait(5,sec);
+  set_robot_dist_pos(40,10,10);
+  wait(0.1,sec);
 
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
-  chassis.drive_distance(-10);
-  RollerFrontBottom.spin(reverse);
-  wait(1,sec);
-  intake_stop();
   vex::task unloader_down_task = vex::task(wait_unloader_down);
   go_to_pos_unless_bump(48,30,0);
   wait(0.1,sec);
@@ -411,112 +402,22 @@ void score_unloader_interaction_blue(){
   RollerFrontBottom.spin(reverse);
   wait(1,sec);
   intake_stop();
-  //scored from aisle in first mid goal
-  //vex::task cs = vex::task(color_sort_blue_hunt);
+
+  //scored from loader in first mid goal
   vex::task hunt = vex::task (lookOnBlueSide);
-  wait(30,sec);
+  wait(35,sec);
   hunt.stop();
+  intake_stop();
   chassis.drive_stop(coast);
   checkCoordinatesWithGPS();
   go_to_pos(48,-30,180);
   wait(0.1,sec);
-  set_robot_dist_pos(50,9,9);
+  set_robot_dist_pos(50,12,12);
   wait(0.1,sec);
   go_to_blue_mid_goal_interaction();
   //cs.stop();
   intake_stop();
   score_in_middle(100);
-}
-   
-void score_unloader_aisle_red(){
-  color_sorter_piston_up();
-  wait(1, seconds);
-  intake_stop();
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 140 && chassis.get_absolute_heading() > 130){
-    chassis.set_heading(135);
-  }
-  //if ended at the right place
-  if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
-    chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
-  }
-  else{
-    go_to_red_mid_goal_interaction_unloader_up();
-  }
-  wait(0.1,sec);
-  chassis.drive_distance(-20);
-  unloader_up();
-  wait(0.5,seconds);
-  chassis.drive_distance(-20);
-  wait(0.5,seconds);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(-2);
-  wait(1,sec);
-  set_robot_dist_pos(45,7,7);
-  unloader_up();
-  
-  // //go_to_aisle
-  vex::task colorSort2 = vex::task(color_sort_red_high);
-  go_to_pos(-36,60,90);
-  wait(0.1,sec);
-  go_to_pos(0,60,90);
-  wait(0.5,sec);
-  chassis.drive_distance(-(chassis.get_X_position()+40));
-  colorSort2.stop();
-  go_to_red_mid_goal_interaction_unloader_up();
-  intake_stop();
-  score_in_middle(100);
-  wait(5,sec);
-
-  //go to loader
-  vex::task colorSort3 = vex::task(color_sort_red_high);
-  chassis.drive_distance(-10);
-  RollerFrontBottom.spin(reverse);
-  wait(1,sec);
-  intake_stop();
-  vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_pos_unless_bump(-48,-30,180);
-  wait(0.1,sec);
-  set_robot_dist_pos(50,6,6);
-  wait(0.1,sec);
-  //go to loader pos
-  go_to_pos(-45, -49, 90);
-  unload_from_loader_slow();
-  unloader_down_task.stop();
-  wait(0.1,seconds);
-  chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,4,4);
-  wait(0.1,seconds);
-  unloader_up();
-  colorSort3.stop();
-  go_to_red_mid_goal_interaction_unloader_up();
-  intake_stop();
-  score_in_middle(100);
-  wait(7,sec);
-  unloader_up();
-  chassis.drive_distance(-20);
-  RollerFrontBottom.spin(reverse);
-  wait(1,sec);
-  intake_stop();
-  //scored from aisle in first mid goal
-  //vex::task cs = vex::task(color_sort_blue_hunt);
-  vex::task hunt = vex::task (lookOnRedSide);
-  wait(35,sec);
-  hunt.stop();
-  chassis.drive_stop(coast);
-  checkCoordinatesWithGPS();
-  go_to_pos(48,-30,180);
-  wait(0.1,sec);
-  set_robot_dist_pos(50,9,9);
-  wait(0.1,sec);
-  go_to_red_mid_goal_interaction();
-  //cs.stop();
-  intake_stop();
-  score_in_middle(100);
-}
-
-void score_unloader_aisle_blue(){
-
 }
 
 void unload_from_loader_slow() {
@@ -658,14 +559,6 @@ int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
       wait(0.3,sec);
   }
     return 0;
-  }
-
-
-  void printZ(){
-    while(true){
-    DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
-    Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.mapLocation.z);
-    }
   }
 
 int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
