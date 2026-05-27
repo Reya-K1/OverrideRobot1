@@ -254,7 +254,6 @@ void risky_step_2(){
   vex::task colorsorts2 = vex::task(color_sort_red_high);
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
-  color_sorter_piston_up();
   unloader_up();
   colorsorts2.stop();
   intake_stop();
