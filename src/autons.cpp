@@ -388,6 +388,7 @@ void score_unloader_interaction_blue(){
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
+  chassis.turn_to_angle(90);
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
   set_robot_dist_pos(30,4,4);
   wait(0.1,seconds);

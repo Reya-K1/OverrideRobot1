@@ -73,7 +73,7 @@ int mid_score_task_awp(){
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   color_sorter_piston_up();
-  wait(1.4,seconds);
+  wait(1.2,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
@@ -255,7 +255,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_blue);
-    wait(1,seconds);
+    wait(1.2,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
@@ -289,6 +289,7 @@ int score_in_high_blue(){
       RollerFrontBottom.stop();
       RollerFrontTop.spin(forward, p ,percent);
       FlexWheelAdjuster.spin(forward, p, percent);
+      break;
     }
     else{ 
       RollerBackTop.spin(reverse, p, percent);
@@ -298,6 +299,7 @@ int score_in_high_blue(){
     }
   wait(5,msec);
   }
+  return(0);
 } 
 
 int score_in_high_red(){
