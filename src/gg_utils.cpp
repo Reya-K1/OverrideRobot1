@@ -475,7 +475,7 @@ void go_to_RL_loader(){
 }
 void go_to_BR_loader(){
   odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS,90);
 }
 
 //if the absolute position is changed, these will change too
