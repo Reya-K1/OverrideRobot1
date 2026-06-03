@@ -178,7 +178,7 @@ void risky_step_1(){
   //go_to_RR_high_goal(); //causing problems so we are not using it for now
   chassis.drive_distance(13);
   score_in_high();
-  wait(2,seconds);
+  wait(1.5,seconds);
   intake_stop();
   RollerFrontTop.spin(reverse,100,percent);
   chassis.drive_distance(-15); //make this the same distance as go_to_RR_high_goal(); in opposite direction
@@ -245,13 +245,14 @@ void risky_step_2(){
   chassis.turn_to_angle(90);
   chassis.drive_distance(25);
   intake_stop();
-  chassis.drive_distance(25);
+  chassis.drive_distance(20);
 
   // ACTION: Go to BR loader and unload
   unloader_down();
   color_sorter_piston_down();
+  set_robot_dist_pos(52,5,5);
+  wait(10,sec);
   go_to_BR_loader();
-  chassis.set_coordinates(48,48,90);
   vex::task colorsorts2 = vex::task(color_sort_red_high);
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
