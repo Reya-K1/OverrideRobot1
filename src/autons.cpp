@@ -342,32 +342,7 @@ void go_to_pos_unless_bump(float x, float y, float h){
 }
 
 void score_unloader_interaction_blue(){
-  color_sorter_piston_up();
-  wait(1, seconds);
-  intake_stop();
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
-    chassis.set_heading(315);
-  }
-  //if ended at the right place
-  if(chassis.get_Y_position() < -10 && chassis.get_Y_position() > -22 && chassis.get_X_position() < 22 && chassis.get_X_position() > 10){
-    chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
-  }
-  else{
-    go_to_blue_mid_goal_interaction_unloader_up();
-  }
-  wait(1,sec);
-  unloader_up();
-
-  //block opponent unloading
-  chassis.drive_distance(-10);
-  chassis.turn_to_angle(90);
-  wait(0.5,sec);
-  set_robot_dist_pos(50,6,6);
-  wait(0.1,sec);
-  go_to_pos(48,-48,90);
-  chassis.drive_distance(-15);
-  chassis.drive_stop(hold);
+  go_to_guard_goal_blue();
   wait(8,sec);
   set_robot_dist_pos(45,7,7);
   unloader_up();
@@ -420,6 +395,81 @@ void score_unloader_interaction_blue(){
   intake_stop();
   score_in_middle(100);
 }
+
+void go_to_guard_goal_red(){
+  go_to_pos(-48,48,-90);
+  chassis.drive_distance(-15);
+  chassis.drive_stop(hold);
+}
+
+void go_to_guard_goal_blue(){
+  color_sorter_piston_up();
+  wait(1, seconds);
+  intake_stop();
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
+    chassis.set_heading(315);
+  }
+  //if ended at the right place
+  if(chassis.get_Y_position() < -10 && chassis.get_Y_position() > -22 && chassis.get_X_position() < 22 && chassis.get_X_position() > 10){
+    chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
+  }
+  else{
+    go_to_blue_mid_goal_interaction_unloader_up();
+  }
+  wait(1,sec);
+  unloader_up();
+
+  //block opponent unloading
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(90);
+  wait(0.5,sec);
+  set_robot_dist_pos(50,6,6);
+  wait(0.1,sec);
+  go_to_pos(48,-48,90);
+  chassis.drive_distance(-16);
+  chassis.drive_stop(hold);
+}
+
+void only_guard_goal_blue() {
+  go_to_guard_goal_blue();
+  wait(95,seconds);
+  chassis.drive_distance(2);
+}
+
+void only_guard_goal_red() {
+  go_to_guard_goal_red();
+  wait(95,seconds);
+  chassis.drive_distance(2);
+}
+
+void unload_guard_goal_blue() {
+  go_to_guard_goal_blue();
+  wait(50,seconds);
+  //unload
+  vex::task colorSort = vex::task(color_sort_blue_high);
+  unloader_down();
+  chassis.drive_distance(4);
+  chassis.turn_to_angle(90);
+  set_robot_dist_pos(40,10,3);
+  go_to_pos(45, 49, 90);
+  unload_from_loader_slow();
+  wait(0.1,seconds);
+  chassis.turn_to_angle(90);
+  chassis.set_coordinates(48,48,chassis.get_absolute_heading());
+  set_robot_dist_pos(30,4,4);
+  wait(0.1,seconds);
+  colorSort.stop();
+  intake_stop();
+  //go_to_goal
+  go_to_blue_mid_goal_interaction_unloader_up();
+  score_in_middle(100);
+  wait(5,sec);
+  
+
+
+}
+
 
 void unload_from_loader_slow() {
   unloader_down();
