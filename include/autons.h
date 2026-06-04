@@ -17,8 +17,7 @@ void other_side_interaction_red();
 void other_side_interaction_blue();
 void score_unloader_interaction_red();
 void score_unloader_interaction_blue();
-void score_unloader_aisle_red();
-void score_unloader_aisle_blue();
+void unload_guard_goal_blue();
 int color_sort_blue_hunt();
 
 int lookOnBlueSide();
@@ -26,8 +25,7 @@ int lookForRedOnBlueSide();
 int lookOnRedSide();
 int lookForBlueOnRedSide();
 
-void printZ();
-
+void go_to_guard_goal_blue();
 void unload_from_loader_slow();
 void go_to_red_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction();

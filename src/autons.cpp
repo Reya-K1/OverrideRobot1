@@ -404,7 +404,7 @@ void go_to_guard_goal_red(){
 
 void go_to_guard_goal_blue(){
   color_sorter_piston_up();
-  wait(1, seconds);
+  wait(4, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
@@ -426,7 +426,7 @@ void go_to_guard_goal_blue(){
   wait(0.5,sec);
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
-  go_to_pos(48,-48,90);
+  go_to_pos(48, 48, 90);
   chassis.drive_distance(-16);
   chassis.drive_stop(hold);
 }
@@ -465,9 +465,10 @@ void unload_guard_goal_blue() {
   go_to_blue_mid_goal_interaction_unloader_up();
   score_in_middle(100);
   wait(5,sec);
-  
-
-
+  chassis.drive_distance(-20);
+  go_to_pos(48,48,90);
+  chassis.drive_distance(-16);
+  chassis.drive_stop(hold);
 }
 
 
