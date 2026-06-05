@@ -245,13 +245,12 @@ void risky_step_2(){
   chassis.turn_to_angle(90);
   chassis.drive_distance(25);
   intake_stop();
+  unloader_down();
   chassis.drive_distance(20);
 
   // ACTION: Go to BR loader and unload
-  unloader_down();
   color_sorter_piston_down();
-  set_robot_dist_pos(52,5,5);
-  wait(10,sec);
+  set_robot_dist_pos(52,7,7);
   go_to_BR_loader();
   vex::task colorsorts2 = vex::task(color_sort_red_high);
   intake_block_in();
