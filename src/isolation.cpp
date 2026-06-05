@@ -76,22 +76,24 @@ int mid_score_task_awp(){
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   color_sorter_piston_up();
-  wait(1.4,seconds);
+  wait(1.2,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
   color_sorter_piston_down();
+  wait(0.2,seconds);
   return(0);
 }
 
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
   color_sorter_piston_up();
-  wait(1.4,seconds);
+  wait(1.2,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
   color_sorter_piston_down();
+  wait(0.2,seconds);
   return(0);
 }
 
