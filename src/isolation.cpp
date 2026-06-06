@@ -197,7 +197,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_red);
-    wait(0.9,seconds);
+    wait(1,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
@@ -260,7 +260,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_blue);
-    wait(0.9,seconds);
+    wait(1,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
@@ -293,7 +293,7 @@ int score_in_high_blue(){
     //if red detected
     if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(reverse, p, percent);
-      RollerFrontBottom.stop();
+      RollerFrontBottom.spin(forward, 0.2*p, percent);
       RollerFrontTop.spin(forward, p ,percent);
       FlexWheelAdjuster.spin(forward, p, percent);
       break;
@@ -316,7 +316,7 @@ int score_in_high_red(){
     //if blue detected
     if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
       RollerBackTop.spin(reverse, p, percent);
-      RollerFrontBottom.stop();
+      RollerFrontBottom.spin(forward, 0.2*p, percent);
       RollerFrontTop.spin(forward, p ,percent);
       FlexWheelAdjuster.spin(forward, p, percent);
     }
