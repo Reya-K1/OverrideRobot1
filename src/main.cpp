@@ -66,7 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  only_guard_goal_blue();
+  other_side_interaction_blue();
 }
 
 /*----------------------------------------------------------------------------*/

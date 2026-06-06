@@ -3,12 +3,12 @@
 void go_to_pos_timeout(float x, float y){
   odom_constants();
   chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),2000);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),2500);
 }
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.2,get_MAP_HG_Y_ABS() + 1);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.5,get_MAP_HG_Y_ABS() + 1);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
