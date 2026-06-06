@@ -423,7 +423,7 @@ void go_to_guard_goal_red(){
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
   go_to_pos(-46, -48, -90);
-  wait(0.5,seconds);
+  //wait(0.5,seconds);
   chassis.drive_distance(-14.5);
   chassis.drive_stop(hold);
 }
@@ -454,7 +454,7 @@ void go_to_guard_goal_blue(){
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
   go_to_pos(46, 48, 90);
-  wait(0.5,seconds);
+  //wait(0.5,seconds);
   chassis.drive_distance(-14.5);
   chassis.drive_stop(hold);
 }
@@ -473,19 +473,20 @@ void only_guard_goal_red() {
 
 void unload_guard_goal_blue() {
   go_to_guard_goal_blue();
-  wait(50,seconds);
+  wait(45,seconds);
   //unload
   vex::task colorSort = vex::task(color_sort_blue_high);
   unloader_down();
   chassis.drive_distance(4);
   chassis.turn_to_angle(90);
+  wait(0.5, seconds);
   set_robot_dist_pos(40,10,10);
   go_to_pos(45, 49, 90);
   unload_from_loader_slow();
   wait(0.1,seconds);
   chassis.turn_to_angle(90);
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,4,4);
+  set_robot_dist_pos(30,4,10);
   wait(0.1,seconds);
   colorSort.stop();
   intake_stop();
@@ -501,24 +502,28 @@ void unload_guard_goal_blue() {
 
 void unload_guard_goal_red() {
   go_to_guard_goal_red();
-  wait(50,seconds);
+  wait(45,seconds);
   //unload
   vex::task colorSort = vex::task(color_sort_red_high);
   unloader_down();
   chassis.drive_distance(4);
   chassis.turn_to_angle(-90);
+  wait(0.5,seconds);
   set_robot_dist_pos(40,10,10);
+  wait(0.1,seconds);
   go_to_pos(-45, -49, -90);
   unload_from_loader_slow();
   wait(0.1,seconds);
   chassis.turn_to_angle(-90);
+  wait(0.5,seconds);
   chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
-  set_robot_dist_pos(30,4,4);
   wait(0.1,seconds);
+  set_robot_dist_pos(30,6,10);
+  wait(10,seconds);
   colorSort.stop();
   intake_stop();
   //go_to_goal
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_red_mid_goal_interaction_unloader_up();
   score_in_middle(100);
   wait(5,sec);
   chassis.drive_distance(-20);
