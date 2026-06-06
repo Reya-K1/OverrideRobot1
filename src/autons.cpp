@@ -212,6 +212,7 @@ void go_to_red_mid_goal_interaction_unloader_up(){
   go_to_pos(-19,19,135);
   cs.stop();
   drive_until_bump(135);
+  chassis.drive_stop(hold);
 }
 
 void score_unloader_interaction_red(){
@@ -397,14 +398,39 @@ void score_unloader_interaction_blue(){
 }
 
 void go_to_guard_goal_red(){
-  go_to_pos(-48,48,-90);
-  chassis.drive_distance(-15);
+  color_sorter_piston_up();
+  wait(2.5, seconds);
+  intake_stop();
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  if(chassis.get_absolute_heading() < 140 && chassis.get_absolute_heading() > 130){
+    chassis.set_heading(135);
+  }
+  //if ended at the right place
+  if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
+    chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
+  }
+  else{
+    go_to_red_mid_goal_interaction_unloader_up();
+  }
+  wait(1,sec);
+  unloader_up();
+
+  //block opponent unloading
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(-90);
+  chassis.drive_distance(-2);
+  wait(1,sec);
+  set_robot_dist_pos(50,6,6);
+  wait(0.1,sec);
+  go_to_pos(-40, -48, -90);
+  wait(0.5,seconds);
+  chassis.drive_distance(-8.5);
   chassis.drive_stop(hold);
 }
 
 void go_to_guard_goal_blue(){
   color_sorter_piston_up();
-  wait(4, seconds);
+  wait(2.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
   if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
@@ -423,11 +449,13 @@ void go_to_guard_goal_blue(){
   //block opponent unloading
   chassis.drive_distance(-10);
   chassis.turn_to_angle(90);
-  wait(0.5,sec);
+  chassis.drive_distance(-2);
+  wait(1,sec);
   set_robot_dist_pos(50,6,6);
   wait(0.1,sec);
-  go_to_pos(48, 48, 90);
-  chassis.drive_distance(-16);
+  go_to_pos(40, 48, 90);
+  wait(0.5,seconds);
+  chassis.drive_distance(-8.5);
   chassis.drive_stop(hold);
 }
 
@@ -451,7 +479,7 @@ void unload_guard_goal_blue() {
   unloader_down();
   chassis.drive_distance(4);
   chassis.turn_to_angle(90);
-  set_robot_dist_pos(40,10,3);
+  set_robot_dist_pos(40,10,10);
   go_to_pos(45, 49, 90);
   unload_from_loader_slow();
   wait(0.1,seconds);
