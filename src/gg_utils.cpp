@@ -481,7 +481,7 @@ void go_to_BR_loader(){
 //if the absolute position is changed, these will change too
 void go_to_BR_high_goal(){
   odom_constants();
-  go_to_pos(MAP_HG_X_ABS, MAP_HG_Y_ABS-1, 270);
+  go_to_pos(MAP_HG_X_ABS-5, MAP_HG_Y_ABS-10, 270);
   chassis.drive_distance(2);
 }
 void go_to_BL_high_goal(){
