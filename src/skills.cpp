@@ -151,19 +151,19 @@ void risky_step_1(){
   // ACTION: Go to RR stack and knock it off
   chassis.turn_to_angle(180);
   unloader_down();
-  chassis.drive_distance(43);
+  chassis.drive_distance(45);
   // chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   // chassis.drive_distance(-6);
-  set_robot_dist_pos(58, 3, 3);
+  set_robot_dist_pos(60, 3, 3);
 
   // ACTION: Go to RR loader and unload
   go_to_RR_loader(); //in front of the first loader
-  vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
+  //vex::task colorsorts1 = vex::task(color_sort_blue_high); //color sort was throwing out the wrong color and the bot doesn't usually get the red block
   color_sorter_piston_down();
 
   intake_block_in();
   unload_from_loader_with_mesh();
-  colorsorts1.stop(); //color sort done
+  //colorsorts1.stop(); //color sort done
   intake_stop();
   //chassis.drive_distance(4);
   //finished unloading from first loader
@@ -172,9 +172,9 @@ void risky_step_1(){
   score_in_high(30);
   //wait(10,seconds);
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
-  set_robot_dist_pos(50,6,3);
+  set_robot_dist_pos(50,6,6);
   chassis.drive_distance(-7);
-  chassis.turn_to_angle(startAngle+183);
+  chassis.turn_to_angle(startAngle+181);
   //go_to_RR_high_goal(); //causing problems so we are not using it for now
   chassis.drive_distance(13);
   score_in_high(); 
@@ -182,6 +182,7 @@ void risky_step_1(){
   intake_stop();
   RollerFrontTop.spin(reverse,100,percent);
   RollerFrontBottom.spin(reverse,100,percent);
+  RollerBackTop.spin(reverse,100,percent);
   
   wait(0.5,seconds);
   chassis.drive_distance(-15); //make this the same distance as go_to_RR_high_goal(); in opposite direction
@@ -190,6 +191,7 @@ void risky_step_1(){
   
   chassis.turn_to_angle(startAngle+90);
   RollerFrontTop.stop();
+  RollerFrontBottom.stop();
   chassis.drive_distance(70, chassis.get_absolute_heading(), 9, 9);
   unloader_down();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 9, 9);
@@ -198,7 +200,7 @@ void risky_step_1(){
   intake_stop();
   chassis.drive_distance(17); //knock blocks away
   chassis.drive_distance(-14); 
-  set_robot_dist_pos(50,3,3);
+  set_robot_dist_pos(50,4,4);
 
   // ACTION: Go to RL loader and unload
   vex::task colorsorts2 = vex::task(color_sort_blue_high);
@@ -264,7 +266,7 @@ void risky_step_2(){
   colorsorts2.stop();
   intake_stop();
   chassis.drive_distance(4);
-  set_robot_dist_pos(30,6,3);
+  set_robot_dist_pos(30,6,6);
   //finished unloading from  loader
   
   // ACTION: Go to BR high goal and score
@@ -278,7 +280,7 @@ void risky_step_2(){
   // ACTION: Go park in blue zone
   chassis.drive_distance(-12);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(48);
+  chassis.drive_distance(45);
   chassis.turn_to_angle(270);
   chassis.drive_with_voltage(-12,-12);
   wait(1.5, seconds);
