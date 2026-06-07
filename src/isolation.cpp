@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.5,get_MAP_HG_Y_ABS() + 1);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.6,get_MAP_HG_Y_ABS() + 1);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
@@ -61,11 +61,10 @@ void go_to_mid_goal_awp(){
 }
 
 int mid_score_task_awp(){
-  wait(0.6,seconds);
+  wait(0.9,seconds);
   intake_stop();
-  wait(0.1,seconds);
   unloader_down();
-  wait(0.8,seconds);
+  wait(0.6,seconds);
   RollerBackTop.spin(forward,100,percent);
   RollerFrontBottom.spin(reverse,50,percent);
   wait(0.2,seconds);
@@ -76,7 +75,7 @@ int mid_score_task_awp(){
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   color_sorter_piston_up();
-  wait(1.2,seconds);
+  wait(1.3,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
@@ -88,7 +87,7 @@ int score_task_blue(){
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
   color_sorter_piston_up();
-  wait(1.2,seconds);
+  wait(1.3,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
@@ -204,7 +203,7 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,80,percent);
-    //wait(0.2,seconds);
+    wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.05,seconds);
@@ -267,7 +266,7 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,80,percent);
-    //wait(0.2,seconds);
+    wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.05,seconds);
@@ -329,6 +328,7 @@ int score_in_high_red(){
     }
   wait(5,msec);
   }
+  return(0);
 } 
 
 
