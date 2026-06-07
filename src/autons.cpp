@@ -519,7 +519,7 @@ void unload_guard_goal_red() {
   chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
   wait(0.1,seconds);
   set_robot_dist_pos(30,6,10);
-  wait(10,seconds);
+  wait(0.1,seconds);
   colorSort.stop();
   intake_stop();
   //go_to_goal
