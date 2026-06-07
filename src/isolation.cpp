@@ -120,10 +120,11 @@ int score_task_red(){
   void unload_from_loader_cb() {
     unloader_down();
     //color_sorter_piston_down();
-    chassis.drive_distance(9,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
+    chassis.drive_distance(9.2,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
-
-    wait(0.5,seconds);
+    wait(0.3,seconds);
+    chassis.set_heading(-90);
+    wait(0.2,seconds);
     // // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
     chassis.drive_distance(4, chassis.get_absolute_heading(), 600); //goes forward more so that the ramp is angled
@@ -167,7 +168,7 @@ void score_in_middle_no_intake(float p = 100){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(31.7,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
