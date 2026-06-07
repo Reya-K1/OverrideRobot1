@@ -184,8 +184,8 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontBottom.stop();
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_red_mid);
-    chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,4,3);
+    chassis.set_coordinates(-49.5,47,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,4,4);
     wait(0.5,seconds);
     //score in high goal
     colorSort2.stop();
@@ -247,8 +247,8 @@ void score_in_middle_no_intake(float p = 100){
     RollerFrontBottom.stop();
     color_sorter_piston_up();
     vex::task colorSort2 = vex::task(color_sort_blue_mid);
-    chassis.set_coordinates(-49.5,48.5,chassis.get_absolute_heading());
-    set_robot_dist_pos(30,4,3);
+    chassis.set_coordinates(-49.5,47,chassis.get_absolute_heading());
+    set_robot_dist_pos(30,4,4);
     wait(0.5,seconds);
     //score in high goal
     colorSort2.stop();
