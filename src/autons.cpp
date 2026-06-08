@@ -179,7 +179,7 @@ void other_side_interaction_blue(){
   score_in_middle(100);
 }
 
-void checkCoordinatesWithGPS() {
+void checkCoordinatesWithGPS() { 
   if(chassis.get_X_position() > GPSSensor.xPosition() - 4 && chassis.get_X_position() < GPSSensor.xPosition() + 4){
     chassis.set_coordinates(GPSSensor.xPosition(), chassis.get_Y_position(), chassis.get_absolute_heading());
   }
@@ -755,9 +755,11 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
           go_to_pos(-36,0);
         }
     }
-    wait(0.1,sec);
+    wait(0.05,sec);
+    checkCoordinatesWithGPS();
+    wait(0.05, sec);
     set_robot_dist_pos(60,4,4);
-    wait(0.3,sec);
+    wait(0.05,sec);
   }
   return 0;
 }
