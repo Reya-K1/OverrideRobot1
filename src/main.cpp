@@ -50,11 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_red();
+  isolation_blue();
 }
 
 void auto_Interaction(void) {
-  unload_guard_goal_red();
+  other_side_interaction_blue();
 }
 
 void autonomous(void) {
@@ -66,8 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  intake_stop();
-  //unload_guard_goal_red();
+  other_side_interaction_blue();
 }
 
 /*----------------------------------------------------------------------------*/

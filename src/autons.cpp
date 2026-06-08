@@ -118,7 +118,7 @@ void other_side_interaction_blue(){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
   }
   else{
-    go_to_red_mid_goal_interaction_unloader_up();
+    go_to_blue_mid_goal_interaction_unloader_up();
   }
   
   vex::task cs = vex::task(color_sort_blue_mid);
@@ -138,24 +138,21 @@ void other_side_interaction_blue(){
 
   //round 1 of block hunting
   vex::task lookForBlue1 = vex::task(lookForBlueOnRedSide);
-  wait(20,seconds);
+  wait(25,seconds);
   lookForBlue1.stop();
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_blue_mid);
-  go_to_pos_unless_bump(-36,-24,chassis.get_absolute_heading());
-  go_to_pos(-36,-24,chassis.get_absolute_heading());
-  wait(0.1,seconds);
-  go_to_pos_unless_bump(36, -24, 180);
-  go_to_pos(36, -24, 180);
+  //go to set pos
+  go_to_pos_unless_bump(-36, 24, 0);
+  go_to_pos(-36, 24, 0);
   wait(0.1,sec);
   set_robot_dist_pos(52,9,9);
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
   //go to goal
-  cs.stop();
+  cs2.stop();
   intake_stop();
-  go_to_pos(19,-19,315);
-  drive_until_bump(315);
+  go_to_red_mid_goal_interaction_unloader_up();
   score_in_middle(100);
   wait(5,seconds);
 
@@ -163,20 +160,21 @@ void other_side_interaction_blue(){
   intake_stop();
   unloader_up();
   chassis.drive_distance(-20);
-  go_to_pos_unless_bump(-36, -24, 270);
-  go_to_pos(-36,-24,270);
   vex::task lookForBlue2 = vex::task(lookForBlueOnRedSide);
-  wait(20,seconds);
+  wait(25,seconds);
   lookForBlue2.stop();
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(-36,-24,chassis.get_absolute_heading());
-   go_to_pos(-36,-24,chassis.get_absolute_heading());
-  wait(0.1,seconds);
-  go_to_pos_unless_bump(36,-24,90);
-   go_to_pos(36,-24,90);
+  vex::task cs3 = vex::task(color_sort_blue_mid);
+  //go to set pos
+  go_to_pos_unless_bump(-36, 24, 0);
+  go_to_pos(-36, 24, 0);
   wait(0.1,sec);
-  set_robot_dist_pos(52,9,9);
+  set_robot_dist_pos(52,12,12);
   wait(0.1,sec);
+  //checkCoordinatesWithGPS();
+  //go to goal
+  cs3.stop();
+  intake_stop();
   go_to_red_mid_goal_interaction_unloader_up();
   score_in_middle(100);
 }
@@ -724,7 +722,12 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
         noBlockCounter++;
     }
       if(noBlockCounter >= 8){
-        go_to_pos(36,0);
+        if(chassis.get_X_position()>0){
+          go_to_pos(36,0);
+        }
+        else{
+          go_to_pos(-36,0);
+        }
       }
       //checkCoordinatesWithGPS();
       wait(0.1,sec);
