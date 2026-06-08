@@ -214,6 +214,7 @@ void go_to_red_mid_goal_interaction_unloader_up(){
 }
 
 void score_unloader_interaction_red(){
+  //same side red interaction
   color_sorter_piston_up();
   wait(1, seconds);
   intake_stop();
@@ -341,22 +342,27 @@ void go_to_pos_unless_bump(float x, float y, float h){
 }
 
 void score_unloader_interaction_blue(){
+  //same side blue interaction
   go_to_guard_goal_blue();
   wait(8,sec);
-  set_robot_dist_pos(45,7,7);
+  set_robot_dist_pos(45,10,10);
   unloader_up();
+  wait(5,seconds); //remove after testing
+  chassis.set_coordinates(31.5,48,chassis.get_absolute_heading());
   chassis.drive_distance(10);
+  chassis.turn_to_angle(90);
   wait(0.5,sec);
-  set_robot_dist_pos(40,10,10);
-  wait(0.1,sec);
+  set_robot_dist_pos(40,7,7);
+  wait(5,sec); //was 0.1 change back
 
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  go_to_pos_unless_bump(48,30,0);
-  wait(0.1,sec);
-  set_robot_dist_pos(50,6,6);
-  wait(0.1,sec);
+  //go_to_pos_unless_bump(48,30,0);
+  //wait(0.1,sec);
+  //set_robot_dist_pos(50,6,6);
+  //wait(0.1,sec);
+
   //go to loader pos
   go_to_pos(45, 49, 90);
   unload_from_loader_slow();
