@@ -143,10 +143,11 @@ void other_side_interaction_blue(){
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_blue_mid);
   //go to set pos
-  go_to_pos_unless_bump(-36, 24, 0);
+  //go_to_pos_unless_bump(-36, 24,chassis.get_absolute_heading());
+  go_to_pos(-36,0);
   go_to_pos(-36, 24, 0);
   wait(0.1,sec);
-  set_robot_dist_pos(52,9,9);
+  set_robot_dist_pos(52,12,12);
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
   //go to goal
@@ -166,7 +167,7 @@ void other_side_interaction_blue(){
   chassis.drive_stop(coast);
   vex::task cs3 = vex::task(color_sort_blue_mid);
   //go to set pos
-  go_to_pos_unless_bump(-36, 24, 0);
+  //go_to_pos_unless_bump(-36, 24, chassis.get_absolute_heading());
   go_to_pos(-36, 24, 0);
   wait(0.1,sec);
   set_robot_dist_pos(52,12,12);
@@ -180,15 +181,15 @@ void other_side_interaction_blue(){
 }
 
 void checkCoordinatesWithGPS() { 
-  if(chassis.get_X_position() > GPSSensor.xPosition() - 4 && chassis.get_X_position() < GPSSensor.xPosition() + 4){
+  if(chassis.get_X_position() > GPSSensor.xPosition() - 10 && chassis.get_X_position() < GPSSensor.xPosition() + 10){
     chassis.set_coordinates(GPSSensor.xPosition(), chassis.get_Y_position(), chassis.get_absolute_heading());
   }
-  if(chassis.get_Y_position() > GPSSensor.yPosition() - 4 && chassis.get_Y_position() < GPSSensor.yPosition() + 4){
+  if(chassis.get_Y_position() > GPSSensor.yPosition() - 10 && chassis.get_Y_position() < GPSSensor.yPosition() + 10){
     chassis.set_coordinates(chassis.get_X_position(), GPSSensor.yPosition(), chassis.get_absolute_heading());
   }
-  if(chassis.get_absolute_heading() > GPSSensor.heading() - 4 && chassis.get_absolute_heading() < GPSSensor.heading() + 4){
-    chassis.set_heading(GPSSensor.heading());
-  }
+  // if(chassis.get_absolute_heading() > GPSSensor.heading() - 10 && chassis.get_absolute_heading() < GPSSensor.heading() + 10){
+  //   chassis.set_heading(GPSSensor.heading());
+  // }
 }
 
 void go_to_blue_mid_goal_interaction_unloader_up(){
@@ -694,6 +695,7 @@ int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
 
 int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
+  
   while(true){
     vex::task cs = vex::task(color_sort_blue_high);
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
@@ -714,7 +716,7 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
       chassis.turn_to_point(blockX_inches, blockY_inches);
       bool bumped = false;
       
-      // FIXED: Changed logic operator from && to || (See bonus tip below)
+      // FIXED: Changed logic operator from && to ||
       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) ||
             (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
               chassis.drive_with_voltage(6,6);
@@ -724,9 +726,11 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
                 chassis.drive_distance(-6); // Back away safely
                 cs.stop();
                 intake_stop();
-                RollerFrontBottom.spin(reverse);
+                RollerFrontBottom.spin(reverse,100,percent);
                 wait(0.5,sec);
-                break; // FIXED: Stops chasing this block immediately
+                checkCoordinatesWithGPS();
+                wait(0.1, sec);
+                break; 
               }
               wait(20, msec);
       }
@@ -739,13 +743,16 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
           if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
             bumped = true;
             chassis.drive_distance(-6); // FIXED: Back off immediately if we hit a wall here
+            wait(0.1,sec);
+            checkCoordinatesWithGPS();
+            wait(0.1, sec);
             break; // FIXED: Exit the intake loop early
           }
           wait(20, msec);
         }
         // Only do your standard post-intake backoff if we didn't crash
         if(!bumped){
-          chassis.drive_distance(-12);
+          chassis.drive_distance(-6);
         }
       }
     }
@@ -762,10 +769,9 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
         }
     }
     wait(0.05,sec);
-    checkCoordinatesWithGPS();
-    wait(0.05, sec);
-    set_robot_dist_pos(60,4,4);
+    set_robot_dist_pos(60,6,6);
     wait(0.05,sec);
+    cs.stop();
   }
   return 0;
 }
