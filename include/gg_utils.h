@@ -29,6 +29,7 @@ void color_sorter_piston_down();
 void color_sorter_piston_up();
 void unload_from_loader();
 void unload_from_loader_with_mesh();
+void unload_from_first_loader_with_mesh();
 bool robot_in_range(float x, float y, float dist);
 void set_robot_dist_pos(float maxDist, float xRange, float yRange);
 
