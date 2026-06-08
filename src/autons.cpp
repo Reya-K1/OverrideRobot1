@@ -348,13 +348,13 @@ void score_unloader_interaction_blue(){
   wait(8,sec);
   set_robot_dist_pos(45,10,10);
   unloader_up();
-  wait(5,seconds); //remove after testing
-  chassis.set_coordinates(31.5,48,chassis.get_absolute_heading());
+  wait(0.1,seconds);
+  chassis.set_coordinates(31,48,chassis.get_absolute_heading()); //was 31.5
   chassis.drive_distance(10);
   chassis.turn_to_angle(90);
   wait(0.5,sec);
   set_robot_dist_pos(40,7,7);
-  wait(5,sec); //was 0.1 change back
+  wait(0.1,sec);
 
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
