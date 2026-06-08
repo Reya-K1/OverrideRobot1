@@ -284,6 +284,22 @@ void unload_from_loader_with_mesh() {
   unloader_up();
 }
 
+void unload_from_first_loader_with_mesh() {
+  unloader_down();
+  //drive into the loader 
+  chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
+  chassis.drive_with_voltage(8,8);
+  wait(0.3,seconds);
+  chassis.set_heading(90);
+  wait(0.4,seconds);
+  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
+  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
+  wait(0.7,seconds);
+  //move back from the loader
+  chassis.drive_distance(-10);
+  unloader_up();
+}
+
 bool robot_in_range(float x, float y, float dist){
   if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
     return true;
@@ -481,7 +497,7 @@ void go_to_BR_loader(){
 //if the absolute position is changed, these will change too
 void go_to_BR_high_goal(){
   odom_constants();
-  go_to_pos(MAP_HG_X_ABS-5, MAP_HG_Y_ABS-7, 270);
+  go_to_pos(MAP_HG_X_ABS-5, MAP_HG_Y_ABS-10, 270);
   chassis.drive_distance(2);
 }
 void go_to_BL_high_goal(){

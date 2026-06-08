@@ -162,7 +162,7 @@ void risky_step_1(){
   color_sorter_piston_down();
 
   intake_block_in();
-  unload_from_loader_with_mesh();
+  unload_from_first_loader_with_mesh();
   //colorsorts1.stop(); //color sort done
   intake_stop();
   //chassis.drive_distance(4);
@@ -265,8 +265,11 @@ void risky_step_2(){
   unloader_up();
   colorsorts2.stop();
   intake_stop();
-  chassis.drive_distance(4);
-  set_robot_dist_pos(30,6,6);
+  chassis.turn_to_angle(90);
+  wait(0.3,sec);
+  set_robot_dist_pos(30,12,6);
+  wait(0.1,sec);
+
   //finished unloading from  loader
   
   // ACTION: Go to BR high goal and score
