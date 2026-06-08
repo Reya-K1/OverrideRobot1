@@ -177,8 +177,8 @@ void score_in_middle_no_intake(float p = 100){
     colorSort1.stop();
     intake_stop();
     // ACTION: Go to high goal and score
-    RollerFrontTop.spin(reverse,80,percent);
-    RollerBackTop.spin(forward,60,percent);
+    RollerFrontTop.spin(reverse,100,percent);
+    RollerBackTop.spin(forward,70,percent);
     RollerFrontBottom.spin(reverse,50,percent);
     wait(0.4,seconds);
     RollerFrontBottom.stop();
@@ -230,7 +230,7 @@ void score_in_middle_no_intake(float p = 100){
 
     //unload from loader
     unloader_down(); //unloader down before knocking over 2-stack so the blocks don't get stuck under unloader
-    chassis.drive_distance(30.7,chassis.get_absolute_heading(),12,6);
+    chassis.drive_distance(31.7,chassis.get_absolute_heading(),12,6);
     
     // ACTION: Unload the blocks from the loader
     chassis.turn_to_angle(-90);
@@ -265,7 +265,7 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,80,percent);
+    RollerFrontBottom.spin(reverse,30,percent);
     wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
