@@ -144,6 +144,7 @@ void risky_step_1(){
   chassis.set_heading(startAngle);
   chassis.drive_distance(-25); //out of park
   chassis.turn_to_angle(startAngle);
+  wait(0.2,sec);
   chassis.set_coordinates(-41,0,chassis.get_absolute_heading());
   set_robot_dist_pos(75,3,3);
   chassis.drive_distance(5);
@@ -154,6 +155,7 @@ void risky_step_1(){
   chassis.drive_distance(45);
   // chassis.drive_distance(6,chassis.get_absolute_heading(), 6,6);
   // chassis.drive_distance(-6);
+  wait(0.2,sec);
   set_robot_dist_pos(60, 3, 3);
 
   // ACTION: Go to RR loader and unload
@@ -162,7 +164,7 @@ void risky_step_1(){
   color_sorter_piston_down();
 
   intake_block_in();
-  unload_from_first_loader_with_mesh();
+  unload_from_loader_with_mesh();
   //colorsorts1.stop(); //color sort done
   intake_stop();
   //chassis.drive_distance(4);
@@ -171,6 +173,7 @@ void risky_step_1(){
   // ACTION: Score in RR high goal
   score_in_high(30);
   //wait(10,seconds);
+  wait(0.2,sec);
   chassis.set_coordinates(-42,-48,chassis.get_absolute_heading());
   set_robot_dist_pos(50,6,6);
   chassis.drive_distance(-7);
@@ -200,6 +203,7 @@ void risky_step_1(){
   intake_stop();
   chassis.drive_distance(17); //knock blocks away
   chassis.drive_distance(-14); 
+  wait(0.2,sec);
   set_robot_dist_pos(50,4,4);
 
   // ACTION: Go to RL loader and unload
@@ -211,7 +215,7 @@ void risky_step_1(){
   //unload from RL loader
   intake_block_in();
   unload_from_loader_with_mesh(); //finished unloading from second loader
-  unloader_up();
+  unloader_down();
 
   //turn to face middle goal
   chassis.drive_distance(4);
@@ -255,7 +259,9 @@ void risky_step_2(){
 
   // ACTION: Go to BR loader and unload
   color_sorter_piston_down();
+  wait(0.3,sec);
   set_robot_dist_pos(52,7,7);
+  wait(0.1,sec);
   chassis.drive_distance(24);
   go_to_BR_loader();
   vex::task colorsorts2 = vex::task(color_sort_red_high);
@@ -267,12 +273,12 @@ void risky_step_2(){
   intake_stop();
   chassis.turn_to_angle(90);
   wait(0.3,sec);
-  set_robot_dist_pos(30,12,6);
+  set_robot_dist_pos(30,15,10);
   wait(0.1,sec);
 
   //finished unloading from  loader
   
-  // ACTION: Go to BR high goal and score
+  // ACTION: Go to BR high goal and  score
   chassis.drive_distance(-7);
   chassis.set_coordinates(48,48,90);
   go_to_BR_high_goal();

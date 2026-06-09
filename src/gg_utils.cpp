@@ -290,7 +290,7 @@ void unload_from_first_loader_with_mesh() {
   chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
   chassis.drive_with_voltage(8,8);
   wait(0.3,seconds);
-  chassis.set_heading(90);
+  chassis.set_heading(270);
   wait(0.4,seconds);
   chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
   chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
@@ -410,9 +410,17 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
     if(countX > 0 && sumX / countX > chassis.get_X_position()-xRange && sumX / countX < chassis.get_X_position()+xRange) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
+    else {
+      Controller.rumble("-");
+    }
+
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-yRange && sumY / countY < chassis.get_Y_position()+yRange) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
+    else {
+      Controller.rumble("-");
+    }
+
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
@@ -497,7 +505,7 @@ void go_to_BR_loader(){
 //if the absolute position is changed, these will change too
 void go_to_BR_high_goal(){
   odom_constants();
-  go_to_pos(MAP_HG_X_ABS-5, MAP_HG_Y_ABS-10, 270);
+  go_to_pos(MAP_HG_X_ABS-2, MAP_HG_Y_ABS-5, 270);
   chassis.drive_distance(2);
 }
 void go_to_BL_high_goal(){
