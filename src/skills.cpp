@@ -277,15 +277,17 @@ void risky_step_2(){
   colorsorts2.stop();
   intake_stop();
   chassis.turn_to_angle(90);
-  wait(0.3,sec);
-  set_robot_dist_pos(30,15,10);
+  wait(0.1,sec);
+  chassis.set_coordinates(48,48,chassis.get_absolute_heading());
+  wait(0.1,sec);
+  set_robot_dist_pos(30,10,10);
   wait(10,sec);
 
   //finished unloading from  loader
   
   // ACTION: Go to BR high goal and  score
   chassis.drive_distance(-7);
-  chassis.set_coordinates(48,48,90);
+  ///chassis.set_coordinates(48,48,90);
   go_to_BR_high_goal();
   score_in_high();
   wait(2,seconds);
