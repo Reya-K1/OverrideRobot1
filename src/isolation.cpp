@@ -122,7 +122,7 @@ int score_task_red(){
     chassis.drive_distance(9.2,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 600);
     chassis.drive_with_voltage(8,8);
     wait(0.2,seconds);
-    chassis.set_heading(-90);
+    //chassis.set_heading(-90);
     wait(0.2,seconds);
     // // chassis.drive_stop(hold);
     chassis.drive_distance(-2, chassis.get_absolute_heading(), 350);
@@ -197,7 +197,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_red);
-    wait(0.9,seconds);
+    wait(0.95,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
@@ -260,7 +260,7 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_blue);
-    wait(0.9,seconds);
+    wait(0.95,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
