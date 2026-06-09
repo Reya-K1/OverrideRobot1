@@ -465,8 +465,13 @@ void go_to_pos_fast(float x, float y) {
 //For go_to_object functions, go as if the robot is about to score / unload / etc. from these places
 void go_to_red_mid_goal(){
   odom_constants();
-  go_to_pos(-24,24,135);
-  chassis.drive_distance(11);
+  //go_to_pos(-24,24,135);
+  chassis.turn_to_point(-24,24);
+  wait(0.2,seconds);
+  chassis.drive_distance(hypot(-24-chassis.get_kalman_x_pos(),24-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(135);
+  wait(0.2,seconds);
+  chassis.drive_distance(12);
 }
 void go_to_red_low_goal(){
   odom_constants();
@@ -499,7 +504,7 @@ void go_to_RL_loader(){
 }
 void go_to_BR_loader(){
   odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS,90);
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
 }
 
 //if the absolute position is changed, these will change too
