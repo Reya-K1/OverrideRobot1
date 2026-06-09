@@ -35,7 +35,7 @@ void other_side_interaction_red(){
   wait(0.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 140 && chassis.get_absolute_heading() > 130){
+  if(chassis.get_absolute_heading() < 130 && chassis.get_absolute_heading() > 140){
     chassis.set_heading(135);
   }
   //if ended at the right place
@@ -45,6 +45,7 @@ void other_side_interaction_red(){
   else{
     go_to_red_mid_goal_interaction_unloader_up();
   }
+  
   vex::task cs = vex::task(color_sort_red_mid);
   wait(0.1,sec);
   chassis.drive_distance(-30);
@@ -62,24 +63,24 @@ void other_side_interaction_red(){
 
   //round 1 of block hunting
   vex::task lookForRed1 = vex::task(lookForRedOnBlueSide);
-  wait(20,seconds);
+  wait(25,seconds);
   lookForRed1.stop();
+  vex::task::stop(cs);
+
   chassis.drive_stop(coast);
-  vex::task cs2 = vex::task(color_sort_red_mid);
-  go_to_pos_unless_bump(36,24,chassis.get_absolute_heading());
-  go_to_pos(36,24,chassis.get_absolute_heading());
-  wait(0.1,seconds);
-  go_to_pos_unless_bump(-36, 24, 0);
-  go_to_pos(-36, 24, 0);
+  vex::task cs2 = vex::task(color_sort_red_high);
+  //go to set pos
+  //go_to_pos_unless_bump(-36, 24,chassis.get_absolute_heading());
+  go_to_pos(36,0);
+  go_to_pos(36, -24, 180);
   wait(0.1,sec);
-  set_robot_dist_pos(52,9,9);
+  set_robot_dist_pos(52,12,12);
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
   //go to goal
-  cs.stop();
+  cs2.stop();
   intake_stop();
-  go_to_pos(-19,19,135);
-  drive_until_bump(135);
+  go_to_blue_mid_goal_interaction_unloader_up();
   score_in_middle(100);
   wait(5,seconds);
 
@@ -87,21 +88,24 @@ void other_side_interaction_red(){
   intake_stop();
   unloader_up();
   chassis.drive_distance(-20);
-  go_to_pos_unless_bump(36, 24, 90);
-  go_to_pos(36, 24, 90);
   vex::task lookForRed2 = vex::task(lookForRedOnBlueSide);
-  wait(20,seconds);
+  wait(25,seconds);
   lookForRed2.stop();
+  vex::task::stop(cs);
+
   chassis.drive_stop(coast);
-  go_to_pos_unless_bump(36, 24,chassis.get_absolute_heading());
-   go_to_pos(36, 24,chassis.get_absolute_heading());
-  wait(0.1,seconds);
-  go_to_pos_unless_bump(-36,24,-90);
-   go_to_pos(-36,24,-90);
+  vex::task cs3 = vex::task(color_sort_red_high);
+  //go to set pos
+  //go_to_pos_unless_bump(-36, 24, chassis.get_absolute_heading());
+  go_to_pos(36, -24, 180);
   wait(0.1,sec);
-  set_robot_dist_pos(52,9,9);
+  set_robot_dist_pos(52,12,12);
   wait(0.1,sec);
-  go_to_red_mid_goal_interaction_unloader_up();
+  //checkCoordinatesWithGPS();
+  //go to goal
+  cs3.stop();
+  intake_stop();
+  go_to_blue_mid_goal_interaction_unloader_up();
   score_in_middle(100);
 }
 
@@ -191,9 +195,6 @@ void checkCoordinatesWithGPS() {
   if(chassis.get_Y_position() > GPSSensor.yPosition() - 10 && chassis.get_Y_position() < GPSSensor.yPosition() + 10){
     chassis.set_coordinates(chassis.get_X_position(), GPSSensor.yPosition(), chassis.get_absolute_heading());
   }
-  // if(chassis.get_absolute_heading() > GPSSensor.heading() - 10 && chassis.get_absolute_heading() < GPSSensor.heading() + 10){
-  //   chassis.set_heading(GPSSensor.heading());
-  // }
 }
 
 void go_to_blue_mid_goal_interaction_unloader_up(){
@@ -290,13 +291,13 @@ void score_unloader_interaction_red(){
   wait(1,sec);
   intake_stop();
   //scored from aisle in first mid goal
-  //vex::task cs = vex::task(color_sort_blue_hunt);
   
   vex::task hunt = vex::task (lookOnRedSide);
   wait(30,sec);
   hunt.stop();
+  //vex::task::stop(cs);
   chassis.drive_stop(coast);
-  checkCoordinatesWithGPS();
+  // checkCoordinatesWithGPS();
   go_to_pos(-48,30,0);
   wait(0.1,sec);
   set_robot_dist_pos(50,9,9);
@@ -308,7 +309,7 @@ void score_unloader_interaction_red(){
 }
 
 int lookForRedOnBlueSide() {
-  get_red_blocks(0,75,-75,75);
+  get_red_blocks(3,75,-75,75);
   return 0;
 }
 
@@ -324,7 +325,7 @@ int lookOnBlueSide() {
 
 
 int lookOnRedSide() {
-  get_red_blocks(-75,0,-75,75);
+  get_red_blocks(-75,-3,-75,75);
   return 0;
 }
 
@@ -623,162 +624,95 @@ void slow_turn(){
 
 int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
   int noBlockCounter = 0;
+  vex::task cs = vex::task(color_sort_red_high);
   while(true){
-    vex::task cs = vex::task(color_sort_red_high);
     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
-    wait(0.1,sec);
+    wait(0.1, sec);
+    
     DETECTION_OBJECT nearestBlock = findTarget(BallRed);
     Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
-    Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
+    
     float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
     blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
     float blockDist_inches = nearestBlock.depth * 39.3701;
     float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
     float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-    Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
-    Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
-    Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
     
     if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax) && nearestBlock.mapLocation.z < -0.15){
       chassis.turn_to_point(blockX_inches, blockY_inches);
       bool bumped = false;
       
-      // FIXED: Changed logic operator from && to || (See bonus tip below)
-      while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) ||
-            (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
-              chassis.drive_with_voltage(6,6);
-              wait(0.1,sec);
-              if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
-                bumped = true;
-                chassis.drive_distance(-6); // Back away safely
-                cs.stop();
-                intake_stop();
-                RollerFrontBottom.spin(reverse);
-                wait(0.5,sec);
-                break; // FIXED: Stops chasing this block immediately
-              }
-              wait(20, msec);
+      // Calculate initial straight line distance to target
+      float distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
+      
+      // FIXED: Drive based on absolute distance to prevent missing a coordinate box and driving forever
+      while(distanceToTarget > 1.5) { 
+        chassis.drive_with_voltage(6,6);
+        
+        // FIXED: Checked current with minimal delay to protect odometry instantly
+        wait(100, msec); 
+        if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
+          bumped = true;
+          chassis.drive_distance(-6); 
+          wait(0.5,seconds);
+          vex::task::suspend(cs);
+          intake_stop();
+          RollerFrontBottom.spin(reverse, 100, percent);
+          wait(1, sec);
+          vex::task::resume(cs);
+          checkCoordinatesWithGPS();
+          wait(0.1, sec);
+          break; 
+        }
+        
+        // Update distance calculations for the loop check
+        distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
       }
       
-      // Extra intake period if we didn't bump on the way there
-      if(bumped == false){
+      // Extra intake period if we made it to the block cleanly
+      if(!bumped){
         for(int i = 0; i < 20; i++){
           chassis.drive_with_voltage(6,6);
-          wait(0.1,sec);
+          wait(20, msec); // FIXED: Keep monitoring smooth and fast
           if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
             bumped = true;
-            chassis.drive_distance(-6); // FIXED: Back off immediately if we hit a wall here
-            break; // FIXED: Exit the intake loop early
+            chassis.drive_distance(-6); 
+            wait(0.5,seconds);
+            vex::task::suspend(cs);
+            intake_stop();
+            RollerFrontBottom.spin(reverse, 100, percent);
+            wait(1, sec);
+            vex::task::resume(cs);
+            checkCoordinatesWithGPS();
+            wait(0.1, sec);
+            break; 
           }
-          wait(20, msec);
         }
-        // Only do your standard post-intake backoff if we didn't crash
         if(!bumped){
-          chassis.drive_distance(-12);
+          chassis.drive_distance(-10);
         }
       }
+      noBlockCounter = 0; // Reset counter since we interacted with a block
     }
     else{
         noBlockCounter++;
     }
     
     if(noBlockCounter >= 8){
-        if(chassis.get_X_position()>0){
+        if(chassis.get_X_position() > 0){
           go_to_pos(36,0);
         }
         else{
           go_to_pos(-36,0);
         }
+        noBlockCounter = 0;
     }
-    wait(0.1,sec);
-    set_robot_dist_pos(60,4,4);
-    wait(0.3,sec);
+    wait(0.05, sec);
+    set_robot_dist_pos(60, 6, 6);
+    wait(0.05, sec);
   }
   return 0;
 }
-
-// int get_blue_blocks(int xMin, int xMax, int yMin, int yMax){
-//   int noBlockCounter = 0;
-  
-//   while(true){
-//     vex::task cs = vex::task(color_sort_blue_high);
-//     chassis.turn_to_angle(chassis.get_absolute_heading() + 45);
-//     wait(0.1,sec);
-//     DETECTION_OBJECT nearestBlock = findTarget(BallBlue);
-//     Brain.Screen.printAt(5, 20, "d: %.2f", nearestBlock.depth);
-//     Brain.Screen.printAt(5, 40, " previous d: %.2f", nearestBlock.depth);
-//     float blockAngleOffset = atan2(nearestBlock.mapLocation.x + 0.127, nearestBlock.mapLocation.y);
-//     blockAngleOffset = blockAngleOffset * (180.0 / M_PI);
-//     float blockDist_inches = nearestBlock.depth * 39.3701;
-//     float blockX_inches = chassis.get_X_position() + (blockDist_inches) * (sin((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-//     float blockY_inches = chassis.get_Y_position() + (blockDist_inches) * (cos((chassis.get_absolute_heading() + blockAngleOffset) * (M_PI / 180)));
-//     Brain.Screen.printAt(5, 60, "x: %.2f", blockX_inches);
-//     Brain.Screen.printAt(5, 80, "y: %.2f", blockY_inches);
-//     Brain.Screen.printAt(5, 100, "a: %.2f", blockAngleOffset);
-    
-//     if(isBlockReachable(blockX_inches, blockY_inches, xMin, xMax, yMin, yMax) && nearestBlock.mapLocation.z < -0.15){
-//       chassis.turn_to_point(blockX_inches, blockY_inches);
-//       bool bumped = false;
-      
-//       // FIXED: Changed logic operator from && to ||
-//       while((chassis.get_X_position() > blockX_inches+0.5 || chassis.get_X_position() < blockX_inches-0.5) ||
-//             (chassis.get_Y_position() > blockY_inches+0.5 || chassis.get_Y_position() < blockY_inches-0.5)){
-//               chassis.drive_with_voltage(6,6);
-//               wait(0.1,sec);
-//               if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
-//                 bumped = true;
-//                 chassis.drive_distance(-6); // Back away safely
-//                 cs.stop();
-//                 intake_stop();
-//                 RollerFrontBottom.spin(reverse,100,percent);
-//                 wait(0.5,sec);
-//                 checkCoordinatesWithGPS();
-//                 wait(0.1, sec);
-//                 break; 
-//               }
-//               wait(20, msec);
-//       }
-      
-//       // Extra intake period if we didn't bump on the way there
-//       if(bumped == false){
-//         for(int i = 0; i < 20; i++){
-//           chassis.drive_with_voltage(6,6);
-//           wait(0.1,sec);
-//           if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
-//             bumped = true;
-//             chassis.drive_distance(-6); // FIXED: Back off immediately if we hit a wall here
-//             wait(0.1,sec);
-//             checkCoordinatesWithGPS();
-//             wait(0.1, sec);
-//             break; // FIXED: Exit the intake loop early
-//           }
-//           wait(20, msec);
-//         }
-//         // Only do your standard post-intake backoff if we didn't crash
-//         if(!bumped){
-//           chassis.drive_distance(-6);
-//         }
-//       }
-//     }
-//     else{
-//         noBlockCounter++;
-//     }
-    
-//     if(noBlockCounter >= 8){
-//         if(chassis.get_X_position()>0){
-//           go_to_pos(36,0);
-//         }
-//         else{
-//           go_to_pos(-36,0);
-//         }
-//     }
-//     wait(0.05,sec);
-//     set_robot_dist_pos(60,6,6);
-//     wait(0.05,sec);
-//     cs.stop();
-//   }
-//   return 0;
-// }
 
 int get_blue_blocks(int xMin, int xMax, int yMin, int yMax) {
   int noBlockCounter = 0;
