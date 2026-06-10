@@ -75,11 +75,12 @@ int mid_score_task_awp(){
 int score_task_blue(){
   vex::task cs = vex::task(color_sort_blue_mid);
   color_sorter_piston_up();
-  wait(1.3,seconds);
+  wait(1.1,seconds);
+  color_sorter_piston_down();
+  wait(0.2,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
-  color_sorter_piston_down();
   wait(0.2,seconds);
   return(0);
 }
@@ -87,11 +88,12 @@ int score_task_blue(){
 int score_task_red(){
   vex::task cs = vex::task(color_sort_red_mid);
   color_sorter_piston_up();
-  wait(1.3,seconds);
+  wait(1.1,seconds);
+  color_sorter_piston_down();
+  wait(0.2,seconds);
   cs.stop();
   intake_stop();
   score_in_high(100);
-  color_sorter_piston_down();
   wait(0.2,seconds);
   return(0);
 }
@@ -197,13 +199,13 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_red);
-    wait(0.95,seconds);
+    wait(1.05,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,30,percent);
-    wait(0.2,seconds);
+    //wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.05,seconds);
@@ -260,13 +262,13 @@ void score_in_middle_no_intake(float p = 100){
     s.stop();
     intake_stop();
     vex::task score = vex::task(score_in_high_blue);
-    wait(0.95,seconds);
+    wait(1.05,seconds);
     score.stop();
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
     RollerFrontBottom.spin(reverse,50,percent);
-    wait(0.2,seconds);
+    //wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
     wait(0.05,seconds);
