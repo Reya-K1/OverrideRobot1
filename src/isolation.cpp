@@ -63,11 +63,11 @@ void go_to_mid_goal_awp(){
 int mid_score_task_awp(){
   wait(0.2,seconds);
   intake_stop();
-  unloader_down();
   //bring blocks down
   RollerBackTop.spin(forward,100,percent);
-  RollerFrontBottom.spin(reverse,50,percent);
+  RollerFrontBottom.spin(reverse,60,percent);
   wait(0.2,seconds);
+  unloader_down();
   score_in_middle(20);
   wait(1.3,seconds);
   score_in_middle(100);
