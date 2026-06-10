@@ -36,6 +36,8 @@ void go_to_red_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction();
 void go_to_blue_mid_goal_interaction_unloader_up();
 void go_to_red_mid_goal_interaction_unloader_up();
+void go_to_blue_low_goal_interaction();
+void go_to_red_low_goal_interaction();
 void checkCoordinatesWithGPS();
 void go_to_pos_unless_bump(float x, float y, float h);
 

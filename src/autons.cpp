@@ -200,11 +200,22 @@ void checkCoordinatesWithGPS() {
 void go_to_blue_mid_goal_interaction_unloader_up(){
   vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
-  chassis.turn_to_point(24,-24,315);
-  go_to_pos_unless_bump(26,-26,315);
+  //chassis.turn_to_point(24,-24,315);
+  //go_to_pos_unless_bump(26,-26,315);
   go_to_pos(19,-19,315);
   cs.stop();
   drive_until_bump(315);
+  chassis.drive_stop(hold);
+}
+
+void go_to_blue_low_goal_interaction(){
+  vex::task cs = vex::task(color_sort_blue_high);
+  odom_constants();
+  //chassis.turn_to_point(24,-24,315);
+  //go_to_pos_unless_bump(26,-26,315);
+  go_to_pos(15,15,225);
+  cs.stop();
+  chassis.drive_distance(6);
   chassis.drive_stop(hold);
 }
 
@@ -364,10 +375,6 @@ void score_unloader_interaction_blue(){
   //go to loader
   vex::task colorSort3 = vex::task(color_sort_blue_high);
   vex::task unloader_down_task = vex::task(wait_unloader_down);
-  //go_to_pos_unless_bump(48,30,0);
-  //wait(0.1,sec);
-  //set_robot_dist_pos(50,6,6);
-  //wait(0.1,sec);
 
   //go to loader pos
   go_to_pos(45, 49, 90);
@@ -375,35 +382,36 @@ void score_unloader_interaction_blue(){
   unloader_down_task.stop();
   wait(0.1,seconds);
   chassis.turn_to_angle(90);
+  wait(0.3,sec);
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
+  wait(0.1,seconds);
   set_robot_dist_pos(30,4,4);
   wait(0.1,seconds);
   unloader_up();
   colorSort3.stop();
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_blue_low_goal_interaction();
   intake_stop();
-  score_in_middle(100);
+  score_in_low(100);
   wait(7,sec);
   unloader_up();
   chassis.drive_distance(-20);
-  RollerFrontBottom.spin(reverse);
-  wait(1,sec);
   intake_stop();
 
   //scored from loader in first mid goal
   vex::task hunt = vex::task (lookOnBlueSide);
-  wait(32,sec);
+  wait(34,sec);
   hunt.stop();
   //intake_stop();
   chassis.drive_stop(coast);
   checkCoordinatesWithGPS();
   go_to_pos(48,-30,180);
   wait(0.5,sec);
-  set_robot_dist_pos(50,12,12);
+  set_robot_dist_pos(50,15,15);
   wait(0.1,sec);
-  wait(10,seconds);
-  go_to_blue_mid_goal_interaction();
+  //wait(10,seconds);
+  go_to_blue_mid_goal_interaction_unloader_up();
   //cs.stop();
+  wait(0.1,sec);
   vex::task::stopAll();
   intake_stop();
   wait(1,sec);
@@ -742,7 +750,7 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax) {
       float distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
       
       // FIXED: Drive based on absolute distance to prevent missing a coordinate box and driving forever
-      while(distanceToTarget > 1.5) { 
+      while(distanceToTarget > 1.8) { 
         chassis.drive_with_voltage(6,6);
         
         // FIXED: Checked current with minimal delay to protect odometry instantly
