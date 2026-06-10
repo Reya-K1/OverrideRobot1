@@ -198,12 +198,12 @@ void checkCoordinatesWithGPS() {
 }
 
 void go_to_blue_mid_goal_interaction_unloader_up(){
-  vex::task cs = vex::task(color_sort_blue_high);
+  //vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
   //chassis.turn_to_point(24,-24,315);
   //go_to_pos_unless_bump(26,-26,315);
-  go_to_pos(19,-19,315);
-  cs.stop();
+  go_to_pos(16,-16);
+  //cs.stop();
   drive_until_bump(315);
   chassis.drive_stop(hold);
 }
@@ -392,7 +392,9 @@ void score_unloader_interaction_blue(){
   go_to_blue_low_goal_interaction();
   intake_stop();
   score_in_low(100);
-  wait(7,sec);
+  wait(4,sec);
+  score_in_middle(100);
+  wait(3,sec);
   unloader_up();
   chassis.drive_distance(-20);
   intake_stop();
@@ -406,12 +408,15 @@ void score_unloader_interaction_blue(){
   checkCoordinatesWithGPS();
   go_to_pos(48,-30,180);
   wait(0.5,sec);
-  set_robot_dist_pos(50,15,15);
+  set_robot_dist_pos(45,15,15);
   wait(0.1,sec);
   //wait(10,seconds);
   go_to_blue_mid_goal_interaction_unloader_up();
   //cs.stop();
   wait(0.1,sec);
+  intake_stop();
+  wait(1,sec);
+  score_in_middle(100);
   vex::task::stopAll();
   intake_stop();
   wait(1,sec);
