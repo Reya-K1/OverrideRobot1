@@ -30,6 +30,7 @@ void only_guard_goal_red();
 void unload_guard_goal_red();
 void unload_guard_goal_red();
 void go_to_guard_goal_blue();
+void go_to_guard_goal_red();
 
 void unload_from_loader_slow();
 void go_to_red_mid_goal_interaction();
