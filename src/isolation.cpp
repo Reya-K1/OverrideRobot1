@@ -8,7 +8,7 @@ void go_to_pos_timeout(float x, float y){
 
 void go_to_RL_high_goal_iso(){
   
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.7,get_MAP_HG_Y_ABS() + 1);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.9,get_MAP_HG_Y_ABS() + 1);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }

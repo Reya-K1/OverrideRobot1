@@ -94,7 +94,7 @@ void other_side_interaction_red(){
   vex::task::stop(cs);
 
   chassis.drive_stop(coast);
-  vex::task cs3 = vex::task(color_sort_red_high);
+  //vex::task cs3 = vex::task(color_sort_red_high);
   //go to set pos
   //go_to_pos_unless_bump(-36, 24, chassis.get_absolute_heading());
   go_to_pos(36, -24, 180);
@@ -103,7 +103,7 @@ void other_side_interaction_red(){
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
   //go to goal
-  cs3.stop();
+  //cs3.stop();
   intake_stop();
   go_to_blue_mid_goal_interaction_unloader_up();
   score_in_middle(100);
@@ -173,7 +173,7 @@ void other_side_interaction_blue(){
   vex::task::stop(cs);
 
   chassis.drive_stop(coast);
-  vex::task cs3 = vex::task(color_sort_blue_high);
+  //vex::task cs3 = vex::task(color_sort_blue_high);
   //go to set pos
   //go_to_pos_unless_bump(-36, 24, chassis.get_absolute_heading());
   go_to_pos(-36, 24, 0);
@@ -182,7 +182,7 @@ void other_side_interaction_blue(){
   wait(0.1,sec);
   //checkCoordinatesWithGPS();
   //go to goal
-  cs3.stop();
+  //cs3.stop();
   intake_stop();
   go_to_red_mid_goal_interaction_unloader_up();
   score_in_middle(100);
@@ -392,18 +392,21 @@ void score_unloader_interaction_blue(){
 
   //scored from loader in first mid goal
   vex::task hunt = vex::task (lookOnBlueSide);
-  wait(35,sec);
+  wait(32,sec);
   hunt.stop();
-  intake_stop();
+  //intake_stop();
   chassis.drive_stop(coast);
   checkCoordinatesWithGPS();
   go_to_pos(48,-30,180);
-  wait(0.1,sec);
+  wait(0.5,sec);
   set_robot_dist_pos(50,12,12);
   wait(0.1,sec);
+  wait(10,seconds);
   go_to_blue_mid_goal_interaction();
   //cs.stop();
+  vex::task::stopAll();
   intake_stop();
+  wait(1,sec);
   score_in_middle(100);
 }
 
@@ -572,12 +575,13 @@ void go_to_red_mid_goal_interaction(){
 }
 
 void go_to_blue_mid_goal_interaction(){
-  vex::task cs = vex::task(color_sort_blue_high);
+  //vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
-  chassis.turn_to_point(24,-24,315);
+  //chassis.turn_to_point(20,-20,315);
   unloader_down();
-  go_to_pos(24,-24,315);
-  cs.stop();
+  wait(0.5,seconds);
+  go_to_pos(20,-20,315);
+  //cs.stop();
   intake_stop();
   drive_until_bump(315);
   chassis.drive_stop(hold);
