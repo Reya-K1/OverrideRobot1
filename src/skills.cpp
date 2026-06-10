@@ -187,8 +187,8 @@ void risky_step_1(){
   wait(1.5,seconds);
   intake_stop();
   RollerFrontTop.spin(reverse,100,percent);
-  RollerFrontBottom.spin(reverse,100,percent);
-  RollerBackTop.spin(reverse,100,percent);
+  RollerFrontBottom.spin(reverse,50,percent);
+  RollerBackTop.spin(forward,100,percent);
   
   wait(0.4,seconds);
   chassis.drive_distance(-15); //make this the same distance as go_to_RR_high_goal(); in opposite direction
@@ -228,7 +228,7 @@ void risky_step_1(){
   chassis.set_coordinates(-52,48,chassis.get_absolute_heading());
   wait(0.1,sec);
   set_robot_dist_pos(30,4,4);
-  //wait(10,sec);
+  //wait(10,sec); //CHECKING SETTING POSITION
   color_sorter_piston_up(); //color sort done
   colorsorts2.stop();
 }
@@ -281,7 +281,7 @@ void risky_step_2(){
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
   wait(0.1,sec);
   set_robot_dist_pos(30,10,10);
-  wait(10,sec);
+  //wait(10,sec);
 
   //finished unloading from  loader
   
@@ -289,6 +289,7 @@ void risky_step_2(){
   chassis.drive_distance(-7);
   ///chassis.set_coordinates(48,48,90);
   go_to_BR_high_goal();
+  chassis.drive_distance(10);
   score_in_high();
   wait(2,seconds);
   intake_stop();

@@ -466,9 +466,9 @@ void go_to_pos_fast(float x, float y) {
 void go_to_red_mid_goal(){
   odom_constants();
   //go_to_pos(-24,24,135);
-  chassis.turn_to_point(-24,24);
+  chassis.turn_to_point(-25,23); //supposed to be -24,24
   wait(0.2,seconds);
-  chassis.drive_distance(hypot(-24-chassis.get_kalman_x_pos(),24-chassis.get_kalman_y_pos()));
+  chassis.drive_distance(hypot(-25-chassis.get_kalman_x_pos(),23-chassis.get_kalman_y_pos())); //supposed to be -24,24
   chassis.turn_to_angle(135);
   wait(0.2,seconds);
   chassis.drive_distance(12);
@@ -510,7 +510,7 @@ void go_to_BR_loader(){
 //if the absolute position is changed, these will change too
 void go_to_BR_high_goal(){
   odom_constants();
-  go_to_pos(MAP_HG_X_ABS-2, MAP_HG_Y_ABS-5, 270);
+  go_to_pos(MAP_HG_X_ABS, MAP_HG_Y_ABS-4, 270);
   chassis.drive_distance(2);
 }
 void go_to_BL_high_goal(){
