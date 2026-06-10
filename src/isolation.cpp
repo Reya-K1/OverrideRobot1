@@ -206,7 +206,7 @@ void score_in_middle_no_intake(float p = 100){
     intake_stop();
     RollerFrontTop.spin(reverse,100,percent);
     RollerBackTop.spin(forward,100,percent);
-    RollerFrontBottom.spin(reverse,30,percent);
+    RollerFrontBottom.spin(reverse,50,percent);
     //wait(0.2,seconds);
     // ACTION: Go to middle goal
     chassis.drive_distance(-16.5, chassis.get_absolute_heading(),12,6);
