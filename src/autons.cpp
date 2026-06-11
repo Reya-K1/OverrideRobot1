@@ -586,7 +586,7 @@ void go_to_blue_mid_goal_interaction(){
   //go_to_pos_unless_bump(26,-26,315);
   chassis.turn_to_angle(315);
   unloader_down();
-  go_to_pos(19,-22,315);
+  go_to_pos(17,-22,315);
   //cs.stop();
   drive_until_bump(315);
   chassis.drive_stop(hold);
