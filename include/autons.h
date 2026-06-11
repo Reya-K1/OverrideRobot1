@@ -45,3 +45,6 @@ void go_to_pos_unless_bump(float x, float y, float h);
 int get_blue_blocks(int xMin, int xMax, int yMin, int yMax);
 int get_red_blocks(int xMin, int xMax, int yMin, int yMax);
 bool isBlockReachable(float bx, float by, int minX, int maxX, int minY, int maxY);
+
+void score_low_goal_interaction_red();
+void score_low_goal_interaction_blue();
