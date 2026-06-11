@@ -92,9 +92,7 @@ void other_side_interaction_red(){
   lookForRed2.stop();
 
   chassis.drive_stop(coast);
-  //vex::task cs3 = vex::task(color_sort_red_high);
   //go to set pos
-  //go_to_pos_unless_bump(-36, 24, chassis.get_absolute_heading());
   go_to_pos(36, -24, 180);
   wait(0.1,sec);
   set_robot_dist_pos(52,12,12);
@@ -669,11 +667,10 @@ int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
       // Calculate initial straight line distance to target
       float distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
       
-      // FIXED: Drive based on absolute distance to prevent missing a coordinate box and driving forever
+      // Drive based on absolute distance to prevent missing a coordinate box and driving forever
       while(distanceToTarget > 1.8) { 
         chassis.drive_with_voltage(6,6);
         
-        // FIXED: Checked current with minimal delay to protect odometry instantly
         wait(100, msec); 
         if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
           bumped = true;
@@ -761,11 +758,10 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax) {
       // Calculate initial straight line distance to target
       float distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
       
-      // FIXED: Drive based on absolute distance to prevent missing a coordinate box and driving forever
+      // Drive based on absolute distance to prevent missing a coordinate box and driving forever
       while(distanceToTarget > 1.8) { 
         chassis.drive_with_voltage(6,6);
         
-        // FIXED: Checked current with minimal delay to protect odometry instantly
         wait(100, msec); 
         if(LeftFront.current(amp) >= 2.35 || RightFront.current(amp) >= 2.35){
           bumped = true;

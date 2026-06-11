@@ -321,26 +321,22 @@ void unload_from_loader(bool c) {
 
 /**
  * Sets the odometry position based on distance sensors.
- * This function assumes that the odometry position is already fairly accurate (within your range), 
+ * This function assumes that the odometry position is already fairly accurate (within range), 
  * and that the robot is < your set max distance away from 2 walls with no obstacles in between.
  * @param maxDist = the maximum distance you are allowing the sensors to detect
- * @param xRange = how much error you are willing to accept from initial odometry position on the x-axis
- * @param YRange = how much error you are willing to accept from initial odometry position on the y-axis
+ * @param xRange = how much error you are willing to accept from odom on the x-axis
+ * @param YRange = how much error you are willing to accept from odom on the y-axis
  */
 void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
-    // --- CONSTANTS ---
-    const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = maxDist;        // Ignore readings beyond this (inches)
+    const double FIELD_RADIUS = 72.0;    // Distance from center to any wall 
+    const double MAX_DIST = maxDist;        // Ignore readings beyond this 
     
-    // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
     int countX = 0, countY = 0;
 
-    // 1. Get Robot Heading
+    //Get Robot Heading
     double robotHeading = chassis.get_absolute_heading(); // 0-360 degrees
 
-    // 2. Define Sensors in a structure to loop through them easily
-    // {Raw Distance, Relative Angle (deg), Distance from Center to Sensor}
     struct Sensor {
         double rawDist;
         double mountAngle;
@@ -353,49 +349,47 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
         {RightDistance.objectDistance(inches),  90.0, RIGHT_SENSOR_OFFSET}  // Right points +90 relative to front
     };
     
-    // 3. Process Each Sensor
+    //Process Each Sensor
     int cardinal;
     for (Sensor s : sensors) {
         // Skip invalid readings
         if (s.rawDist <= 0 || s.rawDist > MAX_DIST) continue;
 
-        // A. Calculate Global Angle of this specific sensor
         double globalAngle = normalizeAngle(robotHeading + s.mountAngle);
 
-        // B. Find which cardinal direction (0, 90, 180, 270) this sensor is closest to
-        // 0=North, 90=East, 180=South, 270=West
+        //Find which direction (0, 90, 180, 270) this sensor is closest to
         cardinal = (int)(round(globalAngle / 90.0) * 90) % 360;
 
-        // C. Calculate Tilt (Error) for accurate distance
-        // The difference between the actual angle and the perfect wall angle
+        //Calculate error for accurate distance
+        //The difference between the actual angle and the perfect wall angle
         double tiltDeg = globalAngle - cardinal; 
         double tiltRad = toRadians(tiltDeg);
 
-        // D. Calculate Perpendicular Distance to the wall
+        //Calculate perpendicular dist to the wall
         double perpDist = s.rawDist * cos(tiltRad);
         double totalDistFromCenter = perpDist + s.offsetDist;
 
-        // E. Update X or Y based on which wall we are hitting
+        //Update X or Y based on which wall we are hitting
         switch (cardinal) {
-            case 0: // Facing NORTH Wall (+Y)
-                // We are below the wall, so subtract distance from wall's Y
+            case 0: // Facing 0 deg wall
+                // We are below the wall
                 sumY += (FIELD_RADIUS - totalDistFromCenter);
                 countY++;
                 break;
 
-            case 90: // Facing EAST Wall (+X)
+            case 90: // Facing 90 deg wall
                 // We are to the left of the wall
                 sumX += (FIELD_RADIUS - totalDistFromCenter);
                 countX++;
                 break;
 
-            case 180: // Facing SOUTH Wall (-Y)
-                // We are above the wall, so add distance to wall's Y
+            case 180: // Facing 180 deg wall
+                // We are above the wall
                 sumY += (-FIELD_RADIUS + totalDistFromCenter);
                 countY++;
                 break;
 
-            case 270: // Facing WEST Wall (-X)
+            case 270: // Facing 270 deg wall
                 // We are to the right of the wall
                 sumX += (-FIELD_RADIUS + totalDistFromCenter);
                 countX++;
@@ -403,10 +397,7 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
         }
     }
 
-    // 4. Apply Updates
     // Only update if we got valid readings for that axis
-    //if (countX > 0) chassis.odom.X_position = sumX / countX;
-    //if (countY > 0) chassis.odom.Y_position = sumY / countY;
     if(countX > 0 && sumX / countX > chassis.get_X_position()-xRange && sumX / countX < chassis.get_X_position()+xRange) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
