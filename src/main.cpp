@@ -54,7 +54,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  unload_guard_goal_red();
+  other_side_interaction_red();
 }
 
 void autonomous(void) {
@@ -66,7 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  unload_guard_goal_red();
+  other_side_interaction_red();
 }
 
 /*----------------------------------------------------------------------------*/

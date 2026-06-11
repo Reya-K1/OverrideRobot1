@@ -35,9 +35,9 @@ void other_side_interaction_red(){
   wait(0.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 130 && chassis.get_absolute_heading() > 140){
-    chassis.set_heading(135);
-  }
+  // if(chassis.get_absolute_heading() < 130 && chassis.get_absolute_heading() > 140){
+  //   chassis.set_heading(135);
+  // }
   //if ended at the right place
   if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
     chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
@@ -65,7 +65,6 @@ void other_side_interaction_red(){
   vex::task lookForRed1 = vex::task(lookForRedOnBlueSide);
   wait(25,seconds);
   lookForRed1.stop();
-  vex::task::stop(cs);
 
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_red_high);
@@ -91,7 +90,6 @@ void other_side_interaction_red(){
   vex::task lookForRed2 = vex::task(lookForRedOnBlueSide);
   wait(25,seconds);
   lookForRed2.stop();
-  vex::task::stop(cs);
 
   chassis.drive_stop(coast);
   //vex::task cs3 = vex::task(color_sort_red_high);
@@ -114,9 +112,9 @@ void other_side_interaction_blue(){
   wait(0.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 310 && chassis.get_absolute_heading() > 320){
-    chassis.set_heading(315);
-  }
+  // if(chassis.get_absolute_heading() < 310 && chassis.get_absolute_heading() > 320){
+  //   chassis.set_heading(315);
+  // }
   //if ended at the right place
   if(chassis.get_Y_position() > -22 && chassis.get_Y_position() < -10 && chassis.get_X_position() > 10 && chassis.get_X_position() < 22){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
@@ -144,7 +142,7 @@ void other_side_interaction_blue(){
   vex::task lookForBlue1 = vex::task(lookForBlueOnRedSide);
   wait(25,seconds);
   lookForBlue1.stop();
-  vex::task::stop(cs);
+  //vex::task::stop(cs);
 
   chassis.drive_stop(coast);
   vex::task cs2 = vex::task(color_sort_blue_high);
@@ -170,7 +168,7 @@ void other_side_interaction_blue(){
   vex::task lookForBlue2 = vex::task(lookForBlueOnRedSide);
   wait(25,seconds);
   lookForBlue2.stop();
-  vex::task::stop(cs);
+  //vex::task::stop(cs);
 
   chassis.drive_stop(coast);
   //vex::task cs3 = vex::task(color_sort_blue_high);
