@@ -373,8 +373,9 @@ void score_unloader_interaction_blue(){
   wait(0.3,sec);
   chassis.set_coordinates(48,48,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  set_robot_dist_pos(30,4,4);
+  set_robot_dist_pos(30,6,6);
   wait(0.1,seconds);
+  wait(10,seconds);
   unloader_up();
   colorSort3.stop();
   go_to_blue_low_goal_interaction();
@@ -438,7 +439,7 @@ void go_to_guard_goal_red(){
   wait(0.1,sec);
   go_to_pos(-46, -48, -90);
   //wait(0.5,seconds);
-  chassis.drive_distance(-14.5);
+  chassis.drive_distance(-15.5);
   chassis.drive_stop(hold);
 }
 
@@ -447,7 +448,7 @@ void go_to_guard_goal_blue(){
   wait(2.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 320 && chassis.get_absolute_heading() > 310){
+  if(chassis.get_absolute_heading() < 322 && chassis.get_absolute_heading() > 308){
     chassis.set_heading(315);
   }
   //if ended at the right place
@@ -469,7 +470,7 @@ void go_to_guard_goal_blue(){
   wait(0.1,sec);
   go_to_pos(46, 48, 90);
   //wait(0.5,seconds);
-  chassis.drive_distance(-14.5);
+  chassis.drive_distance(-15.5);
   chassis.drive_stop(hold);
 }
 
@@ -831,7 +832,7 @@ bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, 
       && blockY > noGoZones[i][2]
       && blockY < noGoZones[i][3]){
       Brain.Screen.printAt(5,80,"Unreachable, zone: %.2f", i);
-      Controller.rumble("-");
+      //Controller.rumble("-");
       return false;
       }
     }
