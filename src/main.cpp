@@ -54,11 +54,11 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  score_unloader_interaction_blue();
+  unload_guard_goal_blue();
 }
 
 void autonomous(void) {
-   firstAutoFlag++;
+  firstAutoFlag++;
   if(firstAutoFlag == 1)
     auto_Isolation();
   else 
@@ -66,7 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  score_unloader_interaction_blue();
+  unload_guard_goal_blue();
 }
 
 /*----------------------------------------------------------------------------*/

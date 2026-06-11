@@ -33,8 +33,8 @@ void go_to_guard_goal_blue();
 void go_to_guard_goal_red();
 
 void unload_from_loader_slow();
-void go_to_red_mid_goal_interaction();
-void go_to_blue_mid_goal_interaction();
+void go_to_red_mid_goal_interaction_offset();
+void go_to_blue_mid_goal_interaction_offset();
 void go_to_blue_mid_goal_interaction_unloader_up();
 void go_to_red_mid_goal_interaction_unloader_up();
 void go_to_blue_low_goal_interaction();

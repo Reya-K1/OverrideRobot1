@@ -198,15 +198,20 @@ void checkCoordinatesWithGPS() {
 }
 
 void go_to_blue_mid_goal_interaction_unloader_up(){
-  //vex::task cs = vex::task(color_sort_blue_high);
+  vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
-  //chassis.turn_to_point(24,-24,315);
-  //go_to_pos_unless_bump(26,-26,315);
-  // chassis.turn_to_angle(315);
-  // unloader_down();
-  go_to_pos(16,-22,315);
-  //cs.stop();
+  go_to_pos(19,-19,315);
+  cs.stop();
   drive_until_bump(315);
+  chassis.drive_stop(hold);
+}
+
+void go_to_red_mid_goal_interaction_unloader_up(){
+  vex::task cs = vex::task(color_sort_red_high);
+  odom_constants();
+  go_to_pos(-19,19,135);
+  cs.stop();
+  drive_until_bump(135);
   chassis.drive_stop(hold);
 }
 
@@ -217,7 +222,7 @@ void go_to_blue_low_goal_interaction(){
   //go_to_pos_unless_bump(26,-26,315);
   go_to_pos(15,15,225);
   cs.stop();
-  chassis.drive_distance(6.2);
+  chassis.drive_distance(7);
   chassis.drive_stop(hold);
 }
 
@@ -226,26 +231,14 @@ void go_to_red_low_goal_interaction(){
   odom_constants();
   //chassis.turn_to_point(24,-24,315);
   //go_to_pos_unless_bump(26,-26,315);
-  go_to_pos(-15,-15,225);
+  go_to_pos(-15,-15,45);
   cs.stop();
-  chassis.drive_distance(6);
-  chassis.drive_stop(hold);
-
-}
-
-void go_to_red_mid_goal_interaction_unloader_up(){
-  vex::task cs = vex::task(color_sort_red_high);
-  odom_constants();
-  chassis.turn_to_point(-24,24,135);
-  go_to_pos_unless_bump(-26,26,135);
-  go_to_pos(-19,19,135);
-  cs.stop();
-  drive_until_bump(135);
+  chassis.drive_distance(7);
   chassis.drive_stop(hold);
 }
 
 void score_unloader_interaction_red(){
-  //same side blue interaction
+  //same side red interaction
   go_to_guard_goal_red();
   wait(8,sec);
   set_robot_dist_pos(45,10,10);
@@ -253,7 +246,7 @@ void score_unloader_interaction_red(){
   wait(0.1,seconds);
   chassis.set_coordinates(-31,-48,chassis.get_absolute_heading()); //was 31.5
   chassis.drive_distance(10);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   wait(0.5,sec);
   set_robot_dist_pos(40,7,7);
   wait(0.1,sec);
@@ -263,16 +256,17 @@ void score_unloader_interaction_red(){
   vex::task unloader_down_task = vex::task(wait_unloader_down);
 
   //go to loader pos
-  go_to_pos(-45, -49, 90);
+  go_to_pos(-45, -49, -90);
   unload_from_loader_slow();
   unloader_down_task.stop();
   wait(0.1,seconds);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   wait(0.3,sec);
   chassis.set_coordinates(-48,-48,chassis.get_absolute_heading());
   wait(0.1,seconds);
-  set_robot_dist_pos(30,4,4);
+  set_robot_dist_pos(30,6,6);
   wait(0.1,seconds);
+  //wait(10,seconds);
   unloader_up();
   colorSort3.stop();
   go_to_red_low_goal_interaction();
@@ -280,24 +274,26 @@ void score_unloader_interaction_red(){
   score_in_low(100);
   wait(4,sec);
   score_in_middle(100);
+  chassis.drive_distance(-1);
   wait(3,sec);
   unloader_up();
   chassis.drive_distance(-20);
   intake_stop();
+  go_to_pos(-36,0);
 
   //scored from loader in first mid goal
   vex::task hunt = vex::task (lookOnRedSide);
-  wait(34,sec);
+  wait(40,sec);
   hunt.stop();
   //intake_stop();
   chassis.drive_stop(coast);
   checkCoordinatesWithGPS();
-  go_to_pos(-48,30,180);
+  go_to_pos(-48,30,0);
   wait(0.5,sec);
   set_robot_dist_pos(45,15,15);
   wait(0.1,sec);
   //wait(10,seconds);
-  go_to_red_mid_goal_interaction_unloader_up();
+  go_to_red_mid_goal_interaction_offset();
   //cs.stop();
   wait(0.1,sec);
   intake_stop();
@@ -385,6 +381,7 @@ void score_unloader_interaction_blue(){
   score_in_low(100);
   wait(4,sec);
   score_in_middle(100);
+  chassis.drive_distance(-1);
   wait(3,sec);
   unloader_up();
   chassis.drive_distance(-20);
@@ -403,7 +400,7 @@ void score_unloader_interaction_blue(){
   set_robot_dist_pos(45,15,15);
   wait(0.1,sec);
   //wait(10,seconds);
-  go_to_blue_mid_goal_interaction();
+  go_to_blue_mid_goal_interaction_offset();
   //cs.stop();
   wait(0.1,sec);
   intake_stop();
@@ -420,9 +417,9 @@ void go_to_guard_goal_red(){
   wait(2.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 140 && chassis.get_absolute_heading() > 130){
-    chassis.set_heading(135);
-  }
+  // if(chassis.get_absolute_heading() < 140 && chassis.get_absolute_heading() > 130){
+  //   chassis.set_heading(135);
+  // }
   //if ended at the right place
   if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
     chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
@@ -509,12 +506,13 @@ void unload_guard_goal_blue() {
   colorSort.stop();
   intake_stop();
   //go_to_goal
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_blue_mid_goal_interaction_offset();
   score_in_middle(100);
   wait(5,sec);
   chassis.drive_distance(-20);
   go_to_pos(48,48,90);
   chassis.drive_distance(-16);
+  chassis.drive_with_voltage(-3,-3);
   chassis.drive_stop(hold);
 }
 
@@ -579,16 +577,23 @@ void go_to_red_mid_goal_interaction(){
   drive_until_bump(135);
 }
 
-void go_to_blue_mid_goal_interaction(){
-  //vex::task cs = vex::task(color_sort_blue_high);
+void go_to_blue_mid_goal_interaction_offset(){
+  //no color sort
   odom_constants();
-  //chassis.turn_to_point(24,-24,315);
-  //go_to_pos_unless_bump(26,-26,315);
   chassis.turn_to_angle(315);
   unloader_down();
-  go_to_pos(17,-22,315);
-  //cs.stop();
+  go_to_pos(18,-22,315);
   drive_until_bump(315);
+  chassis.drive_stop(hold);
+}
+
+void go_to_red_mid_goal_interaction_offset(){
+  //no color sort
+  odom_constants();
+  chassis.turn_to_angle(135);
+  unloader_down();
+  go_to_pos(-17,22,135);
+  drive_until_bump(135);
   chassis.drive_stop(hold);
 }
 
@@ -655,7 +660,7 @@ int get_red_blocks(int xMin, int xMax, int yMin, int yMax){
       float distanceToTarget = sqrt(pow(blockX_inches - chassis.get_X_position(), 2) + pow(blockY_inches - chassis.get_Y_position(), 2));
       
       // FIXED: Drive based on absolute distance to prevent missing a coordinate box and driving forever
-      while(distanceToTarget > 1.5) { 
+      while(distanceToTarget > 1.8) { 
         chassis.drive_with_voltage(6,6);
         
         // FIXED: Checked current with minimal delay to protect odometry instantly
