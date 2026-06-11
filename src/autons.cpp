@@ -202,6 +202,8 @@ void go_to_blue_mid_goal_interaction_unloader_up(){
   odom_constants();
   //chassis.turn_to_point(24,-24,315);
   //go_to_pos_unless_bump(26,-26,315);
+  // chassis.turn_to_angle(315);
+  // unloader_down();
   go_to_pos(16,-22,315);
   //cs.stop();
   drive_until_bump(315);
@@ -215,7 +217,7 @@ void go_to_blue_low_goal_interaction(){
   //go_to_pos_unless_bump(26,-26,315);
   go_to_pos(15,15,225);
   cs.stop();
-  chassis.drive_distance(6);
+  chassis.drive_distance(6.2);
   chassis.drive_stop(hold);
 }
 
@@ -375,7 +377,7 @@ void score_unloader_interaction_blue(){
   wait(0.1,seconds);
   set_robot_dist_pos(30,6,6);
   wait(0.1,seconds);
-  wait(10,seconds);
+  //wait(10,seconds);
   unloader_up();
   colorSort3.stop();
   go_to_blue_low_goal_interaction();
@@ -387,10 +389,11 @@ void score_unloader_interaction_blue(){
   unloader_up();
   chassis.drive_distance(-20);
   intake_stop();
+  go_to_pos(36,0);
 
   //scored from loader in first mid goal
   vex::task hunt = vex::task (lookOnBlueSide);
-  wait(34,sec);
+  wait(40,sec);
   hunt.stop();
   //intake_stop();
   chassis.drive_stop(coast);
@@ -400,7 +403,7 @@ void score_unloader_interaction_blue(){
   set_robot_dist_pos(45,15,15);
   wait(0.1,sec);
   //wait(10,seconds);
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_blue_mid_goal_interaction();
   //cs.stop();
   wait(0.1,sec);
   intake_stop();
@@ -448,9 +451,9 @@ void go_to_guard_goal_blue(){
   wait(2.5, seconds);
   intake_stop();
   chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
-  if(chassis.get_absolute_heading() < 322 && chassis.get_absolute_heading() > 308){
-    chassis.set_heading(315);
-  }
+  // if(chassis.get_absolute_heading() < 322 && chassis.get_absolute_heading() > 308){
+  //   chassis.set_heading(315);
+  // }
   //if ended at the right place
   if(chassis.get_Y_position() < -10 && chassis.get_Y_position() > -22 && chassis.get_X_position() < 22 && chassis.get_X_position() > 10){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
@@ -579,12 +582,12 @@ void go_to_red_mid_goal_interaction(){
 void go_to_blue_mid_goal_interaction(){
   //vex::task cs = vex::task(color_sort_blue_high);
   odom_constants();
-  //chassis.turn_to_point(20,-20,315);
+  //chassis.turn_to_point(24,-24,315);
+  //go_to_pos_unless_bump(26,-26,315);
+  chassis.turn_to_angle(315);
   unloader_down();
-  wait(0.5,seconds);
-  go_to_pos(20,-20,315);
+  go_to_pos(19,-22,315);
   //cs.stop();
-  intake_stop();
   drive_until_bump(315);
   chassis.drive_stop(hold);
 }
@@ -815,7 +818,7 @@ int get_blue_blocks(int xMin, int xMax, int yMin, int yMax) {
 bool isBlockReachable(float blockX, float blockY, int minX, int maxX, int minY, int maxY){
   //Make no-go zones in the format (minX, maxX, minY, maxY)
   float noGoZones[9][4] = {
-    {-16, 16, -16, 16},   // [0] midGoals
+    {-19, 19, -19, 19},   // [0] midGoals
     {-30, 30, 44, 75},    // [1] topLongGoal
     {-30, 30, -75, -44},   // [2] botLongGoal
     {48, 75, -13, 13},    // [3] blueParkZone
