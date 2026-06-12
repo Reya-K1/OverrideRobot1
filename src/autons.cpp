@@ -79,7 +79,7 @@ void other_side_interaction_red(){
   //go to goal
   cs2.stop();
   intake_stop();
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_blue_mid_goal_interaction_offset();
   score_in_middle(100);
   wait(5,seconds);
 
@@ -101,8 +101,9 @@ void other_side_interaction_red(){
   //go to goal
   //cs3.stop();
   intake_stop();
-  go_to_blue_mid_goal_interaction_unloader_up();
+  go_to_blue_mid_goal_interaction_offset();
   score_in_middle(100);
+  wait(10,seconds);
 }
 
 void other_side_interaction_blue(){
@@ -155,7 +156,7 @@ void other_side_interaction_blue(){
   //go to goal
   cs2.stop();
   intake_stop();
-  go_to_red_mid_goal_interaction_unloader_up();
+  go_to_red_mid_goal_interaction_offset();
   score_in_middle(100);
   wait(5,seconds);
 
@@ -180,8 +181,9 @@ void other_side_interaction_blue(){
   //go to goal
   //cs3.stop();
   intake_stop();
-  go_to_red_mid_goal_interaction_unloader_up();
+  go_to_red_mid_goal_interaction_offset();
   score_in_middle(100);
+  wait(10,seconds);
 }
 
 void checkCoordinatesWithGPS() { 
@@ -483,14 +485,18 @@ void go_to_guard_goal_blue(){
 
 void only_guard_goal_blue() {
   go_to_guard_goal_blue();
-  wait(90,seconds);
-  chassis.drive_distance(2);
+  wait(91,seconds);
+  chassis.drive_stop(coast);
+  chassis.drive_distance(3);
+  wait(2,seconds);
 }
 
 void only_guard_goal_red() {
   go_to_guard_goal_red();
-  wait(90,seconds);
-  chassis.drive_distance(2);
+  wait(91,seconds);
+  chassis.drive_stop(coast);
+  chassis.drive_distance(3);
+  wait(2,seconds);
 }
 
 void unload_guard_goal_blue() {
