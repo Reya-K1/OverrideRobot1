@@ -182,7 +182,7 @@ void risky_step_1(){
   chassis.drive_distance(-7);
   chassis.turn_to_angle(startAngle+181);
   //go_to_RR_high_goal(); //causing problems so we are not using it for now
-  chassis.drive_distance(12.5);
+  chassis.drive_distance(12);
   score_in_high(); 
   wait(1.25,seconds);
   intake_stop();
@@ -191,7 +191,7 @@ void risky_step_1(){
   RollerBackTop.spin(forward,100,percent);
   
   wait(0.4,seconds);
-  chassis.drive_distance(-15); //make this the same distance as go_to_RR_high_goal(); in opposite direction
+  chassis.drive_distance(-14.5); //make this the same distance as go_to_RR_high_goal(); in opposite direction
 
   // ACTION: Go to RL stack and knock it off
   
@@ -254,7 +254,7 @@ void risky_step_2(){
   score_in_middle(100);
   wait(4, sec);
   //intake_stop();
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-19.3);
   chassis.turn_to_angle(90);
   chassis.drive_distance(25);
   intake_stop();

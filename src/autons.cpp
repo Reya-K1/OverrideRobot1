@@ -39,7 +39,7 @@ void other_side_interaction_red(){
   //   chassis.set_heading(135);
   // }
   //if ended at the right place
-  if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
+  if(chassis.get_Y_position() < 25.5 && chassis.get_Y_position() > 5.5 && chassis.get_X_position() < -5.5 && chassis.get_X_position() > -25.5){
     chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
   }
   else{
@@ -115,7 +115,7 @@ void other_side_interaction_blue(){
   //   chassis.set_heading(315);
   // }
   //if ended at the right place
-  if(chassis.get_Y_position() > -22 && chassis.get_Y_position() < -10 && chassis.get_X_position() > 10 && chassis.get_X_position() < 22){
+  if(chassis.get_Y_position() > -25.5 && chassis.get_Y_position() < -5.5 && chassis.get_X_position() > 5.5 && chassis.get_X_position() < 25.5){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
   }
   else{
@@ -430,7 +430,7 @@ void go_to_guard_goal_red(){
   //   chassis.set_heading(135);
   // }
   //if ended at the right place
-  if(chassis.get_Y_position() < 22 && chassis.get_Y_position() > 10 && chassis.get_X_position() < -10 && chassis.get_X_position() > -22){
+  if(chassis.get_Y_position() < 25.5 && chassis.get_Y_position() > 5.5 && chassis.get_X_position() < -5.5 && chassis.get_X_position() > -25.5){
     chassis.set_coordinates(-15.5,15.5,chassis.get_absolute_heading());
   }
   else{
@@ -461,7 +461,7 @@ void go_to_guard_goal_blue(){
   //   chassis.set_heading(315);
   // }
   //if ended at the right place
-  if(chassis.get_Y_position() < -10 && chassis.get_Y_position() > -22 && chassis.get_X_position() < 22 && chassis.get_X_position() > 10){
+  if(chassis.get_Y_position() < -5.5 && chassis.get_Y_position() > -25.5 && chassis.get_X_position() < 25.5 && chassis.get_X_position() > 5.5){
     chassis.set_coordinates(15.5,-15.5,chassis.get_absolute_heading());
   }
   else{

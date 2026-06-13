@@ -462,7 +462,7 @@ void go_to_red_mid_goal(){
   chassis.drive_distance(hypot(-25-chassis.get_kalman_x_pos(),23-chassis.get_kalman_y_pos())); //supposed to be -24,24
   chassis.turn_to_angle(135);
   wait(0.2,seconds);
-  chassis.drive_distance(12);
+  chassis.drive_distance(11.3);
 }
 void go_to_red_low_goal(){
   odom_constants();
