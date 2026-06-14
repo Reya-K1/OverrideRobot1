@@ -50,13 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  risky_step_1();
-  risky_step_2();
+  isolation_red();
 }
 
 void auto_Interaction(void) {
-  risky_step_1();
-  risky_step_2(); 
+  score_unloader_interaction_red();
 }
 
 void autonomous(void) {
@@ -68,9 +66,8 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  risky_step_1();
-  risky_step_2();}
-
+  score_unloader_interaction_red();
+}
 /*----------------------------------------------------------------------------*/
 // Create a robot_link on PORT1 using the unique name robot_32456_1
 // The unique name should probably incorporate the team number

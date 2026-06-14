@@ -31,6 +31,7 @@ int lookOnRedSideForblue() {
 }
 
 void other_side_interaction_red(){
+  chassis.drive_stop(hold);
   color_sorter_piston_up();
   wait(0.5, seconds);
   intake_stop();
@@ -107,6 +108,7 @@ void other_side_interaction_red(){
 }
 
 void other_side_interaction_blue(){
+  chassis.drive_stop(hold);
   color_sorter_piston_up();
   wait(0.5, seconds);
   intake_stop();
@@ -218,7 +220,7 @@ void go_to_blue_low_goal_interaction(){
   odom_constants();
   //chassis.turn_to_point(24,-24,315);
   //go_to_pos_unless_bump(26,-26,315);
-  go_to_pos(15,15,225);
+  go_to_pos(16,15,225);
   cs.stop();
   chassis.drive_distance(7);
   chassis.drive_stop(hold);
@@ -229,7 +231,7 @@ void go_to_red_low_goal_interaction(){
   odom_constants();
   //chassis.turn_to_point(24,-24,315);
   //go_to_pos_unless_bump(26,-26,315);
-  go_to_pos(-15,-15,45);
+  go_to_pos(-16,-15,45);
   cs.stop();
   chassis.drive_distance(7);
   chassis.drive_stop(hold);
@@ -296,7 +298,18 @@ void score_unloader_interaction_red(){
   //wait(10,seconds);
   unloader_up();
   colorSort3.stop();
-  score_low_goal_interaction_red();
+  //score_low_goal_interaction_red();
+  //insert going to mid goal
+  go_to_red_mid_goal_interaction_offset();
+  //cs.stop();
+  wait(0.1,sec);
+  intake_stop();
+  wait(1,sec);
+  score_in_middle(100);
+  wait(7,seconds);
+  chassis.drive_distance(-20);
+  unloader_up();
+  //finished insert
   go_to_pos(-36,0);
 
   //scored from loader in first mid goal
@@ -394,7 +407,18 @@ void score_unloader_interaction_blue(){
   //wait(10,seconds);
   unloader_up();
   colorSort3.stop();
-  score_low_goal_interaction_blue();
+  //insert going to mid goal
+  go_to_blue_mid_goal_interaction_offset();
+  //cs.stop();
+  wait(0.1,sec);
+  intake_stop();
+  wait(1,sec);
+  score_in_middle(100);
+  wait(7,seconds);
+  chassis.drive_distance(-20);
+  unloader_up();
+  //done with goign==
+  //score_low_goal_interaction_blue();
   go_to_pos(36,0);
 
   //scored from loader in first mid goal
@@ -415,6 +439,7 @@ void score_unloader_interaction_blue(){
   intake_stop();
   wait(1,sec);
   score_in_middle(100);
+  wait(5,seconds);
   vex::task::stopAll();
   intake_stop();
   wait(1,sec);
@@ -422,6 +447,7 @@ void score_unloader_interaction_blue(){
 }
 
 void go_to_guard_goal_red(){
+  chassis.drive_stop(hold);
   color_sorter_piston_up();
   wait(2.5, seconds);
   intake_stop();
@@ -453,6 +479,7 @@ void go_to_guard_goal_red(){
 }
 
 void go_to_guard_goal_blue(){
+  chassis.drive_stop(hold);
   color_sorter_piston_up();
   wait(2.5, seconds);
   intake_stop();
@@ -523,6 +550,7 @@ void unload_guard_goal_blue() {
   score_in_middle(100);
   wait(5,sec);
   chassis.drive_distance(-20);
+  unloader_up();
   go_to_pos(48,48,90);
   chassis.drive_distance(-20);
   chassis.drive_with_voltage(-3,-3);
@@ -552,10 +580,11 @@ void unload_guard_goal_red() {
   colorSort.stop();
   intake_stop();
   //go_to_goal
-  go_to_red_mid_goal_interaction_unloader_up();
+  go_to_red_mid_goal_interaction_offset();
   score_in_middle(100);
   wait(5,sec);
   chassis.drive_distance(-20);
+  unloader_up();
   go_to_pos(-48,-48,-90);
   chassis.drive_distance(-20);
   chassis.drive_with_voltage(-3,-3);
@@ -596,7 +625,8 @@ void go_to_blue_mid_goal_interaction_offset(){
   odom_constants();
   chassis.turn_to_angle(315);
   unloader_down();
-  go_to_pos(18,-22,315);
+  // used to be 18,-22
+  go_to_pos(20,-22,315);
   drive_until_bump(315);
   chassis.drive_stop(hold);
 }
@@ -606,7 +636,8 @@ void go_to_red_mid_goal_interaction_offset(){
   odom_constants();
   chassis.turn_to_angle(135);
   unloader_down();
-  go_to_pos(-18,22,135);
+  //used to be -18,22
+  go_to_pos(-20,22,135);
   drive_until_bump(135);
   chassis.drive_stop(hold);
 }

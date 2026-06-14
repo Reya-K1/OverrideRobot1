@@ -7,14 +7,14 @@ void go_to_pos_timeout(float x, float y){
 }
 
 void go_to_RL_high_goal_iso(){
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.9,get_MAP_HG_Y_ABS() + 1);
+  //added 0.3 offset in y direction so that it will go in front of the goal properly
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.9,get_MAP_HG_Y_ABS() + 1 + 0.3);
   intake_stop();
   //chassis.drive_distance(10, chassis.get_absolute_heading(),1000);
 }
 
 void go_to_RL_high_goal_iso_offset() {
-  //Extra 0.5 inch offset to y axis for robolabs red field q49, remove for other fields
-  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.9,get_MAP_HG_Y_ABS() + 1 + 0.5);
+  go_to_pos_timeout(-get_MAP_HG_X_ABS() + 9.9,get_MAP_HG_Y_ABS() + 1 + 0.3);
   intake_stop();
 }
 
@@ -200,7 +200,7 @@ void score_in_middle_no_intake(float p = 100){
     colorSort2.stop();
     intake_stop();
     vex::task s = vex::task(score_task_red);
-    go_to_RL_high_goal_iso_offset(); // includes moving color sort piston
+    go_to_RL_high_goal_iso(); // includes moving color sort piston
     //go_to_pos(-35.5,50,90);
    // chassis.drive_distance(8);
     s.stop();
