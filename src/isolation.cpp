@@ -195,7 +195,7 @@ void score_in_middle_no_intake(float p = 100){
     vex::task colorSort2 = vex::task(color_sort_red_mid);
     chassis.set_coordinates(-49.5,47,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,4);
-    wait(0.6,seconds);
+    wait(0.9,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -258,7 +258,7 @@ void score_in_middle_no_intake(float p = 100){
     vex::task colorSort2 = vex::task(color_sort_blue_mid);
     chassis.set_coordinates(-49.5,47,chassis.get_absolute_heading());
     set_robot_dist_pos(30,4,4);
-    wait(0.6,seconds);
+    wait(0.9,seconds);
     //score in high goal
     colorSort2.stop();
     intake_stop();
@@ -302,7 +302,7 @@ int score_in_high_blue(){
     //if red detected
     if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
       RollerBackTop.spin(reverse, p, percent);
-      RollerFrontBottom.spin(forward, 0.2*p, percent);
+      RollerFrontBottom.spin(forward, 0.1*p, percent);
       RollerFrontTop.spin(forward, p ,percent);
       FlexWheelAdjuster.spin(forward, p, percent);
       break;

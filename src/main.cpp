@@ -50,11 +50,11 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  isolation_red();
+  isolation_blue();
 }
 
 void auto_Interaction(void) {
-  score_unloader_interaction_red();
+  score_unloader_interaction_blue();
 }
 
 void autonomous(void) {
@@ -66,7 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  score_unloader_interaction_red();
+  score_unloader_interaction_blue();
 }
 /*----------------------------------------------------------------------------*/
 // Create a robot_link on PORT1 using the unique name robot_32456_1

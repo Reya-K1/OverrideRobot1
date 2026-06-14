@@ -48,3 +48,5 @@ bool isBlockReachable(float bx, float by, int minX, int maxX, int minY, int maxY
 
 void score_low_goal_interaction_red();
 void score_low_goal_interaction_blue();
+void score_low_goal_only_low_interaction_red();
+void score_low_goal_only_low_interaction_blue();
