@@ -1,9 +1,5 @@
 #include "vex.h"
 //Field location constants
-const float MAP_LOADER_Y_ABS = 48;
-const float MAP_HG_Y_ABS = 50; //supposed to be 48 but changing it to 50
-const float MAP_LOADER_x_ABS = 45;
-const float MAP_HG_X_ABS = 35.5; //supposed to be 36 but changing it to 35.5
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7.5;
 const float RIGHT_SENSOR_OFFSET = 6.8;
@@ -11,7 +7,6 @@ const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
 //Local methods
-
 void odom_constants(){
   default_constants();
   chassis.heading_max_voltage = 10;
@@ -36,269 +31,40 @@ double normalizeAngle(double angle) {
 // Accessor Functions
 //--------------------------------------------------------------------------------------------------
 
-float get_MAP_LOADER_Y_ABS(){
-  return MAP_LOADER_Y_ABS;
-}
-
-float get_MAP_LOADER_X_ABS(){
-  return MAP_LOADER_x_ABS;
-}
-
-float get_MAP_HG_Y_ABS(){
-  return MAP_HG_Y_ABS;
-}
-
-float get_MAP_HG_X_ABS(){
-  return MAP_HG_X_ABS;
-}
-
 //--------------------------------------------------------------------------------------------------
 // Intake and Scoring Functions
 //--------------------------------------------------------------------------------------------------
 
 void intake_stop(){
-  RollerBackTop.stop();
-  RollerFrontBottom.stop();
-  RollerFrontTop.stop();
-  FlexWheelAdjuster.stop();
+  Intake.stop();
 }
 
 void intake_block_in(){
-  RollerBackTop.setVelocity(100,percent);
-  RollerFrontBottom.spin(forward);
-  RollerBackTop.spin(forward);
-  FlexWheelAdjuster.spin(reverse);
+  Intake.spin(forward);
 }
 
-void score_in_low(float p = 100){
-  RollerFrontBottom.spin(reverse,p*0.60,percent);
-  RollerBackTop.spin(reverse,p,percent);
-  RollerFrontTop.spin(reverse);
-  FlexWheelAdjuster.spin(forward,p,percent);
+void cascade_up(){
+  LeftCascade.spin(forward);
+  RightCascade.spin(reverse);
 }
 
-void score_in_high(float p = 100){
-  RollerBackTop.spin(reverse, p, percent);
-  RollerFrontBottom.spin(forward), p, percent;
-  RollerFrontTop.spin(forward, p ,percent);
-  FlexWheelAdjuster.spin(forward, p, percent);
-} 
-
-void score_in_middle(float p = 100){
-  RollerFrontTop.spin(reverse, p, percent);
-  RollerFrontBottom.spin(forward, p, percent);
-  RollerBackTop.spin(reverse, p, percent);
-  FlexWheelAdjuster.spin(forward, p, percent);
-}
-
-void score_in_low(){
-  float p=100;
-  RollerFrontBottom.spin(reverse,p*0.60,percent);
-  RollerBackTop.spin(reverse,p*0.90,percent);
-  RollerFrontTop.spin(reverse,p*0.90,percent);
-  FlexWheelAdjuster.spin(forward,p*0.80,percent);
-}
-
-void score_in_high(){
-  float p=100;
-  RollerBackTop.spin(reverse, p, percent);
-  RollerFrontBottom.spin(forward), p, percent;
-  RollerFrontTop.spin(forward, p ,percent);
-  FlexWheelAdjuster.spin(forward, p, percent);
-} 
-
-void score_in_middle(){
-  float p=100;
-  RollerFrontTop.spin(reverse, p, percent);
-  RollerFrontBottom.spin(forward, p, percent);
-  RollerBackTop.spin(reverse, p, percent);
-  FlexWheelAdjuster.spin(forward, p, percent);
+void cascade_down(){
+  LeftCascade.stop();
+  RightCascade.stop();
 }
 
 //--------------------------------------------------------------------------------------------------
 // Color Sort Functions
 //--------------------------------------------------------------------------------------------------
 
-int color_sort_red_mid(){
-LowOpticalSensor.setLightPower(100,percent);
-while(true){
-    //if red detected
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-    //if blue detected
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
-      RollerBackTop.spin(reverse,15,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-    else{ //if an object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(forward,30,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-  }
-  wait(5,msec);
-}
-return 1;
-}
-
-int color_sort_blue_mid(){
-LowOpticalSensor.setLightPower(100,percent);
-while(true){
-    if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-    //if red detected
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
-      RollerBackTop.spin(reverse,15,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(forward,30,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(reverse,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-  }
-  wait(5,msec);
-}
-return 1;
-}
-
-int color_sort_red_high(){
-LowOpticalSensor.setLightPower(100,percent);
-while(true){
-   if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-
-    }
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240))){
-      RollerBackTop.spin(reverse,15,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-    else{ //if a red object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(forward,30,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-  wait(5,msec);
-}
-return 0;
-}
-
-int color_sort_blue_high(){
-LowOpticalSensor.setLightPower(100,percent);
-while(true){
-   if ((LowOpticalSensor.isNearObject() && LowOpticalSensor.hue() > 200 && LowOpticalSensor.hue() < 240)){
-      RollerBackTop.spin(forward,100,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-    else if ((LowOpticalSensor.isNearObject() && (LowOpticalSensor.hue() > 340 || LowOpticalSensor.hue() < 10))){
-      RollerBackTop.spin(reverse,15,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-    }
-  else{ //if a blue object is not detected, then spin so whatever is in basket stays, and new blocks leave bot
-      RollerBackTop.spin(forward,30,percent);
-      FlexWheelAdjuster.spin(forward,100,percent);
-      RollerFrontTop.spin(forward,100,percent);
-      RollerFrontBottom.spin(forward,90,percent);
-  }
-  wait(5,msec);
-}
-return 1;
-}
-
-
 //--------------------------------------------------------------------------------------------------
 // Other Util Functions
 //--------------------------------------------------------------------------------------------------
-
-void unloader_down(){
-  UnloadPiston.set(true);
-}
-
-void unloader_up(){
-  UnloadPiston.set(false);
-}
-
-void color_sorter_piston_down(){
-  ColorSorterPiston.set(true);
-}
-
-void color_sorter_piston_up(){
-  ColorSorterPiston.set(false);
-}
 
 //--------------------------------------------------------------------------------------------------
 //utility functions:
 //--------------------------------------------------------------------------------------------------
 
-/**
- * Unload a block from a loader and move away from it.
- * This function assumes that the robot is currently in front of the loader 20 inches away, with the intake / color sort on.
- * It first lowers the unloader, then drives forward to the distance of the loader,
- * then turns to face the loader, waits for 3 seconds, and finally
- * drives backwards to get away from the loader and raises the unloader.
- */
-void unload_from_loader() {
-  unloader_down();
-  //drive into the loader
-  chassis.drive_distance(20,chassis.get_absolute_heading(),10,10,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(4,4);
-  wait(3,seconds);
-  //move back from the loader
-  chassis.drive_distance(-10);
-  unloader_up();
-}
-
-void unload_from_loader_with_mesh() {
-  unloader_down();
-  //drive into the loader
-  chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(8,8);
-  wait(0.7,seconds);
-  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
-  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
-  wait(0.7,seconds);
-  //move back from the loader
-  chassis.drive_distance(-10);
-  unloader_up();
-}
-
-void unload_from_first_loader_with_mesh() {
-  unloader_down();
-  //drive into the loader 
-  chassis.drive_distance(20,chassis.get_absolute_heading(),5,5,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(8,8);
-  wait(0.3,seconds);
-  chassis.set_heading(270);
-  wait(0.4,seconds);
-  chassis.drive_distance(-2, chassis.get_absolute_heading(), 50);
-  chassis.drive_distance(4, chassis.get_absolute_heading(), 50); //goes forward more so that the ramp is angled
-  wait(0.7,seconds);
-  //move back from the loader
-  chassis.drive_distance(-10);
-  unloader_up();
-}
 
 bool robot_in_range(float x, float y, float dist){
   if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
@@ -306,18 +72,6 @@ bool robot_in_range(float x, float y, float dist){
   }
   return false;
 }
-void unload_from_loader(bool c) {
-  unloader_down();
-  color_sorter_piston_down();
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6,chassis.drive_settle_error, chassis.drive_settle_time, 1200);
-  chassis.drive_with_voltage(6,6);
-  chassis.drive_distance(2, chassis.get_absolute_heading(), 50);
-  wait(1.5,sec);
-  //move back from the loader
-  chassis.drive_distance(-10);
-  unloader_up();
-}
-
 
 /**
  * Sets the odometry position based on distance sensors.
@@ -479,46 +233,3 @@ void go_to_blue_low_goal(){
   go_to_pos(20.5,20,225); //(24,24) is symmetric
   chassis.drive_distance(13); 
 }
-
-//subtract 0.5 from abs val because loaders are closer to the center than they should be
-void go_to_BL_loader(){
-  odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS-0.5),90);
-}
-void go_to_RR_loader(){
-  odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-(MAP_LOADER_Y_ABS),270); 
-}
-void go_to_RL_loader(){
-  odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS-0.5, MAP_LOADER_Y_ABS-0.5,270);
-}
-void go_to_BR_loader(){
-  odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
-}
-
-//if the absolute position is changed, these will change too
-void go_to_BR_high_goal(){
-  odom_constants();
-  go_to_pos(MAP_HG_X_ABS, MAP_HG_Y_ABS-4, 270);
-  chassis.drive_distance(2);
-}
-void go_to_BL_high_goal(){
-  odom_constants();
-  go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS-2,270);
-  chassis.drive_distance(2);
-}
-void go_to_RR_high_goal(){
-  odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS+3.5);
-  chassis.drive_distance(2);
-}
-void go_to_RL_high_goal(){
-  odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
-  chassis.drive_distance(2);
-}
-
-
-

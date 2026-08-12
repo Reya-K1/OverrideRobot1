@@ -12,20 +12,18 @@ extern motor RightBackBottom;
 extern motor RightBackTop;
 
 //Scoring motors
-extern motor RollerBackTop;
-extern motor RollerFrontBottom;
-extern motor RollerFrontTop;
-extern motor FlexWheelAdjuster;
+extern motor LeftCascade;
+extern motor RightCascade;
+extern motor Claw;
+extern motor ClawArm;
+extern motor Intake;
 
 //Pistons
-extern digital_out UnloadPiston;
-extern digital_out ColorSorterPiston;
 
 //Sensors
-extern aivision HighAIVisionSensor;
 extern gps GPSSensor;
-extern optical LowOpticalSensor;
 extern distance FrontDistance;
+extern distance BackDistance;
 extern distance LeftDistance;
 extern distance RightDistance;
 
