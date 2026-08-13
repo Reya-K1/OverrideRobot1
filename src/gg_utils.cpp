@@ -53,6 +53,19 @@ void cascade_down(){
   RightCascade.stop();
 }
 
+void claw_arm_up(){
+  ClawArm.spin(forward);
+}
+void claw_arm_down(){
+  ClawArm.spin(reverse);
+}
+void claw_in(){
+  Claw.spin(forward);
+}
+void claw_out(){
+  Claw.spin(reverse);
+}
+
 //--------------------------------------------------------------------------------------------------
 // Color Sort Functions
 //--------------------------------------------------------------------------------------------------

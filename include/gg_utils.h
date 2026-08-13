@@ -3,6 +3,10 @@ void intake_stop();
 void intake_in();
 void cascade_down();
 void cascade_up();
+void claw_arm_up();
+void claw_arm_down();
+void claw_in();
+void claw_out();
 
 //Accessor_functions
 void odom_constants();

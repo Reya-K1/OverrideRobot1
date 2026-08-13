@@ -66,7 +66,14 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  
+  Controller.ButtonL1.pressed(intake_in);
+  Controller.ButtonL1.released(intake_stop);
+  Controller.ButtonL2.pressed(cascade_up);
+  Controller.ButtonL2.released(cascade_down);
+  Controller.ButtonR1.pressed(claw_arm_up);
+  Controller.ButtonR1.released(claw_arm_down);
+  Controller.ButtonR2.pressed(claw_in);
+  Controller.ButtonR2.released(claw_out);
 }
 
 /*----------------------------------------------------------------------------*/
