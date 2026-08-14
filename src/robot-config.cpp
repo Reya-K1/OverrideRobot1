@@ -37,6 +37,7 @@ void vexcodeInit( void ) {
   RightCascade.setVelocity(90, percent);
   Intake.setVelocity(90, percent);
   Claw.setVelocity(90, percent);
+  Claw.setPosition(0, degrees);
   ClawArm.setVelocity(90, percent);
   InertialSensor.calibrate();
 }

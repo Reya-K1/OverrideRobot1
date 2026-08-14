@@ -37,10 +37,12 @@ double normalizeAngle(double angle) {
 
 void intake_stop(){
   Intake.stop();
+  Claw
 }
 
-void intake_block_in(){
+void intake_in(){
   Intake.spin(forward);
+  claw_in();
 }
 
 void cascade_up(){
@@ -60,10 +62,10 @@ void claw_arm_down(){
   ClawArm.spin(reverse);
 }
 void claw_in(){
-  Claw.spin(forward);
+  Claw.spinToPosition(0,degrees);
 }
 void claw_out(){
-  Claw.spin(reverse);
+  Claw.spinToPosition(90,degrees);
 }
 
 //--------------------------------------------------------------------------------------------------
