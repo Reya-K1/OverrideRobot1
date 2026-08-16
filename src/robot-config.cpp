@@ -16,11 +16,11 @@ motor RightBackBottom = motor(PORT1, ratio6_1, false);
 motor RightBackTop = motor(PORT1, ratio6_1, false);
 
 //Scoring motors 
-motor LeftCascade = motor(PORT11, ratio6_1, false);
-motor RightCascade = motor(PORT3, ratio6_1, true);
-motor Intake = motor(PORT10, ratio6_1, true);
-motor Claw = motor(PORT20, ratio6_1, true);
-motor ClawArm = motor(PORT2, ratio6_1, true);
+motor LeftCascade = motor(PORT19, ratio6_1, false);
+motor RightCascade = motor(PORT2, ratio6_1, true);
+motor Intake = motor(PORT20, ratio6_1, true);
+motor Claw = motor(PORT10, ratio6_1, true);
+motor ClawArm = motor(PORT3, ratio6_1, true);
 
 //Pistons
 
