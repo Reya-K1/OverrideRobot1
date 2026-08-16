@@ -37,7 +37,7 @@ double normalizeAngle(double angle) {
 
 void intake_stop(){
   Intake.stop();
-  Claw
+  Claw.stop();
 }
 
 void intake_in(){
