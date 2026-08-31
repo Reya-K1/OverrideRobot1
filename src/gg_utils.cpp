@@ -47,7 +47,7 @@ void intake_in(){
 
 void cascade_up(){
   LeftCascade.spin(forward);
-  RightCascade.spin(reverse);
+  RightCascade.spin(forward);
 }
 
 void cascade_down(){
@@ -56,16 +56,16 @@ void cascade_down(){
 }
 
 void claw_arm_up(){
-  ClawArm.spin(forward);
+  ClawArm.spinToPosition(90,degrees);
 }
 void claw_arm_down(){
-  ClawArm.spin(reverse);
+  ClawArm.spinToPosition(0,degrees);
 }
 void claw_in(){
-  Claw.spinToPosition(0,degrees);
+  Claw.spin(forward);
 }
 void claw_out(){
-  Claw.spinToPosition(90,degrees);
+  Claw.spin(reverse);
 }
 
 //--------------------------------------------------------------------------------------------------
