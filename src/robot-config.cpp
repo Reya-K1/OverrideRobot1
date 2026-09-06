@@ -16,11 +16,11 @@ motor RightBackBottom = motor(PORT1, ratio6_1, false);
 motor RightBackTop = motor(PORT1, ratio6_1, false);
 
 //Scoring motors 
-motor LeftCascade = motor(PORT19, ratio6_1, false);
+motor LeftCascade = motor(PORT18, ratio6_1, false);
 motor RightCascade = motor(PORT2, ratio6_1, true);
-motor Intake = motor(PORT20, ratio6_1, true);
+motor Intake = motor(PORT19, ratio6_1, true);
 motor Claw = motor(PORT10, ratio6_1, true);
-motor ClawArm = motor(PORT3, ratio6_1, false);
+motor ClawArm = motor(PORT1, ratio6_1, false);
 
 //Pistons
 
@@ -31,6 +31,7 @@ distance BackDistance = distance(PORT1);
 distance LeftDistance = distance(PORT1);
 distance RightDistance = distance(PORT1);
 inertial InertialSensor = inertial(PORT1);
+rotation CascadeRotation = rotation(PORT1);
 
 void vexcodeInit( void ) {
   LeftCascade.setVelocity(90, percent);

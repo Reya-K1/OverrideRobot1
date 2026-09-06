@@ -55,6 +55,17 @@ void cascade_down(){
   RightCascade.stop();
 }
 
+void cascade_to_height(float height){
+  const float SPOOL_CIRCUM = 0.75/ M_PI;
+  float spool_degrees = (height/SPOOL_CIRCUM) * 360;
+  float current_pos = CascadeRotation.position(rotationUnits::deg);
+  // while (&)
+  // {
+  //   current_pos = CascadeRotation.position(rotationUnits::deg);
+  // }
+  
+}
+
 void claw_arm_up(){
   ClawArm.spinToPosition(90,degrees);
 }
