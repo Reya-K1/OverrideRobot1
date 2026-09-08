@@ -50,13 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  intake_in();
-  wait(5,seconds);
-  claw_arm_up();
-  wait(1,sec);
-  cascade_up();
-  wait(3,seconds);
-  claw_out();
+  CascadeRotation.resetPosition();
+  cascade_to_height(20);
 }
 
 void auto_Interaction(void) {
@@ -75,7 +70,7 @@ void usercontrol(void) {
   Controller.ButtonL1.pressed(intake_in);
   Controller.ButtonL1.released(intake_stop);
   Controller.ButtonL2.pressed(cascade_up);
-  Controller.ButtonL2.released(cascade_down);
+  Controller.ButtonL2.released(cascade_stop);
   Controller.ButtonLeft.pressed(claw_arm_up);
   Controller.ButtonRight.pressed(claw_arm_down);
   Controller.ButtonR2.pressed(claw_in);

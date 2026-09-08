@@ -2,6 +2,8 @@
 void intake_stop();
 void intake_in();
 void cascade_down();
+void cascade_stop();
+void cascade_to_height(float height);
 void cascade_up();
 void claw_arm_up();
 void claw_arm_down();
