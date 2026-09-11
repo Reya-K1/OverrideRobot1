@@ -51,7 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   CascadeRotation.resetPosition();
-  cascade_to_height(20);
+  cascade_to_height(2);
 }
 
 void auto_Interaction(void) {

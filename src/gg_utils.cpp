@@ -55,18 +55,35 @@ void cascade_stop(){
   RightCascade.stop();
 }
 
+void cascade_down(){
+  while(CascadeRotation.position(degrees) > 5){
+  LeftCascade.spin(reverse);
+  RightCascade.spin(reverse);
+  wait(0.01,sec);
+  }
+}
+
 void cascade_to_height(float height){
-  const float SPOOL_CIRCUM = 0.75/ M_PI;
+  const float SPOOL_CIRCUM = 0.75 * M_PI;
   float spool_degrees = (height/SPOOL_CIRCUM) * 360;
-  float current_pos = CascadeRotation.position(rotationUnits::deg);
+  float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
   float target_pos = current_pos + spool_degrees;
-  while (abs(current_pos - target_pos) < 1)
+  //Brain.Screen.clearScreen();
+  Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
+  Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
+  Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
+  while (abs(current_pos - target_pos) > 10)
   {
-    current_pos = CascadeRotation.position(rotationUnits::deg);
+    Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
+    Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
+    Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
+    current_pos = -1*CascadeRotation.position(rotationUnits::deg);
     cascade_up();
     wait(0.01, sec);
   }
   cascade_up();
+  //Brain.Screen.clearScreen();
+ 
   wait(0.2, seconds);
   cascade_stop();
 }
