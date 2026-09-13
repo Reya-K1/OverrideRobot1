@@ -82,14 +82,14 @@ void cascade_to_height(float height){
     wait(0.01, sec);
   }
   cascade_up();
-  //Brain.Screen.clearScreen();
- 
   wait(0.2, seconds);
   cascade_stop();
+  Brain.Screen.printAt(5,20, "Done!");
+  
 }
 
 void claw_arm_up(){
-  ClawArm.spinToPosition(90,degrees);
+  ClawArm.spin(forward);
 }
 void claw_arm_down(){
   ClawArm.spinToPosition(0,degrees);
