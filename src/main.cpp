@@ -51,14 +51,18 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   CascadeRotation.resetPosition();
-  intake_in();
-  wait(7,seconds);
-  claw_arm_up();
-  wait(2,seconds);
-  ClawArm.stop(hold);
-  cascade_to_height(10);
-  intake_stop();
-  claw_out();
+  wait(1,sec);
+  // intake_in();
+  // wait(7,seconds);
+  // claw_arm_up();
+  // wait(2,seconds);
+  // ClawArm.stop(hold);
+  // cascade_to_height(10);
+  // intake_stop();
+  // claw_out();
+  cascade_to_height(2);
+  wait(2,sec);
+  cascade_down();
 
 }
 
