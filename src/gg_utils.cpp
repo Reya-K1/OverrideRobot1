@@ -255,6 +255,49 @@ void go_to_pos_fast(float x, float y) {
   chassis.drive_to_pose(x,y,reduce_negative_180_to_180(to_deg(atan2(x-chassis.get_X_position(),y-chassis.get_Y_position())) - chassis.get_absolute_heading()));
 }
 
+//testing functions
+void square_test() {
+    for (int i = 0; i < 4; i++) {
+        chassis.drive_distance(10);
+        chassis.turn_to_angle(90); //repeats 4 times to make square
+    }
+}
+
+void intake_and_score_test(){
+  intake_in();
+  wait(5,sec); //pick up pin and cup
+  cascade_to_height(10);
+  cascade_stop();
+  claw_arm_up();
+  claw_out(); //scored
+
+}
+
+void turn_test(){
+    //one circle clockwise (4 x 90 degrees)
+    for (int i = 1; i <= 4; i++) {
+        chassis.turn_to_angle(i * 90);
+        wait(0.1, sec);
+    }
+    
+    //pause between directions
+    wait(0.1, sec);
+
+    //one circle counter-clockwise
+    for (int i = 3; i >= 0; i--) {
+        chassis.turn_to_angle(i * 90);
+        wait(0.1, sec);
+    }
+}
+
+void matchload_test(){
+  //place robot in front of matchloader ~2 in gap
+  intake_in();
+  chassis.drive_distance(4); //drive into the matchloader. the intake shd lift up
+  chassis.drive_distance(-8); //back away to make pin flat
+  chassis.drive_distance(7); //pick up pin
+}
+
 //For go_to_object functions, go as if the robot is about to score / unload / etc. from these places
 void go_to_red_mid_goal(){
   odom_constants();

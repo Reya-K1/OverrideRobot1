@@ -27,5 +27,7 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange);
 //Basic go to pos functions (no turning, fast driving)
 void go_to_pos(float x, float y, float heading, float velocity);
 
-//Testing:
-void move_in_square();
+//Testing scenarios
+void square_test();
+void intake_and_score_test();
+void turn_test();
