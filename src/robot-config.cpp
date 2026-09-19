@@ -8,17 +8,17 @@ brain  Brain;
 controller Controller = controller();
 
 //Drivetrain motors
-motor LeftFront = motor(PORT1, ratio6_1, false);
-motor LeftBackBottom = motor(PORT1, ratio6_1, false);
-motor LeftBackTop = motor(PORT1, ratio6_1, false);
-motor RightFront = motor(PORT1, ratio6_1, false);
-motor RightBackBottom = motor(PORT1, ratio6_1, false);
-motor RightBackTop = motor(PORT1, ratio6_1, false);
+motor LeftFront = motor(PORT20, ratio6_1, true);
+motor LeftBackBottom = motor(PORT8, ratio6_1, true);
+motor LeftBackTop = motor(PORT7, ratio6_1, false);
+motor RightFront = motor(PORT11, ratio6_1, false);
+motor RightBackBottom = motor(PORT5, ratio6_1, false);
+motor RightBackTop = motor(PORT6, ratio6_1, true);
 
 //Scoring motors 
 motor LeftCascade = motor(PORT4, ratio6_1, false);
 motor RightCascade = motor(PORT2, ratio6_1, true);
-motor Intake = motor(PORT19, ratio6_1, true);
+motor Intake = motor(PORT18, ratio6_1, true);
 motor Claw = motor(PORT10, ratio6_1, true);
 motor ClawArm = motor(PORT1, ratio6_1, false);
 

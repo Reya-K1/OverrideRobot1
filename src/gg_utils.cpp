@@ -246,20 +246,13 @@ void go_to_pos(float x, float y) {
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
 }
-void go_to_pos_fast(float x, float y, float heading){
-  go_to_pos_fast(x,y);
-  chassis.turn_to_angle(heading);
-}
-void go_to_pos_fast(float x, float y) {
-  odom_constants();
-  chassis.drive_to_pose(x,y,reduce_negative_180_to_180(to_deg(atan2(x-chassis.get_X_position(),y-chassis.get_Y_position())) - chassis.get_absolute_heading()));
-}
+
 
 //testing functions
 void square_test() {
     for (int i = 0; i < 4; i++) {
         chassis.drive_distance(10);
-        chassis.turn_to_angle(90); //repeats 4 times to make square
+        chassis.turn_to_angle(90*(i+1)); //repeats 4 times to make square
     }
 }
 
@@ -296,31 +289,4 @@ void matchload_test(){
   chassis.drive_distance(4); //drive into the matchloader. the intake shd lift up
   chassis.drive_distance(-8); //back away to make pin flat
   chassis.drive_distance(7); //pick up pin
-}
-
-//For go_to_object functions, go as if the robot is about to score / unload / etc. from these places
-void go_to_red_mid_goal(){
-  odom_constants();
-  //go_to_pos(-24,24,135);
-  chassis.turn_to_point(-25,23); //supposed to be -24,24
-  wait(0.2,seconds);
-  chassis.drive_distance(hypot(-25-chassis.get_kalman_x_pos(),23-chassis.get_kalman_y_pos())); //supposed to be -24,24
-  chassis.turn_to_angle(135);
-  wait(0.2,seconds);
-  chassis.drive_distance(11.3);
-}
-void go_to_red_low_goal(){
-  odom_constants();
-  go_to_pos(-24,-24,45);
-  chassis.drive_distance(13); 
-}
-void go_to_blue_mid_goal(){
-  odom_constants();
-  go_to_pos(24,-24,315);
-  chassis.drive_distance(11); 
-}
-void go_to_blue_low_goal(){
-  odom_constants();
-  go_to_pos(20.5,20,225); //(24,24) is symmetric
-  chassis.drive_distance(13); 
 }

@@ -15,7 +15,7 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 //Right Motors:
 motor_group(RightFront, RightBackBottom, RightBackTop),
 //Inertial Sensor Port
-PORT3,
+PORT16,
 //Wheel Diameter:
 3.24,
 //Gear Ratio:
@@ -50,9 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  square_test();
-  wait(1, sec);
   intake_and_score_test();
+  
 }
 
 void auto_Interaction(void) {
