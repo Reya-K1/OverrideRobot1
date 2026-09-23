@@ -533,14 +533,14 @@ void Drive::fast_turn(float angle){
  chassis.drive_stop(hold);
 }
 
-void Drive ::turn_right(){
-  LeftBackTop.spin(reverse,3,volt);
-  LeftBackBottom.spin(reverse,3,volt);
-  LeftFront.spin(reverse,3,volt);
-  RightBackTop.spin(forward,3,volt);
-  RightBackBottom.spin(forward,3,volt);
-  RightFront.spin(forward,3,volt);
-}
+// void Drive ::turn_right(){
+//   LeftBackTop.spin(reverse,3,volt);
+//   LeftBackBottom.spin(reverse,3,volt);
+//   LeftFront.spin(reverse,3,volt);
+//   RightBackTop.spin(forward,3,volt);
+//   RightBackBottom.spin(forward,3,volt);
+//   RightFront.spin(forward,3,volt);
+// }
 
 /**
  * Drives to a specified point and orientation on the field.
@@ -663,57 +663,6 @@ void Drive::turn_to_point(float X_position, float Y_position, float extra_angle_
 }
 
 /**
- * Drives and turns simultaneously to a desired pose.
- * Uses two PID loops, one drive and one heading to drive and turn
- * at the same time. Optimized to turn the quicker direction and only
- * exits once both PID loops have settled. It uses the heading constants
- * for heading but the turn exit conditions to settle.
- * 
- * @param X_position Desired x position in inches.
- * @param Y_position Desired y position in inches.
- * @param angle Desired ending angle in degrees.
- */
-
-void Drive::holonomic_drive_to_pose(float X_position, float Y_position){
-  holonomic_drive_to_pose(X_position, Y_position, get_absolute_heading(), drive_max_voltage, heading_max_voltage, drive_settle_error, drive_settle_time, drive_timeout, drive_kp, drive_ki, drive_kd, drive_starti, heading_kp, heading_ki, heading_kd, heading_starti);
-}
-
-void Drive::holonomic_drive_to_pose(float X_position, float Y_position, float angle){
-  holonomic_drive_to_pose(X_position, Y_position, angle, drive_max_voltage, heading_max_voltage, drive_settle_error, drive_settle_time, drive_timeout, drive_kp, drive_ki, drive_kd, drive_starti, heading_kp, heading_ki, heading_kd, heading_starti);
-}
-
-void Drive::holonomic_drive_to_pose(float X_position, float Y_position, float angle, float drive_max_voltage, float heading_max_voltage){
-  holonomic_drive_to_pose(X_position, Y_position, angle, drive_max_voltage, heading_max_voltage, drive_settle_error, drive_settle_time, drive_timeout, drive_kp, drive_ki, drive_kd, drive_starti, heading_kp, heading_ki, heading_kd, heading_starti);
-}
-
-void Drive::holonomic_drive_to_pose(float X_position, float Y_position, float angle, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout){
-  holonomic_drive_to_pose(X_position, Y_position, angle, drive_max_voltage, heading_max_voltage, drive_settle_error, drive_settle_time, drive_timeout, drive_kp, drive_ki, drive_kd, drive_starti, heading_kp, heading_ki, heading_kd, heading_starti);
-}
-
-void Drive::holonomic_drive_to_pose(float X_position, float Y_position, float angle, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti){
-  PID drivePID(hypot(X_position-get_X_position(),Y_position-get_Y_position()), drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
-  PID turnPID(angle-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti, turn_settle_error, turn_settle_time, turn_timeout);
-  while( !(drivePID.is_settled() && turnPID.is_settled()) ){
-    float drive_error = hypot(X_position-get_X_position(),Y_position-get_Y_position());
-    float turn_error = reduce_negative_180_to_180(angle-get_absolute_heading());
-
-    float drive_output = drivePID.compute(drive_error);
-    float turn_output = turnPID.compute(turn_error);
-
-    drive_output = clamp(drive_output, -drive_max_voltage, drive_max_voltage);
-    turn_output = clamp(turn_output, -heading_max_voltage, heading_max_voltage);
-
-    float heading_error = atan2(Y_position-get_Y_position(), X_position-get_X_position());
-
-    DriveLF.spin(fwd, drive_output*cos(to_rad(get_absolute_heading()) + heading_error - M_PI/4) + turn_output, volt);
-    DriveLB.spin(fwd, drive_output*cos(-to_rad(get_absolute_heading()) - heading_error + 3*M_PI/4) + turn_output, volt);
-    DriveRB.spin(fwd, drive_output*cos(to_rad(get_absolute_heading()) + heading_error - M_PI/4) - turn_output, volt);
-    DriveRF.spin(fwd, drive_output*cos(-to_rad(get_absolute_heading()) - heading_error + 3*M_PI/4) - turn_output, volt);
-    task::sleep(10);
-  }
-}
-
-/**
  * Controls a chassis with left stick throttle and right stick turning.
  * Default deadband is 5.
  */
@@ -723,21 +672,6 @@ void Drive::control_arcade(){
   float turn = deadband(controller(primary).Axis1.value(), 5);
   DriveL.spin(fwd, to_volt(throttle+turn), volt);
   DriveR.spin(fwd, to_volt(throttle-turn), volt);
-}
-
-/**
- * Controls a chassis with left stick throttle and strafe, and right stick turning.
- * Default deadband is 5.
- */
-
-void Drive::control_holonomic(){
-  float throttle = deadband(controller(primary).Axis3.value(), 5);
-  float turn = deadband(controller(primary).Axis1.value(), 5);
-  float strafe = deadband(controller(primary).Axis4.value(), 5);
-  DriveLF.spin(fwd, to_volt(throttle+turn+strafe), volt);
-  DriveRF.spin(fwd, to_volt(throttle-turn-strafe), volt);
-  DriveLB.spin(fwd, to_volt(throttle+turn-strafe), volt);
-  DriveRB.spin(fwd, to_volt(throttle-turn+strafe), volt);
 }
 
 /**
