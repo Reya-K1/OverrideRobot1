@@ -74,10 +74,10 @@ enum RobotIndex {
 };
 
 /// Goal location -> sequence of pin colors stacked on that goal (bottom to top).
-using PinMap = std::map<Point, std::vector<Color>>;
+using PinMap = std::map<Point, std::vector<OverrideColor>>;
 
 /// Toggle location -> current color of that toggle.
-using ToggleMap = std::map<Point, Color>;
+using ToggleMap = std::map<Point, OverrideColor>;
 
 /// Positions of all four robots, indexed by RobotIndex.
 using RobotPositions = std::array<Point, 4>;
