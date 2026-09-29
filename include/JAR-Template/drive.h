@@ -134,6 +134,7 @@ public:
   //@param y y coordinate in inches
   //@param heading heading in degrees from starting heading
   //@param velocity velocity out of 12
+  //have an x buffer and y buffer para. if the point is in the no
   void go_to_pos(float x, float y, float heading, float velocity);
 
   void left_swing_to_angle(float angle);

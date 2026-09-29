@@ -1,8 +1,10 @@
-void test_HighAIVisionSensor();
+//Drivetrain testing
+void square_test();
+void turn_test();
 
-void test_LowOpticalSensor();
+//Intake and claw testing
+void intake_and_score_test();
 
-class OpticalSensor {
-    private:
-        optical sensor;
-};
+//Cascade testing
+
+

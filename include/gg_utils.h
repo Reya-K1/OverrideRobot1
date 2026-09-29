@@ -132,7 +132,5 @@ void claw_in();
 void claw_out();
 
 //Testing scenarios
-void square_test();
-void intake_and_score_test();
-void turn_test();
+
 
