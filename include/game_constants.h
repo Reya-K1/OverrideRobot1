@@ -35,6 +35,14 @@ inline const GameObjectZone neutral_left_goal_zone;
 inline const Point neutral_back_goal_point;
 inline const GameObjectZone neutral_back_goal_zone;
 
+inline const Point goalPoints[] = {center_goal_point, blue_front_goal_point, blue_right_goal_point,
+red_left_goal_point, red_back_goal_point, neutral_front_goal_point,
+neutral_right_goal_point, neutral_left_goal_point, neutral_back_goal_point};
+
+inline const GameObjectZone goalZones[] = {center_goal_zone, blue_front_goal_zone, blue_right_goal_zone,
+red_left_goal_zone, red_back_goal_zone, neutral_front_goal_zone,
+neutral_right_goal_zone, neutral_left_goal_zone, neutral_back_goal_zone};
+
 //Toggles
 inline const Point front_toggle_point = Point(0,72);
 inline const GameObjectZone front_toggle_zone = GameObjectZone(front_toggle_point,30,1);
@@ -48,15 +56,22 @@ inline const GameObjectZone left_toggle_zone;
 inline const Point right_toggle_point;
 inline const GameObjectZone right_toggle_zone;
 
+inline const Point toggle_points[] = {front_toggle_point, back_toggle_point, left_toggle_point, right_toggle_point};
+inline const GameObjectZone toggle_zones[] = {front_toggle_zone, back_toggle_zone, left_toggle_zone, right_toggle_zone};
+
 //Loaders
 inline const Point top_right_loader_point = Point(69,60);
 inline const GameObjectZone top_right_loader_zone = GameObjectZone(top_right_loader_point,6,6);
 
 inline const Point bottom_right_loader_point;
-inline const GameObjectZone bttom_right_loader_zone;
+inline const GameObjectZone bottom_right_loader_zone;
 
 inline const Point top_left_loader_point;
 inline const GameObjectZone top_left_loader_zone;
 
 inline const Point bottom_left_loader_point;
 inline const GameObjectZone bottom_left_loader_zone;
+
+inline const Point loader_points[] = {top_right_loader_point, bottom_right_loader_point, top_left_loader_point, bottom_left_loader_point};
+
+inline const GameObjectZone loader_zones[] = {top_right_loader_zone, bottom_right_loader_zone, top_left_loader_zone, bottom_left_loader_zone};
