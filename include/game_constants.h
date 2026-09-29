@@ -35,11 +35,11 @@ inline const GameObjectZone neutral_left_goal_zone;
 inline const Point neutral_back_goal_point;
 inline const GameObjectZone neutral_back_goal_zone;
 
-inline const Point goalPoints[] = {center_goal_point, blue_front_goal_point, blue_right_goal_point,
+inline const Point goal_points[] = {center_goal_point, blue_front_goal_point, blue_right_goal_point,
 red_left_goal_point, red_back_goal_point, neutral_front_goal_point,
 neutral_right_goal_point, neutral_left_goal_point, neutral_back_goal_point};
 
-inline const GameObjectZone goalZones[] = {center_goal_zone, blue_front_goal_zone, blue_right_goal_zone,
+inline const GameObjectZone goal_zones[] = {center_goal_zone, blue_front_goal_zone, blue_right_goal_zone,
 red_left_goal_zone, red_back_goal_zone, neutral_front_goal_zone,
 neutral_right_goal_zone, neutral_left_goal_zone, neutral_back_goal_zone};
 
