@@ -694,3 +694,7 @@ int Drive::position_track_task(){
   chassis.position_track();
   return(0);
 }
+
+void go_to_pos(float x, float y, float velocity, float heading, float xBuffer, float yBuffer){
+  //if(point)
+}

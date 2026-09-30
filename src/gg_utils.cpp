@@ -330,25 +330,27 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Go To Position Functions
+// Position Functions
 //--------------------------------------------------------------------------------------------------
 
-void go_to_pos(float x, float y, float heading){
-  odom_constants();
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-  chassis.turn_to_angle(heading);
-}
-void go_to_pos_slow(float x, float y, float heading){
-  odom_constants();
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-  chassis.turn_to_angle(heading);
-}
-void go_to_pos(float x, float y) {
-  odom_constants();
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+//Note: a positive buffer = more conservative estimate, meaning the no-go zones are bigger and the robot is careful not to bump into stuff. 
+//A negative buffer means the robot will take more risks and the no-go zones are smaller
+bool point_out_of_range(float x, float y, float buffer){
+  if(x>72-buffer || x<-72+buffer || y>72-buffer || y<-72+buffer){
+    return true;
+  }
+  for(int i = 0; i < 4; i++){
+    if(x>loader_zones[i].maxX-buffer || x<loader_zones[i].minX+buffer || y>loader_zones[i].maxY-buffer || y<loader_zones[i].minY+buffer){
+    return true;
+    }
+  }
+  for(int i = 0; i < 9; i++){
+    if(x>goal_zones[i].maxX-buffer || x<goal_zones[i].minX+buffer || y>goal_zones[i].maxY-buffer || y<goal_zones[i].minY+buffer){
+    return true;
+    }
+  }
+  // will have to add real-time robot positions if we use lidar
+  return false;
 }
 
 
