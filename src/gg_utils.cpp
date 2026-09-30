@@ -89,7 +89,16 @@ Point getNearestPinLocation(){
  * @return Location of the nearest goal.
  */
 Point calculateNearestGoalLocation(){
-
+    Point nearestPoint = Point(-300,-300); //random off-field point -> can't be chosen
+    double nearestDistance = 300; //random large value -> good lowest dist
+    for(int i = 0; i < 9; i++) {
+        double distance = std::hypot((goal_points[i].x - chassis.get_X_position()), (goal_points[i].y - chassis.get_Y_position()));
+        if(distance < nearestDistance){
+            nearestDistance = distance;
+            nearestPoint = goal_points[i];
+        }
+    }
+    return nearestPoint;
 }
 
 /**
@@ -97,8 +106,17 @@ Point calculateNearestGoalLocation(){
  * @return Location of the nearest toggle.
  */
 Point calculateNearestToggleLocation(){
-
-}
+    Point nearestPoint = Point(-300,-300); //random off-field point -> can't be chosen
+    double nearestDistance = 300; //random large value -> good lowest dist
+    for(int i = 0; i < 4; i++) {
+        double distance = std::hypot((toggle_points[i].x - chassis.get_X_position()), (toggle_points[i].y - chassis.get_Y_position()));
+        if(distance < nearestDistance){
+            nearestDistance = distance;
+            nearestPoint = toggle_points[i];
+        }
+    }
+    return nearestPoint;
+}  
 
 /**
  * @brief Finds the other robot (partner or opponent) closest to this robot.
@@ -119,9 +137,22 @@ void intake_stop(){
   Claw.stop();
 }
 
-void intake_in(){
-  Intake.spin(forward);
-  claw_in();
+void intake_spin(bool direction, double velocity){
+  if(direction == true){
+    Intake.spin(forward, velocity, percent);
+  }
+  else{
+    Intake.spin(reverse, velocity, percent);
+  }
+}
+
+void claw_spin(bool direction, double velocity){
+  if(direction == true){
+    Claw.spin(forward, velocity, percent);
+  }
+  else{
+    Claw.spin(reverse, velocity, percent);
+  }
 }
 
 void cascade_up(){
@@ -172,12 +203,6 @@ void claw_arm_up(){
 }
 void claw_arm_down(){
   ClawArm.spinToPosition(0,degrees);
-}
-void claw_in(){
-  Claw.spin(forward);
-}
-void claw_out(){
-  Claw.spin(reverse);
 }
 
 //--------------------------------------------------------------------------------------------------
