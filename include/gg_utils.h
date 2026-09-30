@@ -80,7 +80,19 @@ Point calculateNearestGoalLocation(){
  * @brief Finds the toggle closest to this robot.
  * @return Location of the nearest toggle.
  */
-Point calculateNearestToggleLocation();
+Point calculateNearestToggleLocation(){
+    Point nearestPoint = Point(-300,-300); //random off-field point -> can't be chosen
+    double nearestDistance = 300; //random large value -> good lowest dist
+    for(int i = 0; i < 4; i++) {
+        double distance = std::hypot((toggle_points[i].x - chassis.get_X_position()), (toggle_points[i].y - chassis.get_Y_position()));
+        if(distance < nearestDistance){
+            nearestDistance = distance;
+            nearestPoint = toggle_points[i];
+        }
+    }
+    return nearestPoint;
+}  
+
 
 /**
  * @brief Finds the other robot (partner or opponent) closest to this robot.
@@ -105,7 +117,7 @@ void cascade_to_height();
 // ---------------------------------------------------------------------------
 
 /**
- * @brief Runs the intake inward to pull a game element into the robot.
+ * @brief Spins the intake inward to pull a game element into the robot.
  */
 void intake_in();
 
