@@ -83,7 +83,8 @@ Point getNearestRobotPosition();
 // ---------------------------------------------------------------------------
 // Cascade lift
 // ---------------------------------------------------------------------------
-
+void cascade_up();
+void cascade_stop();
 /**
  * @brief Raises or lowers the cascade lift to its scoring height.
  * @note Blocks until the lift reaches the target height.
@@ -93,23 +94,23 @@ void cascade_to_height();
 // ---------------------------------------------------------------------------
 // Intake
 // ---------------------------------------------------------------------------
-
+void intake_in();
+void intake_stop();
 /**
  * @brief Spins the intake inward to pull a game element into the robot.
  */
-void intake_in();
-
+void roller_in();
 /**
  * @brief Runs the intake outward to push a game element out of the robot.
  */
-void intake_out();
-
+void roller_out();
 /**
  * @brief Releases the held game element into the goal.
  * @pre The robot is aligned with a goal and the lift is at scoring height.
  */
 void outtake();
 
+void intake_spin(bool direction, double velocity);
 // ---------------------------------------------------------------------------
 // Claw
 // ---------------------------------------------------------------------------

@@ -75,6 +75,7 @@ void usercontrol(void) {
   Controller.ButtonRight.pressed(claw_arm_down);
   Controller.ButtonR2.pressed(claw_in);
   Controller.ButtonR2.released(claw_out);
+  Controller.ButtonUp.pressed(roller_in); // finish here
 }
 
 /*----------------------------------------------------------------------------*/

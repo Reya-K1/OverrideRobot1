@@ -137,12 +137,21 @@ void intake_stop(){
   Claw.stop();
 }
 
+void intake_in(){
+  Intake.spin(forward);
+  Claw.spin(forward);
+  Roller.spin(forward);
+}
+
 void intake_spin(bool direction, double velocity){
   if(direction == true){
     Intake.spin(forward, velocity, percent);
+    Roller.spin(forward, velocity, percent);
   }
   else{
     Intake.spin(reverse, velocity, percent);
+    Roller.spin(reverse, velocity, percent);
+
   }
 }
 

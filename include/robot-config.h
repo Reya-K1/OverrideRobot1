@@ -17,6 +17,7 @@ extern motor RightCascade;
 extern motor Claw;
 extern motor ClawArm;
 extern motor Intake;
+extern motor Roller;
 
 //Pistons
 
