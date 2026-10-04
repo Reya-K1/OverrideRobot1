@@ -73,9 +73,6 @@ void usercontrol(void) {
   Controller.ButtonL2.released(cascade_stop);
   Controller.ButtonLeft.pressed(claw_arm_up);
   Controller.ButtonRight.pressed(claw_arm_down);
-  Controller.ButtonR2.pressed(claw_in);
-  Controller.ButtonR2.released(claw_out);
-  Controller.ButtonUp.pressed(roller_in); // finish here
 }
 
 /*----------------------------------------------------------------------------*/

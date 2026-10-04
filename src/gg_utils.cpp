@@ -1,10 +1,16 @@
 #include "vex.h"
+#include <cmath>
+#include <vector>
+
 //Field location constants
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7.5;
 const float RIGHT_SENSOR_OFFSET = 6.8;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
+
+// Off-field sentinel meaning "nothing found / unknown"
+static const Point NO_POINT(-300, -300);
 
 //Local methods
 void odom_constants(){
@@ -15,6 +21,7 @@ void odom_constants(){
   chassis.boomerang_lead = .5;
   chassis.drive_min_voltage = 0;
 }
+
 double toRadians(double degrees) {
   return degrees * (M_PI / 180.0);
 }
@@ -36,7 +43,11 @@ double normalizeAngle(double angle) {
  *         A goal with no pins maps to an empty vector.
  */
 PinMap getPinsPerGoal(){
-
+  PinMap pins;
+  for (int i = 0; i < 9; i++) {
+    pins[goal_points[i]] = std::vector<OverrideColor>();  // empty goal
+  }
+  return pins;  // TODO: fill from real sensing
 }
 
 /**
@@ -44,7 +55,11 @@ PinMap getPinsPerGoal(){
  * @return Map from toggle location to its color.
  */
 ToggleMap getAllToggleColors(){
-
+  ToggleMap toggles;
+  for (int i = 0; i < 4; i++) {
+    toggles[toggle_points[i]] = OverrideColor::Yellow;  // default until sensed
+  }
+  return toggles;
 }
 
 /**
@@ -53,23 +68,28 @@ ToggleMap getAllToggleColors(){
  * @return The detected toggle color.
  */
 OverrideColor getToggleColor(){
-
+  return OverrideColor::Yellow;  // TODO: read color sensor
 }
 
-/**
- * @brief Returns the positions of all four robots.
- * @return Array indexed by RobotIndex: [SELF, PARTNER, OPPONENT_1, OPPONENT_2].
- */
-RobotPositions getAllRobotPositions(){
-
-}
+// /**
+//  * @brief Returns the positions of all four robots.
+//  * @return Array indexed by RobotIndex: [SELF, PARTNER, OPPONENT_1, OPPONENT_2].
+//  */
+// RobotPositions getAllRobotPositions(){
+//   RobotPositions positions;
+//   positions[SELF]       = Point(chassis.get_X_position(), chassis.get_Y_position());
+//   positions[PARTNER]    = NO_POINT;  // TODO: fill in if partner data is available
+//   positions[OPPONENT_1] = NO_POINT;
+//   positions[OPPONENT_2] = NO_POINT;
+//   return positions;
+// }
 
 /**
  * @brief Reports what the robot is currently holding.
  * @return A RobotLoad with the cup state and the held pin's color, if any.
  */
 RobotLoad getCurrentLoad(){
-
+  return RobotLoad();  // TODO: no cup, no pin until sensed
 }
 
 // ---------------------------------------------------------------------------
@@ -78,10 +98,10 @@ RobotLoad getCurrentLoad(){
 
 /**
  * @brief Finds the pin closest to this robot.
- * @return Location of the nearest pin.
+ * @return Location of the nearest pin, or NO_POINT if unknown.
  */
 Point getNearestPinLocation(){
-
+  return NO_POINT;  // TODO: implement
 }
 
 /**
@@ -121,10 +141,22 @@ Point calculateNearestToggleLocation(){
 /**
  * @brief Finds the other robot (partner or opponent) closest to this robot.
  * @note This robot's own position is excluded.
- * @return Position of the nearest other robot.
+ * @return Position of the nearest other robot, or NO_POINT if none are known.
  */
 Point getNearestRobotPosition(){
-  
+  RobotPositions positions = getAllRobotPositions();
+  Point nearest = NO_POINT;
+  double nearestDistance = 300;
+  for (int i = PARTNER; i <= OPPONENT_2; i++) {  // skip SELF
+    if (positions[i] == NO_POINT) continue;      // unknown robot
+    double d = std::hypot(positions[i].x - chassis.get_X_position(),
+                          positions[i].y - chassis.get_Y_position());
+    if (d < nearestDistance) {
+      nearestDistance = d;
+      nearest = positions[i];
+    }
+  }
+  return nearest;
 }
 
 
@@ -191,7 +223,7 @@ void cascade_to_height(float height){
   Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
   Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
   Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
-  while (abs(current_pos - target_pos) > 10)
+  while (std::abs(current_pos - target_pos) > 10)
   {
     Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
     Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
@@ -213,6 +245,8 @@ void claw_arm_up(){
 void claw_arm_down(){
   ClawArm.spinToPosition(0,degrees);
 }
+
+
 
 //--------------------------------------------------------------------------------------------------
 // Color Sort Functions
@@ -327,11 +361,15 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
       Controller.rumble("-");
     }
 
+    // Guard against divide-by-zero (nan) when an axis had no valid readings
+    double newX = (countX > 0) ? sumX / countX : chassis.get_X_position();
+    double newY = (countY > 0) ? sumY / countY : chassis.get_Y_position();
+
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
-    Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
+    Brain.Screen.printAt(5,80, "new x: %f", newX);
+    Brain.Screen.printAt(5,100, "new y: %f", newY);
     Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
     Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
     Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
@@ -348,14 +386,17 @@ bool point_out_of_range(float x, float y, float buffer){
   if(x>72-buffer || x<-72+buffer || y>72-buffer || y<-72+buffer){
     return true;
   }
+  // A point is blocked when it falls inside a zone grown by the buffer
   for(int i = 0; i < 4; i++){
-    if(x>loader_zones[i].maxX-buffer || x<loader_zones[i].minX+buffer || y>loader_zones[i].maxY-buffer || y<loader_zones[i].minY+buffer){
-    return true;
+    if(x < loader_zones[i].maxX + buffer && x > loader_zones[i].minX - buffer &&
+       y < loader_zones[i].maxY + buffer && y > loader_zones[i].minY - buffer){
+      return true;
     }
   }
   for(int i = 0; i < 9; i++){
-    if(x>goal_zones[i].maxX-buffer || x<goal_zones[i].minX+buffer || y>goal_zones[i].maxY-buffer || y<goal_zones[i].minY+buffer){
-    return true;
+    if(x < goal_zones[i].maxX + buffer && x > goal_zones[i].minX - buffer &&
+       y < goal_zones[i].maxY + buffer && y > goal_zones[i].minY - buffer){
+      return true;
     }
   }
   // will have to add real-time robot positions if we use lidar
@@ -372,12 +413,12 @@ void square_test() {
 }
 
 void intake_and_score_test(){
-  intake_in();
+  intake_spin(true,100);
   wait(5,sec); //pick up pin and cup
   cascade_to_height(10);
   cascade_stop();
   claw_arm_up();
-  claw_out(); //scored
+  claw_spin(false,100); //scored
 
 }
 
