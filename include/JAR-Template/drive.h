@@ -135,7 +135,11 @@ public:
   //@param heading heading in degrees from starting heading
   //@param velocity velocity out of 12
   //have an x buffer and y buffer para. if the point is in the no
-  void go_to_pos(float x, float y, float velocity, float heading = 0, float xBuffer = 0, float yBuffer = 0);
+  void go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer);
+//Goes to a coordinate on the field with x, y in inches. Ends up at desired heading in degrees.
+  //@param x x coordinate in inches
+  //@param y y coordinate in inches
+  void go_to_pos(float x, float y, float velocity);
 
   void left_swing_to_angle(float angle);
   void left_swing_to_angle(float angle, float swing_max_voltage, float swing_settle_error, float swing_settle_time, float swing_timeout, float swing_kp, float swing_ki, float swing_kd, float swing_starti);

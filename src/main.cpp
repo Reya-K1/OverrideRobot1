@@ -50,7 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  intake_and_score_test();
+  chassis.set_coordinates(0,0,0);
+  chassis.go_to_pos(10,0,10);
   
 }
 
