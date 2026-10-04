@@ -166,11 +166,12 @@ Point getNearestRobotPosition(){
 
 void intake_stop(){
   Intake.stop();
+  Roller.stop();
   Claw.stop();
 }
 
 void intake_in(){
-  Intake.spin(forward);
+  Intake.spin(forward, 90, percent);
   Claw.spin(forward);
   Roller.spin(forward);
 }
