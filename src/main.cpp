@@ -51,7 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   chassis.set_coordinates(-24,-24,0);
-  chassis.go_to_pos(center_goal_point.x, center_goal_point.y, 0);
+  go_to_pos(center_goal_point.x, center_goal_point.y, 0);
   
 }
 

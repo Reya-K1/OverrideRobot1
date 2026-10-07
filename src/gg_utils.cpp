@@ -404,6 +404,19 @@ bool point_out_of_range(float x, float y, float buffer){
   return false;
 }
 
+//Drivetrain Functions
+void go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer){
+  odom_constants();
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading);
+}
+
+
+void go_to_pos(float x, float y, float heading){
+  go_to_pos(x,y,heading, 0, 0, chassis.get_absolute_heading());
+}
+
 
 //testing functions
 void square_test() {

@@ -21,7 +21,7 @@ motor RightCascade = motor(PORT2, ratio6_1, true);
 motor Intake = motor(PORT17, ratio6_1, true);
 motor Claw = motor(PORT10, ratio6_1, true);
 motor ClawArm = motor(PORT1, ratio6_1, false);
-motor Roller = motor(PORT19, ratio6_1, true);
+motor Roller = motor(PORT13, ratio6_1, true);
 
 //Pistons
 

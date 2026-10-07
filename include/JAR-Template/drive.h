@@ -129,17 +129,6 @@ public:
   void drive_distance(float distance, float heading, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout);
   void drive_distance(float distance, float heading, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti);
 
-  //Goes to a coordinate on the field with x, y in inches. Ends up at desired heading in degrees.
-  //@param x x coordinate in inches
-  //@param y y coordinate in inches
-  //@param heading heading in degrees from starting heading
-  //@param velocity velocity out of 12
-  //have an x buffer and y buffer para. if the point is in the no
-  void go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer);
-//Goes to a coordinate on the field with x, y in inches. Ends up at desired heading in degrees.
-  //@param x x coordinate in inches
-  //@param y y coordinate in inches
-  void go_to_pos(float x, float y, float velocity);
 
   void left_swing_to_angle(float angle);
   void left_swing_to_angle(float angle, float swing_max_voltage, float swing_settle_error, float swing_settle_time, float swing_timeout, float swing_kp, float swing_ki, float swing_kd, float swing_starti);
