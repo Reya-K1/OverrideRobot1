@@ -2,12 +2,16 @@
 #include <cmath>
 #include <vector>
 
-//Field location constants
+//Navigation constants
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7.5;
 const float RIGHT_SENSOR_OFFSET = 6.8;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
+const double ROBOT_RADIUS   = 10;   // inches
+const double CLEARANCE      = 1;   // extra safety margin
+const double GOAL_RADIUS    = 3;   // 8x8 zone half-diagonal is ~5.66
+const double OPPONENT_RADIUS = 10;   // other robots, assumed same footprint
 
 // Off-field sentinel meaning "nothing found / unknown"
 static const Point NO_POINT(-300, -300);
@@ -404,18 +408,200 @@ bool point_out_of_range(float x, float y, float buffer){
   return false;
 }
 
+/**
+ * @brief Returns the positions of all four robots.
+ * @note Placeholder: only this robot is tracked. Every other robot is reported
+ *       as NO_POINT ("unknown"), which navBuildObstacles() and
+ *       getNearestRobotPosition() already skip.
+ * @return Array indexed by RobotIndex: [SELF, PARTNER, OPPONENT_1, OPPONENT_2].
+ */
+RobotPositions getAllRobotPositions(){
+  return {{ Point(chassis.get_X_position(), chassis.get_Y_position()),  // SELF
+            NO_POINT,                                                   // PARTNER
+            NO_POINT,                                                   // OPPONENT_1
+            NO_POINT }};                                                // OPPONENT_2
+}
+
 //Drivetrain Functions
-void go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer){
+const double NAV_DETOUR_SCALE   = 1.5;   // detour waypoint offset = radius * scale
+const unsigned long NAV_TIMEOUT_MS = 8000;  // hard deadline for the whole move
+ 
+const int NAV_MAX_STATIC  = 9;                    // matches goal_points[]
+const int NAV_MAX_DYNAMIC = 3;                    // partner + 2 opponents
+const int NAV_MAX_OBS     = NAV_MAX_STATIC + NAV_MAX_DYNAMIC;
+const int NAV_MAX_WP      = 8;                    // start + detours + goal
+ 
+struct NavCircle { double x, y, r; };  // r includes robot radius + clearance
+ 
+struct NavPath {
+  double x[NAV_MAX_WP];
+  double y[NAV_MAX_WP];
+  int n;     // points including start and goal
+  bool ok;   // false => no collision-free path found
+};
+ 
+double navSq(double v) { return v * v; }
+ 
+double navLen(double ax, double ay, double bx, double by) {
+  return std::hypot(bx - ax, by - ay);
+}
+ 
+// Squared distance from P to segment AB; t in [0,1] is the closest parameter.
+double navDistSqPointSeg(double px, double py, double ax, double ay,
+                         double bx, double by, double& t) {
+  const double dx = bx - ax, dy = by - ay;
+  const double len2 = dx * dx + dy * dy;
+  t = (len2 > 1e-6) ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0.0;
+  if (t < 0.0) t = 0.0;
+  if (t > 1.0) t = 1.0;
+  return navSq(px - (ax + t * dx)) + navSq(py - (ay + t * dy));
+}
+ 
+// Finds the first obstacle along AB that the segment passes through.
+// Obstacles that contain A or B are skipped so we can start beside a goal
+// and dock at one (e.g. go_to_pos to a goal's coordinates).
+bool navFirstBlocker(double ax, double ay, double bx, double by,
+                     const NavCircle* obs, int n, int& idx) {
+  double bestT = 2.0;
+  idx = -1;
+  for (int i = 0; i < n; i++) {
+    const double r2 = navSq(obs[i].r);
+    if (navSq(ax - obs[i].x) + navSq(ay - obs[i].y) < r2) continue;
+    if (navSq(bx - obs[i].x) + navSq(by - obs[i].y) < r2) continue;
+    double t;
+    const double d2 = navDistSqPointSeg(obs[i].x, obs[i].y, ax, ay, bx, by, t);
+    if (d2 < r2 && t < bestT) { bestT = t; idx = i; }
+  }
+  return idx >= 0;
+}
+ 
+// A detour waypoint must be on the field, clear of loaders/goals (reusing your
+// point_out_of_range) and outside every keep-out circle (incl. other robots).
+bool navWaypointValid(double x, double y, const NavCircle* obs, int n) {
+  if (point_out_of_range(x, y, ROBOT_RADIUS)) return false;
+  for (int i = 0; i < n; i++) {
+    if (navSq(x - obs[i].x) + navSq(y - obs[i].y) < navSq(obs[i].r)) return false;
+  }
+  return true;
+}
+ 
+// Builds a path from (sx,sy) to (gx,gy), injecting detours until every segment
+// is clear. Plan-time only (not run inside a control loop). No heap use.
+NavPath navPlan(double sx, double sy, double gx, double gy,
+                const NavCircle* obs, int nobs) {
+  NavPath p;
+  p.x[0] = sx; p.y[0] = sy;
+  p.x[1] = gx; p.y[1] = gy;
+  p.n = 2;
+  p.ok = true;
+ 
+  for (int iter = 0; iter < NAV_MAX_WP * 2; iter++) {
+    int seg = -1, oi = -1;
+    for (int i = 0; i < p.n - 1; i++) {
+      if (navFirstBlocker(p.x[i], p.y[i], p.x[i + 1], p.y[i + 1], obs, nobs, oi)) {
+        seg = i;
+        break;
+      }
+    }
+    if (seg < 0) return p;                         // all segments clear
+    if (p.n >= NAV_MAX_WP) { p.ok = false; return p; }
+ 
+    const double ax = p.x[seg],     ay = p.y[seg];
+    const double bx = p.x[seg + 1], by = p.y[seg + 1];
+    const double len = navLen(ax, ay, bx, by);     // > 0 because a blocked segment has A != B
+    const double nx = -(by - ay) / len;            // unit normal to the segment
+    const double ny =  (bx - ax) / len;
+ 
+    // One candidate on each side of the obstacle; keep the shorter valid one.
+    const double off = obs[oi].r * NAV_DETOUR_SCALE;
+    double bestScore = 1e9, wx = 0, wy = 0;
+    for (int s = -1; s <= 1; s += 2) {
+      const double cx = obs[oi].x + s * nx * off;
+      const double cy = obs[oi].y + s * ny * off;
+      double score = navLen(ax, ay, cx, cy) + navLen(cx, cy, bx, by);
+      if (!navWaypointValid(cx, cy, obs, nobs)) score += 1e6;
+      if (score < bestScore) { bestScore = score; wx = cx; wy = cy; }
+    }
+    if (bestScore >= 1e6) { p.ok = false; return p; }   // both sides unusable
+ 
+    for (int i = p.n; i > seg + 1; i--) { p.x[i] = p.x[i - 1]; p.y[i] = p.y[i - 1]; }
+    p.x[seg + 1] = wx;
+    p.y[seg + 1] = wy;
+    p.n++;
+  }
+  p.ok = false;  // iteration cap hit
+  return p;
+}
+ 
+// Goals from goal_points[] plus every known OTHER robot (not SELF, not NO_POINT).
+int navBuildObstacles(NavCircle* out) {
+  int n = 0;
+  for (int i = 0; i < NAV_MAX_STATIC; i++) {
+    out[n].x = goal_points[i].x;
+    out[n].y = goal_points[i].y;
+    out[n].r = GOAL_RADIUS + ROBOT_RADIUS + CLEARANCE;
+    n++;
+  }
+  RobotPositions positions = getAllRobotPositions();
+  for (int i = PARTNER; i <= OPPONENT_2; i++) {
+    if (positions[i] == NO_POINT) continue;        // unknown robot
+    out[n].x = positions[i].x;
+    out[n].y = positions[i].y;
+    out[n].r = OPPONENT_RADIUS + ROBOT_RADIUS + CLEARANCE;
+    n++;
+  }
+  return n;
+}
+ 
+ // namespace
+ 
+//Drivetrain Functions
+/**
+ * @brief Drives to (x, y) then turns to `heading`, routing around goals and
+ *        other robots. Replans from the real pose after every leg so moving
+ *        robots and odometry drift are re-sampled.
+ * @note velocity, xBuffer and yBuffer are currently unused (as before).
+ * @return true if the target was reached; false if no safe path exists or the
+ *         deadline passed. On failure the robot stops where it is and the
+ *         controller rumbles.
+ */
+bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer){
+  (void)velocity; (void)xBuffer; (void)yBuffer;
   odom_constants();
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-  chassis.turn_to_angle(heading);
+  const unsigned long startMs = vex::timer::system();
+  NavCircle obs[NAV_MAX_OBS];
+ 
+  for (int leg = 0; leg < NAV_MAX_WP * 2; leg++) {
+    if (vex::timer::system() - startMs > NAV_TIMEOUT_MS) break;
+ 
+    const int nobs = navBuildObstacles(obs);
+    const double cx = chassis.get_kalman_x_pos();
+    const double cy = chassis.get_kalman_y_pos();
+    const NavPath p = navPlan(cx, cy, x, y, obs, nobs);
+    if (!p.ok) {
+      wait(5,sec);
+      Controller.rumble("-");   // no safe route: don't move, let the caller decide
+      return false;
+    }
+ 
+    // Drive only to the next point (first detour waypoint, or the target).
+    const double tx = p.x[1], ty = p.y[1];
+    chassis.turn_to_point(tx, ty);
+    chassis.drive_distance(std::hypot(tx - cx, ty - cy));
+ 
+    if (p.n == 2) {             // that was the final leg
+      chassis.turn_to_angle(heading);
+      return true;
+    }
+  }
+  Controller.rumble("-");
+  return false;
 }
-
-
-void go_to_pos(float x, float y, float heading){
-  go_to_pos(x,y,heading, 0, 0, chassis.get_absolute_heading());
+ 
+bool go_to_pos(float x, float y, float heading){
+  return go_to_pos(x, y, heading, 0, 0, 0);
 }
+ 
 
 
 //testing functions

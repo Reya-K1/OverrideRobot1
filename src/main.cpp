@@ -50,8 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.set_coordinates(-24,-24,0);
-  go_to_pos(center_goal_point.x, center_goal_point.y, 0);
+  chassis.set_coordinates(-48,48,180);
+  go_to_pos(-48, 0, 180);
   
 }
 
