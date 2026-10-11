@@ -101,7 +101,8 @@ void cascade_stop();
  * @brief Raises or lowers the cascade lift to its scoring height.
  * @note Blocks until the lift reaches the target height.
  */
-void cascade_to_height();
+void cascade_to_height(float height);
+
 
 // ---------------------------------------------------------------------------
 // Intake

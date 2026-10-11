@@ -14,40 +14,25 @@
 inline const Point center_goal_point(0, 0);
 inline const GameObjectZone center_goal_zone(center_goal_point, 8, 8);
 
-// TODO: replace these placeholder coordinates with measured values
-inline const Point blue_front_goal_point(24, 48);
-inline const GameObjectZone blue_front_goal_zone(blue_front_goal_point, 8, 8);
+inline const Point blue_goal_point(48, 24);
+inline const GameObjectZone blue_goal_zone(blue_goal_point, 8, 8);
 
-inline const Point blue_right_goal_point(48, 24);
-inline const GameObjectZone blue_right_goal_zone(blue_right_goal_point, 8, 8);
+inline const Point red_goal_point(-48, -24);
+inline const GameObjectZone red_goal_zone(red_goal_point, 8, 8);
 
-inline const Point red_left_goal_point(-48, -24);
-inline const GameObjectZone red_left_goal_zone(red_left_goal_point, 8, 8);
+inline const Point neutral_blue_goal_point(-24, 48);
+inline const GameObjectZone neutral_blue_goal_zone(neutral_blue_goal_point, 8, 8);
 
-inline const Point red_back_goal_point(-24, -48);
-inline const GameObjectZone red_back_goal_zone(red_back_goal_point, 8, 8);
-
-inline const Point neutral_front_goal_point(-24, 48);
-inline const GameObjectZone neutral_front_goal_zone(neutral_front_goal_point, 8, 8);
-
-inline const Point neutral_right_goal_point(48, -24);
-inline const GameObjectZone neutral_right_goal_zone(neutral_right_goal_point, 8, 8);
-
-inline const Point neutral_left_goal_point(-48, 24);
-inline const GameObjectZone neutral_left_goal_zone(neutral_left_goal_point, 8, 8);
-
-inline const Point neutral_back_goal_point(24, -48);
-inline const GameObjectZone neutral_back_goal_zone(neutral_back_goal_point, 8, 8);
+inline const Point neutral_red_goal_point(24, -48);
+inline const GameObjectZone neutral_red_goal_zone(neutral_red_goal_point, 8, 8);
 
 inline const Point goal_points[] = {
-    center_goal_point, blue_front_goal_point, blue_right_goal_point,
-    red_left_goal_point, red_back_goal_point, neutral_front_goal_point,
-    neutral_right_goal_point, neutral_left_goal_point, neutral_back_goal_point};
+    center_goal_point, blue_goal_point,
+    red_goal_point, neutral_blue_goal_point, neutral_red_goal_point};
 
 inline const GameObjectZone goal_zones[] = {
-    center_goal_zone, blue_front_goal_zone, blue_right_goal_zone,
-    red_left_goal_zone, red_back_goal_zone, neutral_front_goal_zone,
-    neutral_right_goal_zone, neutral_left_goal_zone, neutral_back_goal_zone};
+    center_goal_zone, blue_goal_zone,
+    red_goal_zone, neutral_blue_goal_zone, neutral_red_goal_zone};
 
 // -------------------------------------------------------------- Toggles
 // Thin bars along each wall (width = x extent, length = y extent).
