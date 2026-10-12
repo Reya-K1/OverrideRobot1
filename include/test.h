@@ -2,10 +2,12 @@
 void square_test();
 void turn_test();
 void test_go_to_center_goal();
+void test_go_to_blue_goal();
+void test_go_to_red_goal();
+void test_go_to_neutral_blue_goal();
+void test_go_to_neutral_red_goal();
 
 //Intake and claw testing
 void intake_and_score_test();
 
 //Cascade testing
-
-
