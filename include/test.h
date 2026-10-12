@@ -11,3 +11,6 @@ void test_go_to_neutral_red_goal();
 void intake_and_score_test();
 
 //Cascade testing
+
+//Robot Link testing
+void robot_link_test();

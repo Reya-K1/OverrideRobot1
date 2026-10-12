@@ -50,8 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.set_coordinates(-48,48,180);
-  go_to_pos(-48, 0, 180);
+  robot_link_test();
   
 }
 
@@ -88,10 +87,10 @@ void usercontrol(void) {
 
 #if defined(MANAGER_ROBOT)
 #pragma message("building for the manager")
-ai::robot_link       link( PORT15, "robot_32456_1", linkType::manager );
+ai::robot_link       link( PORT14, "robot_32456_1", linkType::manager );
 #else
 #pragma message("building for the worker")
-ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
+ai::robot_link       link( PORT2, "robot_32456_1", linkType::worker );
 #endif
 
 
