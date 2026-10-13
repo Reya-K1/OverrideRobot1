@@ -70,8 +70,8 @@ void intake_and_score_test(){
 
 //Robot Link Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 void robot_link_test(){
-  #if defined(MANAGER_ROBOT)
-  link.set_remote_location(10.0, 20.0, 90.0, 1);   // manager sends these
+#if defined(MANAGER_ROBOT)
+link.set_remote_location(10.0, 20.0, 90.0, 1);   // manager sends these
 #else
   link.set_remote_location(-10.0, -20.0, 270.0, 1); // worker sends these
 #endif
