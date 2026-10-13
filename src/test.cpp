@@ -70,24 +70,27 @@ void intake_and_score_test(){
 
 //Robot Link Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 void robot_link_test(){
-#if defined(MANAGER_ROBOT)
-link.set_remote_location(10.0, 20.0, 90.0, 1);   // manager sends these
-#else
-  link.set_remote_location(-10.0, -20.0, 270.0, 1); // worker sends these
-#endif
+  while(true){
+  #if defined(MANAGER_ROBOT)
+  link.set_remote_location(10.0, 20.0, 90.0, 1);   // manager sends these
+  #else
+    link.set_remote_location(-10.0, -20.0, 270.0, 1); // worker sends these
+  #endif
 
-float rx, ry, rh;
-link.get_remote_location(rx, ry, rh);
+  float rx, ry, rh;
+  link.get_remote_location(rx, ry, rh);
 
-Brain.Screen.setCursor(1,1);
-Brain.Screen.print("linked: %d      ", link.isLinked());
-Brain.Screen.setCursor(2,1);
-Brain.Screen.print("rx pkts: %d  err: %d  timeouts: %d   ",
-                   link.get_packets(), link.get_errors(), link.get_timeouts());
-Brain.Screen.setCursor(3,1);
-Brain.Screen.print("tx pkts: %d  err: %d   ", link.get_tx_packets(), link.get_tx_errors());
-Brain.Screen.setCursor(4,1);
-Brain.Screen.print("remote: %.1f %.1f %.1f   ", rx, ry, rh);
+  Brain.Screen.setCursor(1,1);
+  Brain.Screen.print("linked: %d      ", link.isLinked());
+  Brain.Screen.setCursor(2,1);
+  Brain.Screen.print("rx pkts: %d  err: %d  timeouts: %d   ",
+                    link.get_packets(), link.get_errors(), link.get_timeouts());
+  Brain.Screen.setCursor(3,1);
+  Brain.Screen.print("tx pkts: %d  err: %d   ", link.get_tx_packets(), link.get_tx_errors());
+  Brain.Screen.setCursor(4,1);
+  Brain.Screen.print("remote: %.1f %.1f %.1f   ", rx, ry, rh);
+  wait(0.1, sec);
+  }
 }
 
 //Matchload Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 

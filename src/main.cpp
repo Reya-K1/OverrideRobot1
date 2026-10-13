@@ -87,7 +87,7 @@ void usercontrol(void) {
 
 #if defined(MANAGER_ROBOT)
 #pragma message("building for the manager")
-ai::robot_link       link( PORT14, "robot_32456_1", linkType::manager );
+ai::robot_link       link( PORT13, "robot_32456_1", linkType::manager );
 #else
 #pragma message("building for the worker")
 ai::robot_link       link( PORT2, "robot_32456_1", linkType::worker );
@@ -127,5 +127,3 @@ int main() {
       this_thread::sleep_for(loop_time);
   }
 }
-
-//hihi
