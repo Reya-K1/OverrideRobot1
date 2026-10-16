@@ -84,7 +84,6 @@ Point getNearestRobotPosition();
   //@param y y coordinate in inches
   //@param heading heading in degrees from starting heading
   //@param velocity velocity out of 12
-  //have an x buffer and y buffer para. if the point is in the no
   bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer);
 //Goes to a coordinate on the field with x, y in inches. Ends up at desired heading in degrees.
   //@param x x coordinate in inches

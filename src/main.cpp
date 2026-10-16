@@ -83,6 +83,7 @@ void usercontrol(void) {
 // The Demo is symetrical, we send the same data and display the same status on both
 // manager and worker robots
 // Comment out the following definition to build for the worker robot
+
 #define  MANAGER_ROBOT    1
 
 #if defined(MANAGER_ROBOT)

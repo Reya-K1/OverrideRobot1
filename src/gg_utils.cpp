@@ -6,12 +6,13 @@
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7.5;
 const float RIGHT_SENSOR_OFFSET = 6.8;
+
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
-const double ROBOT_RADIUS   = 10;   // inches
+const double ROBOT_RADIUS   = 10;  //Both our drivetrains are the same size
 const double CLEARANCE      = 1;   // extra safety margin
-const double GOAL_RADIUS    = 3;   // 8x8 zone half-diagonal is ~5.66
-const double OPPONENT_RADIUS = 10;   // other robots, assumed same footprint
+const double GOAL_RADIUS    = 3;  
+const double OPPONENT_RADIUS = 10;   // assuming 18 inch drivetrains
 
 // Off-field sentinel meaning "nothing found / unknown"
 static const Point NO_POINT(-300, -300);
@@ -423,10 +424,10 @@ RobotPositions getAllRobotPositions(){
 }
 
 //Drivetrain Functions
+
 const double NAV_DETOUR_SCALE   = 1.5;   // detour waypoint offset = radius * scale
-const unsigned long NAV_TIMEOUT_MS = 8000;  // hard deadline for the whole move
- 
-const int NAV_MAX_STATIC  = 9;                    // matches goal_points[]
+const unsigned long NAV_TIMEOUT_MS = 6000;  //it shouldn't take >6 sec to find a path
+const int NAV_MAX_STATIC  = 5;                    // # of goals to avoid  
 const int NAV_MAX_DYNAMIC = 3;                    // partner + 2 opponents
 const int NAV_MAX_OBS     = NAV_MAX_STATIC + NAV_MAX_DYNAMIC;
 const int NAV_MAX_WP      = 8;                    // start + detours + goal
@@ -486,50 +487,63 @@ bool navWaypointValid(double x, double y, const NavCircle* obs, int n) {
 }
  
 // Builds a path from (sx,sy) to (gx,gy), injecting detours until every segment
-// is clear. Plan-time only (not run inside a control loop). No heap use.
+// is clear. Plan-time only (not run inside a control loop).
 NavPath navPlan(double sx, double sy, double gx, double gy,
                 const NavCircle* obs, int nobs) {
+  // Start with the simplest path: a straight line from start to goal
   NavPath p;
-  p.x[0] = sx; p.y[0] = sy;
-  p.x[1] = gx; p.y[1] = gy;
-  p.n = 2;
-  p.ok = true;
- 
-  for (int iter = 0; iter < NAV_MAX_WP * 2; iter++) {
-    int seg = -1, oi = -1;
+  p.x[0] = sx; p.y[0] = sy;   // point 0 = start
+  p.x[1] = gx; p.y[1] = gy;   // point 1 = goal
+  p.n = 2;                    // number of points currently in the path
+  p.ok = true;                // assume success until not
+
+  // Each pass fixes one blocked segment until u reach 8 blocks
+  for (int i = 0; i < NAV_MAX_WP * 2; i++) {
+    // Scan the path for the first segment that runs through an obstacle
+    int seg = -1, oi = -1;    // seg = blocked segment index, oi = which obstacle
     for (int i = 0; i < p.n - 1; i++) {
       if (navFirstBlocker(p.x[i], p.y[i], p.x[i + 1], p.y[i + 1], obs, nobs, oi)) {
         seg = i;
-        break;
+        break;                // fix one segment at a time, then rescan
       }
     }
-    if (seg < 0) return p;                         // all segments clear
-    if (p.n >= NAV_MAX_WP) { p.ok = false; return p; }
- 
+    if (seg < 0) return p;                         // all segments clear -> done
+    if (p.n >= NAV_MAX_WP) { p.ok = false; return p; }  // no room for more waypoints
+
+    // Name the blocked segment's endpoints A -> B
     const double ax = p.x[seg],     ay = p.y[seg];
     const double bx = p.x[seg + 1], by = p.y[seg + 1];
     const double len = navLen(ax, ay, bx, by);     // > 0 because a blocked segment has A != B
-    const double nx = -(by - ay) / len;            // unit normal to the segment
+
+    // Unit vector perpendicular to the segment (points "sideways" off the path)
+    const double nx = -(by - ay) / len;
     const double ny =  (bx - ax) / len;
- 
-    // One candidate on each side of the obstacle; keep the shorter valid one.
-    const double off = obs[oi].r * NAV_DETOUR_SCALE;
-    double bestScore = 1e9, wx = 0, wy = 0;
-    for (int s = -1; s <= 1; s += 2) {
+
+    // Try a detour waypoint on each side of the obstacle and keep the better one
+    const double off = obs[oi].r * NAV_DETOUR_SCALE;   // how far sideways from obstacle center
+    double bestScore = 1e9, wx = 0, wy = 0;            // best (shortest) candidate so far
+    for (int s = -1; s <= 1; s += 2) {                 // s = -1 is one side, s = +1 the other
+      // Candidate waypoint: obstacle center pushed sideways by `off`
       const double cx = obs[oi].x + s * nx * off;
       const double cy = obs[oi].y + s * ny * off;
+
+      // Score = total length of the detour A -> candidate -> B (shorter is better)
       double score = navLen(ax, ay, cx, cy) + navLen(cx, cy, bx, by);
+
+      // Penalize candidates that are off-field or inside another obstacle
       if (!navWaypointValid(cx, cy, obs, nobs)) score += 1e6;
+
       if (score < bestScore) { bestScore = score; wx = cx; wy = cy; }
     }
-    if (bestScore >= 1e6) { p.ok = false; return p; }   // both sides unusable
- 
+    if (bestScore >= 1e6) { p.ok = false; return p; }   // both sides unusable -> give up
+
+    // Make room in the arrays and insert the waypoint between A and B
     for (int i = p.n; i > seg + 1; i--) { p.x[i] = p.x[i - 1]; p.y[i] = p.y[i - 1]; }
     p.x[seg + 1] = wx;
     p.y[seg + 1] = wy;
-    p.n++;
+    p.n++;                    // loop again to check the two new segments
   }
-  p.ok = false;  // iteration cap hit
+  p.ok = false;  // iteration cap hit without finding a clear path
   return p;
 }
  
@@ -566,30 +580,33 @@ int navBuildObstacles(NavCircle* out) {
  *         controller rumbles.
  */
 bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer){
-  (void)velocity; (void)xBuffer; (void)yBuffer;
   odom_constants();
+  //start the clock so we can stop if it takes too long to find a path
   const unsigned long startMs = vex::timer::system();
   NavCircle obs[NAV_MAX_OBS];
- 
-  for (int leg = 0; leg < NAV_MAX_WP * 2; leg++) {
+  for (int i = 0; i < NAV_MAX_WP * 2; i++) { // if we haven't reaches the max detours
+    // stop if the 6 seconddeadline has passed
     if (vex::timer::system() - startMs > NAV_TIMEOUT_MS) break;
- 
+    // Give the robot the list of obstacles
     const int nobs = navBuildObstacles(obs);
+    //Get the robot's current position to plan a path to the target
     const double cx = chassis.get_kalman_x_pos();
     const double cy = chassis.get_kalman_y_pos();
+    //Plan a path to the target
     const NavPath p = navPlan(cx, cy, x, y, obs, nobs);
+    //Check the path
     if (!p.ok) {
       wait(5,sec);
       Controller.rumble("-");   // no safe route: don't move, let the caller decide
       return false;
     }
  
-    // Drive only to the next point (first detour waypoint, or the target).
+    // Drive only to the next point.
     const double tx = p.x[1], ty = p.y[1];
     chassis.turn_to_point(tx, ty);
-    chassis.drive_distance(std::hypot(tx - cx, ty - cy));
+    chassis.drive_distance(std::hypot(tx - cx, ty - cy),chassis.get_absolute_heading(), velocity*12/100, velocity*12/100);
  
-    if (p.n == 2) {             // that was the final leg
+    if (p.n == 2) {             // if that was the final part of the path
       chassis.turn_to_angle(heading);
       return true;
     }
