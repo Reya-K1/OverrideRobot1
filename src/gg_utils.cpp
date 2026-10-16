@@ -566,7 +566,104 @@ int navBuildObstacles(NavCircle* out) {
   }
   return n;
 }
+
+namespace {
  
+const double NAV_FIELD_HALF = 72.0;   // same wall distance point_out_of_range uses
+const double NAV_EPS        = 0.05;   // nudge so a point lands just OUTSIDE a zone
+ 
+// Everything the candidate search needs, bundled to keep the helpers short.
+struct NavTarget {
+  double x, y;                 // original requested endpoint
+  const NavCircle* robots;     // keep-out circles for other robots
+  int nRobots;
+  double bestD, bestX, bestY;  // best valid candidate so far (bestD = squared distance)
+};
+ 
+// A point is a valid endpoint if it is on the field, clear of loaders/goals
+// (same rules as point_out_of_range) and outside every other-robot circle.
+bool navEndpointValid(double x, double y, const NavCircle* robots, int nRobots) {
+  if (point_out_of_range(x, y, ROBOT_RADIUS)) return false;
+  for (int i = 0; i < nRobots; i++) {
+    if (navSq(x - robots[i].x) + navSq(y - robots[i].y) < navSq(robots[i].r)) return false;
+  }
+  return true;
+}
+ 
+// Clamps a candidate to the field, and keeps it if it is valid and closer to
+// the original endpoint than the best candidate found so far.
+void navTryCandidate(NavTarget& t, double cx, double cy) {
+  const double lim = NAV_FIELD_HALF - ROBOT_RADIUS - NAV_EPS;
+  if (cx >  lim) cx =  lim;
+  if (cx < -lim) cx = -lim;
+  if (cy >  lim) cy =  lim;
+  if (cy < -lim) cy = -lim;
+  if (!navEndpointValid(cx, cy, t.robots, t.nRobots)) return;
+ 
+  const double d = navSq(cx - t.x) + navSq(cy - t.y);
+  if (d < t.bestD) { t.bestD = d; t.bestX = cx; t.bestY = cy; }
+}
+ 
+// Candidates for escaping a rectangular zone: slide out through each of its 4 sides.
+void navTryZoneSides(NavTarget& t, const GameObjectZone& z) {
+  const double pad = ROBOT_RADIUS + NAV_EPS;   // zone is grown by the robot radius
+  navTryCandidate(t, z.minX - pad, t.y);   // out the left side
+  navTryCandidate(t, z.maxX + pad, t.y);   // out the right side
+  navTryCandidate(t, t.x, z.minY - pad);   // out the bottom
+  navTryCandidate(t, t.x, z.maxY + pad);   // out the top
+}
+ 
+}  // namespace
+ 
+/**
+ * @brief Moves (x, y) to the nearest point that is safe to drive to.
+ *
+ * "Safe" means on the field, outside the robot-radius-buffered loader and goal
+ * zones (same rules as point_out_of_range), and outside other robots' keep-out
+ * circles. If (x, y) is already safe it is left unchanged.
+ *
+ * Method: build candidate points by pushing the target out of each zone (and
+ * onto the field), discard invalid ones, and keep the one closest to the
+ * original target. Fixed-size, no heap.
+ *
+ * @param x,y  In: requested endpoint. Out: the closest safe endpoint.
+ * @return true if (x, y) is now safe (unchanged or adjusted); false if no safe
+ *         point was found, in which case x and y are left untouched.
+ */
+bool closest_safe_point(float& x, float& y) {
+  NavCircle obs[NAV_MAX_OBS];
+  const int nobs = navBuildObstacles(obs);   // goals first, then other robots
+ 
+  NavTarget t;
+  t.x = x;  t.y = y;
+  t.robots  = obs + NAV_MAX_STATIC;          // skip the goal entries
+  t.nRobots = nobs - NAV_MAX_STATIC;
+  t.bestD = 1e18;  t.bestX = x;  t.bestY = y;
+ 
+  // Already safe: nothing to do.
+  if (navEndpointValid(t.x, t.y, t.robots, t.nRobots)) return true;
+ 
+  navTryCandidate(t, t.x, t.y);                        // just clamp onto the field
+  for (int i = 0; i < 4; i++) navTryZoneSides(t, loader_zones[i]);
+  for (int i = 0; i < 9; i++) navTryZoneSides(t, goal_zones[i]);
+ 
+  // Other robots: push straight away from each robot's center.
+  for (int i = 0; i < t.nRobots; i++) {
+    double dx = t.x - t.robots[i].x;
+    double dy = t.y - t.robots[i].y;
+    double dist = std::hypot(dx, dy);
+    if (dist < 1e-6) { dx = 1.0; dy = 0.0; dist = 1.0; }   // exactly on top: pick +x
+    const double push = t.robots[i].r + NAV_EPS;
+    navTryCandidate(t, t.robots[i].x + dx / dist * push,
+                       t.robots[i].y + dy / dist * push);
+  }
+ 
+  if (t.bestD >= 1e18) return false;   // boxed in: no valid candidate
+  x = (float)t.bestX;
+  y = (float)t.bestY;
+  return true;
+}
+
  // namespace
  
 //Drivetrain Functions
@@ -581,6 +678,8 @@ int navBuildObstacles(NavCircle* out) {
  */
 bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, float yBuffer){
   odom_constants();
+  //check if the point is in a no-go zone. If it is, go to the closest avilable point
+  if (!closest_safe_point(x, y)) { Controller.rumble("-"); return false; }
   //start the clock so we can stop if it takes too long to find a path
   const unsigned long startMs = vex::timer::system();
   NavCircle obs[NAV_MAX_OBS];
