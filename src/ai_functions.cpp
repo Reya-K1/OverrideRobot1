@@ -22,7 +22,7 @@ using namespace std;
 
 // Calculates the distance to the coordinates from the current robot position
 double distanceTo(double target_x, double target_y){
-    double distance = sqrt(pow((target_x - GPS.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPS.yPosition(vex::distanceUnits::cm)), 2));
+    double distance = sqrt(pow((target_x - GPSSensor.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPSSensor.yPosition(vex::distanceUnits::cm)), 2));
     return distance;
 }
 
@@ -52,34 +52,11 @@ double calculateBearing(double currX, double currY, double targetX, double targe
     return bearing_deg;
 }
 
-// Turns the robot to face the angle specified, taking into account a tolerance and speed of turn.
-void turnTo(double angle, int tolerance, int speed){
-    double current_heading = GPS.heading();
-    double angle_to_turn = angle - current_heading;
-
-    // Normalize the angle to the range [-180, 180]
-    while (angle_to_turn > 180) angle_to_turn -= 360;
-    while (angle_to_turn < -180) angle_to_turn += 360;
-
-    // Determine the direction to turn (left or right)
-    turnType direction = angle_to_turn > 0 ? turnType::right : turnType::left;
-    Drivetrain.turn(direction, speed, velocityUnits::pct);
-    while (1) {
-    
-        current_heading = GPS.heading();
-        // Check if the current heading is within a tolerance of degrees to the target
-        if (current_heading > (angle - tolerance) && current_heading < (angle + tolerance)) {
-            break;
-        }
-
-    }
-    Drivetrain.stop();
-}
 
 // Moves the robot toward the target at the specificed heading, for a distance at a given speed.
 void driveFor(int heading, double distance, int speed){
     // Determine the smallest degree of turn
-    double angle_to_turn = heading - GPS.heading();
+    double angle_to_turn = heading - GPSSensor.heading();
     while (angle_to_turn > 180) angle_to_turn -= 360;
     while (angle_to_turn < -180) angle_to_turn += 360;
 
@@ -93,35 +70,37 @@ void driveFor(int heading, double distance, int speed){
         angle_to_turn += angle_to_turn > 0 ? 180 : -180;
         direction = directionType::fwd;
     }
-
-    Drivetrain.driveFor(direction, distance, vex::distanceUnits::cm, speed, velocityUnits::pct);
+    if(direction == directionType::rev){
+        distance = -1*distance;
+    }
+    chassis.drive_distance((float)distance);
 }
 
 // Method that moves to a given (x,y) position and a desired target theta to finish movement facing
 void moveToPosition(double target_x, double target_y, double target_theta = -1) {
     // Calculate the angle to turn to face the target
-    double initialHeading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
+    double initialHeading = calculateBearing(GPSSensor.xPosition(distanceUnits::cm), GPSSensor.yPosition(distanceUnits::cm), target_x, target_y);
     // Turn to face the target
     //turnTo(intialHeading, 3, 10);
-    Drivetrain.turnToHeading(initialHeading, rotationUnits::deg, 10, velocityUnits::pct);
+    chassis.turn_to_angle(initialHeading);
     double distance = distanceTo(target_x, target_y);
     // Move to the target, only 30% of total distance to account for error
     driveFor(initialHeading, distance*0.3, 30);
 
     // Recalculate the heading and distance to the target
-    double heading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
+    double heading = calculateBearing(GPSSensor.xPosition(distanceUnits::cm), GPSSensor.yPosition(distanceUnits::cm), target_x, target_y);
     //turnTo(heading, 3, 10);
-    Drivetrain.turnToHeading(heading, rotationUnits::deg, 10, velocityUnits::pct);
+    chassis.turn_to_angle(initialHeading);
     distance = distanceTo(target_x, target_y);
     // Move to the target, completing the remaining distance
     driveFor(heading, distance, 20);
 
     // Turn to the final target heading if specified, otherwise use current heading
     if (target_theta == -1){
-        target_theta = GPS.heading();
+        target_theta = GPSSensor.heading();
     }
     //turnTo(target_theta, 2, 10);
-    Drivetrain.turnToHeading(target_theta, rotationUnits::deg, 10, velocityUnits::pct);
+    chassis.turn_to_angle(target_theta);
 }
 
 // Function to find the target object based on type and return its record
@@ -147,10 +126,9 @@ void goToObject(OBJECT type){
     DETECTION_OBJECT target = findTarget(type);
     // If no target found, turn and try to find again
     if (target.mapLocation.x == 0 && target.mapLocation.y == 0){
-        //Drivetrain.turnFor(45, rotationUnits::deg, 50, velocityUnits::pct);
-        Drivetrain.turn(turnType::left);
+        chassis.turn_to_angle(chassis.get_absolute_heading() +45);
         wait(2, sec);
-        Drivetrain.stop();
+        chassis.drive_stop(coast);
         target = findTarget(type);
     }
     // Move to the detected target's position
