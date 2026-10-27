@@ -15,13 +15,14 @@
 #include "ai_functions.h"
 #include <string>
 #include <iostream>
-
+#include <limits>
 using namespace vex;
+using namespace std;
 
 
 // Calculates the distance to the coordinates from the current robot position
 double distanceTo(double target_x, double target_y){
-    double distance = sqrt(pow((target_x - GPSSensor.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPSSensor.yPosition(vex::distanceUnits::cm)), 2));
+    double distance = sqrt(pow((target_x - GPS.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPS.yPosition(vex::distanceUnits::cm)), 2));
     return distance;
 }
 
@@ -51,41 +52,88 @@ double calculateBearing(double currX, double currY, double targetX, double targe
     return bearing_deg;
 }
 
+// Turns the robot to face the angle specified, taking into account a tolerance and speed of turn.
+void turnTo(double angle, int tolerance, int speed){
+    double current_heading = GPS.heading();
+    double angle_to_turn = angle - current_heading;
+
+    // Normalize the angle to the range [-180, 180]
+    while (angle_to_turn > 180) angle_to_turn -= 360;
+    while (angle_to_turn < -180) angle_to_turn += 360;
+
+    // Determine the direction to turn (left or right)
+    turnType direction = angle_to_turn > 0 ? turnType::right : turnType::left;
+    Drivetrain.turn(direction, speed, velocityUnits::pct);
+    while (1) {
+    
+        current_heading = GPS.heading();
+        // Check if the current heading is within a tolerance of degrees to the target
+        if (current_heading > (angle - tolerance) && current_heading < (angle + tolerance)) {
+            break;
+        }
+
+    }
+    Drivetrain.stop();
+}
+
+// Moves the robot toward the target at the specificed heading, for a distance at a given speed.
+void driveFor(int heading, double distance, int speed){
+    // Determine the smallest degree of turn
+    double angle_to_turn = heading - GPS.heading();
+    while (angle_to_turn > 180) angle_to_turn -= 360;
+    while (angle_to_turn < -180) angle_to_turn += 360;
+
+    // Decide whether to move forward or backward
+    // Allos for a 5 degree margin of error that defaults to forward
+    directionType direction = fwd;
+    if (std::abs(angle_to_turn) > 105) {
+        angle_to_turn += angle_to_turn > 0 ? -180 : 180;
+        direction = directionType::rev;
+    } else if (std::abs(angle_to_turn) < 75) {
+        angle_to_turn += angle_to_turn > 0 ? 180 : -180;
+        direction = directionType::fwd;
+    }
+
+    Drivetrain.driveFor(direction, distance, vex::distanceUnits::cm, speed, velocityUnits::pct);
+}
 
 // Method that moves to a given (x,y) position and a desired target theta to finish movement facing
 void moveToPosition(double target_x, double target_y, double target_theta = -1) {
     // Calculate the angle to turn to face the target
-    double initialHeading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
+    double initialHeading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
     // Turn to face the target
     //turnTo(intialHeading, 3, 10);
-    chassis.turn_to_angle(initialHeading,1.5);
+    Drivetrain.turnToHeading(initialHeading, rotationUnits::deg, 10, velocityUnits::pct);
     double distance = distanceTo(target_x, target_y);
     // Move to the target, only 30% of total distance to account for error
-    chassis.drive_distance(distance*0.3, initialHeading,4,4);
+    driveFor(initialHeading, distance*0.3, 30);
+
     // Recalculate the heading and distance to the target
-    double heading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
+    double heading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
     //turnTo(heading, 3, 10);
-    chassis.turn_to_angle(heading,3);
+    Drivetrain.turnToHeading(heading, rotationUnits::deg, 10, velocityUnits::pct);
     distance = distanceTo(target_x, target_y);
     // Move to the target, completing the remaining distance
-    chassis.drive_distance(distance, heading, 3, 3);
-    // // Turn to the final target heading if specified, otherwise use current heading
-    // if (target_theta == -1){
-    //     target_theta = chassis.get_kalman_heading();
-    // }
+    driveFor(heading, distance, 20);
+
+    // Turn to the final target heading if specified, otherwise use current heading
+    if (target_theta == -1){
+        target_theta = GPS.heading();
+    }
     //turnTo(target_theta, 2, 10);
-    chassis.turn_to_angle(target_theta,1.2);
+    Drivetrain.turnToHeading(target_theta, rotationUnits::deg, 10, velocityUnits::pct);
 }
 
 // Function to find the target object based on type and return its record
 DETECTION_OBJECT findTarget(OBJECT type){
-    DETECTION_OBJECT target;
+    DETECTION_OBJECT target = {};
     static AI_RECORD local_map;
     jetson_comms.get_data(&local_map);
     double lowestDist = 1000000;
     // Iterate through detected objects to find the closest target of the specified type
     for(int i = 0; i < local_map.detectionCount; i++) {
-        double distance = distanceTo(local_map.detections[i].mapLocation.x, local_map.detections[i].mapLocation.y);
+        double distance = distanceTo(local_map.detections[i].mapLocation.x * 100, 
+            local_map.detections[i].mapLocation.y * 100);
         if (distance < lowestDist && local_map.detections[i].classID == (int) type) {
             target = local_map.detections[i];
             lowestDist = distance;
@@ -94,71 +142,45 @@ DETECTION_OBJECT findTarget(OBJECT type){
     return target;
 }
 
-int numObjects(){
-    static AI_RECORD local_map;
-    jetson_comms.get_data(&local_map);
-    return local_map.detectionCount;
-}
-
 // Function to drive to an object based on detection
 void goToObject(OBJECT type){
     DETECTION_OBJECT target = findTarget(type);
     // If no target found, turn and try to find again
     if (target.mapLocation.x == 0 && target.mapLocation.y == 0){
         //Drivetrain.turnFor(45, rotationUnits::deg, 50, velocityUnits::pct);
-        chassis.turn_to_angle(45);
-        wait(2,seconds);
-        chassis.drive_stop(hold);
+        Drivetrain.turn(turnType::left);
+        wait(2, sec);
+        Drivetrain.stop();
         target = findTarget(type);
     }
     // Move to the detected target's position
     moveToPosition(target.mapLocation.x*100, target.mapLocation.y*100);
 }
 
-double distFromStack() {  
-    static AI_RECORD local_map;
-    jetson_comms.get_data(&local_map);
-    DETECTION_OBJECT nearestHighBlock = local_map.detections[0];
-    for(int i = 0; i < local_map.detectionCount; i++) {
-        int counter = 0;
-        double currentX = local_map.detections[i].mapLocation.x;
-        double currentY = local_map.detections[i].mapLocation.y;
-        for(int j = 0; j < local_map.detectionCount; j++) {
-            if(currentX >= local_map.detections[j].mapLocation.x-0.05 && currentX <= local_map.detections[j].mapLocation.x+0.05 &&
-                currentY >= local_map.detections[j].mapLocation.y-0.05 && currentY <= local_map.detections[j].mapLocation.y+0.05 && j != i){
-                counter++;
-                if(local_map.detections[j].mapLocation.z > nearestHighBlock.mapLocation.z && local_map.detections[j].depth < nearestHighBlock.depth){
-                    nearestHighBlock = local_map.detections[j];
-                }
-                if(counter >= 2){
-                   return nearestHighBlock.depth;
-                }
-            }
-        }
-
-    }
-   return -1;
-}
-
+// Array of all goal coordinates
+GOAL goals[] = {
+    {61, 122},
+    {122, 61},
+    {61, -122},
+    {122, -61},
+    {-61, -122},
+    {-122, -61},
+    {-61, 122},
+    {-122, 61}
+};
 
 void goToGoal() {
-    int closestGoalX = 0;
-    int closestGoalY = 0;
-    int heading = 0;
+    GOAL closestGoal = goals[0];
+    float min_dist = std::numeric_limits<float>::max();
 
-    if (distanceTo(122, 0) < distanceTo(-122, 0)) {
-        closestGoalX = 122;
-        heading = 90;
-    } else {
-        closestGoalX = -122;
-        heading = 270;
-    }
-    if (distanceTo(0, 122) < distanceTo(0, -122)) {
-        closestGoalY = 122;
-    } else {
-        closestGoalY = -122;
+    for (int i = 0; i < (int)(sizeof(goals) / sizeof(goals[0])); i++) {
+        float dist = distanceTo(goals[i].x, goals[i].y);
+        if (dist < min_dist) {
+            min_dist = dist;
+            closestGoal = goals[i];
+        }
     }
 
-    moveToPosition(closestGoalX, closestGoalY, heading);
+    moveToPosition(closestGoal.x, closestGoal.y);
 
 }

@@ -9,14 +9,23 @@
 /*    Description:  Header for AI robot movement functions                    */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-#pragma once
+
 #include <vex.h>
 #include <robot-config.h>
 
 enum OBJECT {
-    BallBlue,
-    BallRed
+    RedBluePin,
+    BlueYellowPin,
+    RedYellowPin,
+    YellowPin,
+    Cup
 };
+
+typedef struct {
+    double x;
+    double y;
+    double rotations; // Number of motor rotations needed for the arm to reach the goal
+} GOAL;
 
 using namespace vex;
 
@@ -32,8 +41,11 @@ DETECTION_OBJECT findTarget(OBJECT type);
 // Drives to the closest specified object
 void goToObject(OBJECT type);
 
-double distFromStack();
-
+// Drive robot to the closest goal
 void goToGoal();
 
-int numObjects();
+// Turns the robot to a specific angle with given tolerance and speed
+void turnTo(double angle, int tolerance, int speed);
+
+// Drives the robot in a specified heading for a given distance and speed
+void driveFor(int heading, double distance, int speed);
