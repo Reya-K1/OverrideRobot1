@@ -150,3 +150,4 @@ void claw_out();
 //Testing scenarios
 void odom_constants();
 
+void claw_spin(bool direction, double velocity);

@@ -14,12 +14,13 @@ extern motor RightBackTop;
 //Scoring motors
 extern motor LeftCascade;
 extern motor RightCascade;
-extern motor Claw;
 extern motor ClawArm;
 extern motor Intake;
 extern motor Roller;
 
 //Pistons
+extern digital_out ClawSpinner;
+extern digital_out Claw;
 
 //Sensors
 extern gps GPSSensor;
@@ -29,4 +30,4 @@ extern distance LeftDistance;
 extern distance RightDistance;
 extern rotation CascadeRotation;
 
-void  vexcodeInit(void);
+void vexcodeInit(void);

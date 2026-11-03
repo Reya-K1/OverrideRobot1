@@ -19,11 +19,12 @@ motor RightBackTop = motor(PORT6, ratio6_1, true);
 motor LeftCascade = motor(PORT10, ratio6_1, false);
 motor RightCascade = motor(PORT2, ratio6_1, true);
 motor Intake = motor(PORT17, ratio6_1, true);
-motor Claw = motor(PORT1, ratio6_1, true);
-motor ClawArm = motor(PORT1, ratio6_1, false);
+motor ClawArm = motor(PORT9, ratio6_1, false);
 motor Roller = motor(PORT20, ratio6_1, false);
 
 //Pistons
+digital_out ClawSpinner = digital_out(Brain.ThreeWirePort.G);
+digital_out Claw = digital_out(Brain.ThreeWirePort.H);
 
 //Sensors
 gps GPSSensor = gps(PORT21, 0.00, -7.00, inches, 180.00);
@@ -39,7 +40,6 @@ void vexcodeInit( void ) {
   RightCascade.setVelocity(90, percent);
   Intake.setVelocity(100, percent);
   Roller.setVelocity(100,percent);
-  Claw.setVelocity(90, percent);
   ClawArm.setPosition(0, degrees);
   ClawArm.setVelocity(90, percent);
   InertialSensor.calibrate();

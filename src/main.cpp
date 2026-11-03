@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  robot_link_test();
+  
   
 }
 
@@ -71,6 +71,8 @@ void usercontrol(void) {
   Controller.ButtonL1.released(intake_stop);
   Controller.ButtonL2.pressed(cascade_up);
   Controller.ButtonL2.released(cascade_stop);
+  Controller.ButtonR1.pressed(claw_in);
+  Controller.ButtonR2.pressed(claw_out);
   Controller.ButtonLeft.pressed(claw_arm_up);
   Controller.ButtonRight.pressed(claw_arm_down);
 }

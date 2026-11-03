@@ -102,3 +102,22 @@ void matchload_test(){
   chassis.drive_distance(-8); //back away to make pin flat
   chassis.drive_distance(7); //pick up pin
 }
+
+//Overall Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+void show_and_tell(){
+  chassis.set_coordinates(-62,-48,90);
+  chassis.drive_distance(10);
+  chassis.turn_to_angle(180); 
+  chassis.drive_distance(12); 
+  chassis.turn_to_angle(90); 
+  cascade_to_height(0);
+  claw_out();
+  chassis.drive_distance(12); 
+  wait(0.5, sec);
+  claw_in();
+  wait(0.5, sec);
+  chassis.drive_distance(-6);
+  go_to_pos(-48,-24,90);
+  cascade_to_height(5);
+  claw_in();
+}

@@ -172,13 +172,11 @@ Point getNearestRobotPosition(){
 void intake_stop(){
   Intake.stop();
   Roller.stop();
-  Claw.stop();
 }
 
 void intake_in(){
   Intake.spin(forward, 90, percent);
-  Claw.spin(forward);
-  Roller.spin(forward);
+  Roller.spin(forward, 90, percent);
 }
 
 void intake_spin(bool direction, double velocity){
@@ -193,13 +191,20 @@ void intake_spin(bool direction, double velocity){
   }
 }
 
-void claw_spin(bool direction, double velocity){
-  if(direction == true){
-    Claw.spin(forward, velocity, percent);
-  }
-  else{
-    Claw.spin(reverse, velocity, percent);
-  }
+void claw_in(){
+  Claw.set(false);
+}
+
+void claw_out(){
+  Claw.set(true);
+}
+
+void claw_rightside_up(){
+  ClawSpinner.set(true);
+}
+
+void claw_upside_down(){
+  ClawSpinner.set(false);
 }
 
 void cascade_up(){
