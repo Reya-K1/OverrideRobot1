@@ -207,6 +207,25 @@ void claw_upside_down(){
   ClawSpinner.set(false);
 }
 
+//DO NOT USE UNLESS YOU MEAN TO RESET ROTATION
+void cascade_setup_start_of_game(){
+  CascadeRotation.resetPosition();
+}
+
+//DO NOT USE UNLESS YOU MEAN TO RESET ROTATION
+void claw_arm_setup_start_of_game(){
+  ArmRotation.resetPosition();
+}
+
+void cascade_to_ground_pickup(){
+  cascade_to_height(0);
+  
+}
+
+void cascade_to_intake_pickup(){
+  cascade_to_height(1.5);
+}
+
 void cascade_up(){
   LeftCascade.spin(forward);
   RightCascade.spin(forward);
@@ -226,16 +245,17 @@ void cascade_down(){
 }
 
 void cascade_to_height(float height){
-  const float SPOOL_CIRCUM = 0.75 * M_PI;
-  float spool_degrees = (height/SPOOL_CIRCUM) * 360;
+  const float SPOOL_CIRCUM = 0.35 * M_PI;
+  float spool_degrees = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages 
   float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
   float target_pos = current_pos + spool_degrees;
-  //Brain.Screen.clearScreen();
+  
   Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
   Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
   Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
   while (std::abs(current_pos - target_pos) > 10)
   {
+    Brain.Screen.clearScreen();
     Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
     Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
     Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
@@ -250,13 +270,37 @@ void cascade_to_height(float height){
   
 }
 
-void claw_arm_up(){
-  ClawArm.spin(forward);
-}
-void claw_arm_down(){
-  ClawArm.spinToPosition(0,degrees);
+
+void arm_to_angle(float target_angle) {
+  float current_pos = ArmRotation.position(rotationUnits::deg);
+  int i = 0;
+  
+  // Loop until the arm is within 2 degrees of the target (with a 500-iteration timeout safety)
+  while (std::abs(current_pos - target_angle) > 2.0 && i < 500) {
+    current_pos = ArmRotation.position(rotationUnits::deg);
+    
+    if (current_pos < target_angle) {
+      ClawArm.spin(forward);   // Replace with your motor move command if named differently
+    } else {
+      ClawArm.spin(reverse); // Replace with your motor reverse command if named differently
+    }
+    i++;
+    wait(0.01, sec);
+  }
+  ClawArm.stop(); // Stop the motor once reached
 }
 
+void claw_arm_to_score(){
+  arm_to_angle(85);
+}
+
+void claw_arm_to_intake_pickup(){
+  arm_to_angle(0);
+}
+
+void claw_arm_to_ground_pickup(){
+  arm_to_angle(80);
+}
 
 
 //--------------------------------------------------------------------------------------------------

@@ -29,5 +29,7 @@ extern distance BackDistance;
 extern distance LeftDistance;
 extern distance RightDistance;
 extern rotation CascadeRotation;
+extern rotation ArmRotation;
+
 
 void vexcodeInit(void);

@@ -51,7 +51,6 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   
-  
 }
 
 void auto_Interaction(void) {
