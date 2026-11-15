@@ -207,6 +207,18 @@ void claw_upside_down(){
   ClawSpinner.set(false);
 }
 
+void claw_arm_up(){
+  ClawArm.spin(forward);
+}
+
+void claw_arm_down(){
+  ClawArm.spin(reverse);
+}
+
+void claw_arm_stop(){
+  ClawArm.stop(hold);
+}
+
 //DO NOT USE UNLESS YOU MEAN TO RESET ROTATION
 void cascade_setup_start_of_game(){
   CascadeRotation.resetPosition();

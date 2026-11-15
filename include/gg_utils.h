@@ -101,7 +101,10 @@ void cascade_stop();
  * @note Blocks until the lift reaches the target height.
  */
 void cascade_to_height(float height);
+void cascade_setup_start_of_game();
 
+void cascade_to_intake_pickup();
+void cascade_to_ground_pickup();
 
 // ---------------------------------------------------------------------------
 // Intake
@@ -137,6 +140,8 @@ void claw_arm_up();
  */
 void claw_arm_down();
 
+void claw_arm_stop();
+
 /**
  * @brief Closes the claw to grip a game element.
  */
@@ -146,6 +151,10 @@ void claw_in();
  * @brief Opens the claw to release a game element.
  */
 void claw_out();
+
+void claw_rightside_up();
+void claw_upside_down();
+
 
 //Testing scenarios
 void odom_constants();

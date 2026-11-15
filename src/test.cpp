@@ -105,19 +105,16 @@ void matchload_test(){
 
 //Overall Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void show_and_tell(){
-  chassis.set_coordinates(-62,-48,90);
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(180); 
-  chassis.drive_distance(12); 
-  chassis.turn_to_angle(90); 
-  cascade_to_height(0);
+  cascade_setup_start_of_game();
+  chassis.set_coordinates(-48,48,0);
+  cascade_to_ground_pickup();
+  claw_arm_up();
   claw_out();
-  chassis.drive_distance(12); 
-  wait(0.5, sec);
+  go_to_pos(-48,60,-90);
+  chassis.drive_distance(8);
   claw_in();
-  wait(0.5, sec);
-  chassis.drive_distance(-6);
-  go_to_pos(-48,-24,90);
-  cascade_to_height(5);
-  claw_in();
+  chassis.drive_distance(-8);
+  cascade_to_height(10);
+  go_to_pos(-34,48,-90);
+  claw_out();
 }
