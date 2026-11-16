@@ -115,10 +115,9 @@ void show_and_tell(){
   chassis.drive_distance(-18);
   claw_in();
   wait(2,sec);
-  cascade_up();
-  wait(2,sec);
-  cascade_stop();
   chassis.drive_distance(24);
+  cascade_up();
+  cascade_stop();
   chassis.turn_to_angle(-45);
   claw_out();
 }
