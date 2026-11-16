@@ -19,7 +19,7 @@ motor RightBackTop = motor(PORT4, ratio6_1, true);
 motor LeftCascade = motor(PORT10, ratio6_1, false);
 motor RightCascade = motor(PORT2, ratio6_1, true);
 motor Intake = motor(PORT17, ratio6_1, true);
-motor ClawArm = motor(PORT9, ratio6_1, false);
+motor ClawArm = motor(PORT9, ratio6_1, true);
 motor Roller = motor(PORT20, ratio6_1, false);
 
 //Pistons

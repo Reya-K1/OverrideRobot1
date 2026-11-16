@@ -191,11 +191,11 @@ void intake_spin(bool direction, double velocity){
   }
 }
 
-void claw_in(){
+void claw_out(){
   Claw.set(false);
 }
 
-void claw_out(){
+void claw_in(){
   Claw.set(true);
 }
 
