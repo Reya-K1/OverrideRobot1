@@ -105,6 +105,7 @@ void matchload_test(){
 
 //Overall Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void show_and_tell(){
+  //start at (-48,48) facing 180, picks up from loader and scores on goal closest
   cascade_setup_start_of_game();
   chassis.set_coordinates(-48,48,0);
   wait(0.1, sec);
@@ -112,11 +113,12 @@ void show_and_tell(){
   claw_out();
   chassis.drive_distance(10);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(-18);
+  chassis.drive_distance(-18); //in front of loader
   claw_in();
   wait(2,sec);
   chassis.drive_distance(24);
   cascade_up();
+  wait(2,sec);
   cascade_stop();
   chassis.turn_to_angle(-45);
   claw_out();
