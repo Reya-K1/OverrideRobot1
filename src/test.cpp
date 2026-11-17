@@ -107,16 +107,15 @@ void matchload_test(){
 void show_and_tell(){
   //start at (-48,48) facing 180, picks up from loader and scores on goal closest
   cascade_setup_start_of_game();
-  chassis.set_coordinates(-48,48,0);
+  chassis.set_coordinates(48,-48,180);
   wait(0.1, sec);
   claw_arm_up(); 
   claw_out();
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(-18); //in front of loader
+  go_to_pos(48,-58, 90);
+  go_to_pos(52,-58, 90); //in front of loader
   claw_in();
   wait(2,sec);
-  chassis.drive_distance(24);
+  go_to_pos(28,-58, 90); //in front of goal
   cascade_up();
   wait(2,sec);
   cascade_stop();
