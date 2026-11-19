@@ -782,6 +782,26 @@ bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, f
 bool go_to_pos(float x, float y, float heading){
   return go_to_pos(x, y, heading, 0, 0, 0);
 }
+
+
+void close_claw(){
+  wait(200, msec);
+
+  bool passing = false;
+
+  while(!passing) {
+    Brain.Screen.clearScreen();
+    Brain.Screen.print(Roller.current(amp));
+    if (Roller.current(amp) >= 1) {
+      claw_in();
+      passing = true;
+      break;
+    }
+
+  }
+
+}
+
  
 
 

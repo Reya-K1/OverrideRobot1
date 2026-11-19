@@ -160,3 +160,5 @@ void claw_upside_down();
 void odom_constants();
 
 void claw_spin(bool direction, double velocity);
+
+void close_claw();
