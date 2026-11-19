@@ -49,7 +49,7 @@ double normalizeAngle(double angle) {
  */
 PinMap getPinsPerGoal(){
   PinMap pins;
-  for (int i = 0; i < 9; i++) {
+  for (int i = 0; i < 5; i++) {
     pins[goal_points[i]] = std::vector<OverrideColor>();  // empty goal
   }
   return pins;  // TODO: fill from real sensing
@@ -779,5 +779,3 @@ bool go_to_pos(float x, float y, float heading){
   return go_to_pos(x, y, heading, 0, 0, 0);
 }
  
-
-
