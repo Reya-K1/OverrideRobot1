@@ -134,7 +134,7 @@ void intake_spin(bool direction, double velocity);
  * @brief Raises the claw arm to its up position.
  */
 void claw_arm_up();
-
+void claw_arm_up_angle();
 /**
  * @brief Lowers the claw arm to its down position.
  */
@@ -160,3 +160,5 @@ void claw_upside_down();
 void odom_constants();
 
 void claw_spin(bool direction, double velocity);
+
+void close_claw();

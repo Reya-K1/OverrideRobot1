@@ -219,6 +219,10 @@ void claw_arm_stop(){
   ClawArm.stop(hold);
 }
 
+void claw_arm_up_angle(){
+  ClawArm.spin(forward);
+}
+
 //DO NOT USE UNLESS YOU MEAN TO RESET ROTATION
 void cascade_setup_start_of_game(){
   CascadeRotation.resetPosition();
@@ -778,4 +782,25 @@ bool go_to_pos(float x, float y, float heading, float velocity, float xBuffer, f
 bool go_to_pos(float x, float y, float heading){
   return go_to_pos(x, y, heading, 0, 0, 0);
 }
+
+
+void close_claw(){
+  wait(200, msec);
+
+  bool passing = false;
+
+  while(!passing) {
+    Brain.Screen.clearScreen();
+    Brain.Screen.print(Roller.current(amp));
+    if (Roller.current(amp) >= 1) {
+      wait(0.5, seconds);
+      claw_in();
+      passing = true;
+      break;
+    }
+
+  }
+
+}
+
  
