@@ -49,8 +49,15 @@ double normalizeAngle(double angle) {
  */
 PinMap getPinsPerGoal(){
   PinMap pins;
-  for (int i = 0; i < 5; i++) {
-    pins[goal_points[i]] = std::vector<OverrideColor>();  // empty goal
+  static AI_RECORD local_map;
+  jetson_comms.get_data(&local_map);
+  for(int i = 0; i < 5; i++){
+    for(int j = 0; j < local_map.detectionCount; j++) {
+      DETECTION_OBJECT obj = local_map.detections[j];
+      if(toggle_points[i].x == obj.mapLocation.x && toggle_points[i].y == obj.mapLocation.y) {
+        pins[goal_points[i]].push_back(static_cast<OverrideColor>(obj.classID));
+      }
+    } 
   }
   return pins;  // TODO: fill from real sensing
 }
