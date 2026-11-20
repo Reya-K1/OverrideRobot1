@@ -66,6 +66,7 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
+  thread clawThread(close_claw);
   Controller.ButtonL1.pressed(intake_in);
   Controller.ButtonL1.released(intake_stop);
   Controller.ButtonL2.pressed(cascade_to_ground_pickup);
