@@ -792,12 +792,14 @@ void close_claw(){
   while(!passing) {
     Brain.Screen.clearScreen();
     Brain.Screen.print(Roller.current(amp));
-    if (Roller.current(amp) >= 1) {
+
+    if (Roller.current(amp) >= 0.8) {
       wait(0.5, seconds);
       claw_in();
       passing = true;
       break;
     }
+    wait(20, msec);
 
   }
 
