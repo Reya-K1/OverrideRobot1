@@ -47,20 +47,102 @@ double normalizeAngle(double angle) {
  * @return Map from goal location to its pin colors, ordered bottom to top.
  *         A goal with no pins maps to an empty vector.
  */
-PinMap getPinsPerGoal(){
-  PinMap pins;
-  static AI_RECORD local_map;
-  jetson_comms.get_data(&local_map);
-  for(int i = 0; i < 5; i++){
-    for(int j = 0; j < local_map.detectionCount; j++) {
-      DETECTION_OBJECT obj = local_map.detections[j];
-      if(toggle_points[i].x == obj.mapLocation.x && toggle_points[i].y == obj.mapLocation.y) {
-        pins[goal_points[i]].push_back(static_cast<OverrideColor>(obj.classID));
-      }
-    } 
-  }
-  return pins;  // TODO: fill from real sensing
-}
+// #include <map>
+// #include <vector>
+// #include <algorithm>
+
+// // TODO: swap in your real OBJECT names
+// static bool pinColors(int classID, OverrideColor& a, OverrideColor& b) {
+//   switch (classID) {
+//     case (int) OBJECT::RedBluePin:    a = OverrideColor::Red;    b = OverrideColor::Blue;   return true;
+//     case (int) OBJECT::RedYellowPin:  a = OverrideColor::Red;    b = OverrideColor::Yellow; return true;
+//     case (int) OBJECT::BlueYellowPin: a = OverrideColor::Blue;   b = OverrideColor::Yellow; return true;
+//     case (int) OBJECT::YellowPin:     a = OverrideColor::Yellow; b = OverrideColor::Yellow; return true; // not in game, but helps votes
+//     default: return false;   // cups, etc.
+//   }
+// }
+
+// struct PinObs { double z; int classID; };
+
+// PinMap getPinsPerGoal() {
+//   const int    FRAMES       = 15;     // ~0.5 s
+//   const double FIELD_PER_M  = 39.37;  // meters -> inches. TODO: confirm units + origin
+//   const double GOAL_RADIUS  = 4.0;    // inches
+//   const double Z_GAP        = 0.03;   // meters; bigger height gap = new pin
+//   const int    MIN_SEEN     = 4;      // ignore one-off blips
+//   const double CONSISTENT   = 0.8;    // same type 80%+ of the time = both halves visible
+
+//   std::vector<PinObs> obs[5];
+//   static AI_RECORD local_map;
+
+//   // 1. Collect pin guesses near each goal over several frames
+//   for (int f = 0; f < FRAMES; f++) {
+//     jetson_comms.get_data(&local_map);
+//     for (int j = 0; j < local_map.detectionCount; j++) {
+//       DETECTION_OBJECT d = local_map.detections[j];
+//       OverrideColor a, b;
+//       if (!pinColors(d.classID, a, b)) continue;
+
+//       double x = d.mapLocation.x * FIELD_PER_M;
+//       double y = d.mapLocation.y * FIELD_PER_M;
+//       for (int i = 0; i < 5; i++) {
+//         double dx = x - goal_points[i].x, dy = y - goal_points[i].y;
+//         if (dx*dx + dy*dy <= GOAL_RADIUS*GOAL_RADIUS) {
+//           obs[i].push_back({d.mapLocation.z, d.classID});
+//           break;
+//         }
+//       }
+//     }
+//     this_thread::sleep_for(33);
+//   }
+
+//   PinMap result;
+//   for (int i = 0; i < 5; i++) {
+//     std::vector<OverrideColor>& chain = result[goal_points[i]];
+
+//     // 2. Sort bottom to top, then split into pins by height
+//     std::sort(obs[i].begin(), obs[i].end(),
+//               [](const PinObs& p, const PinObs& q) { return p.z < q.z; });
+
+//     size_t start = 0;
+//     while (start < obs[i].size()) {
+//       size_t end = start + 1;
+//       while (end < obs[i].size() && obs[i][end].z - obs[i][end-1].z < Z_GAP) end++;
+
+//       int n = end - start;
+//       if (n >= MIN_SEEN) {
+//         std::map<int, int>  classVotes;   // pin type -> count
+//         std::map<char, int> colorHits;    // color -> guesses containing it
+//         for (size_t k = start; k < end; k++) {
+//           OverrideColor a, b;
+//           pinColors(obs[i][k].classID, a, b);
+//           classVotes[obs[i][k].classID]++;
+//           colorHits[(char)a]++;
+//           if (b != a) colorHits[(char)b]++;
+//         }
+
+//         auto top = std::max_element(classVotes.begin(), classVotes.end(),
+//                      [](auto& p, auto& q) { return p.second < q.second; });
+
+//         // 3a. Steady guess = both halves visible
+//         if (top->second >= CONSISTENT * n) {
+//           OverrideColor a, b;
+//           pinColors(top->first, a, b);
+//           chain.push_back(a);   // TODO: real orientation unknown
+//           chain.push_back(b);
+//         }
+//         // 3b. Flip-flopping = one half visible; the shared color wins
+//         else {
+//           auto best = std::max_element(colorHits.begin(), colorHits.end(),
+//                         [](auto& p, auto& q) { return p.second < q.second; });
+//           chain.push_back((OverrideColor)best->first);
+//         }
+//       }
+//       start = end;
+//     }
+//   }
+//   return result;
+// }
 
 /**
  * @brief Returns the current color of every toggle on the field.
