@@ -4,6 +4,12 @@
 using namespace vex;
 competition Competition;
 
+// What runs at startup, alongside the normal competition code:
+//   0 = no tests (use this for matches)
+//   1 = pin map test with made-up camera frames (no camera needed)
+//   2 = test 1, then the live pin map test with the real camera, repeating
+#define PIN_TEST_MODE 2
+
 ai::jetson  jetson_comms;
 //JAR-Template Config
 
@@ -50,7 +56,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  
+
 }
 
 void auto_Interaction(void) {
@@ -118,6 +124,15 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
+
+  // Pin map tests (see PIN_TEST_MODE at the top of this file). Results go to the terminal and Brain screen.
+#if PIN_TEST_MODE >= 1
+  pin_map_test();                       // made-up frames, finishes right away
+#endif
+#if PIN_TEST_MODE >= 2
+  wait(3, sec);                         // time to read the results before the live test clears the screen
+  thread pinTest(pin_map_live_test);    // own thread so the loop below keeps requesting camera frames
+#endif
 
  while(1) {
       // get last map data

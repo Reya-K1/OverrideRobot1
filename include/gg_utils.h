@@ -10,6 +10,7 @@
 
 #include "gg_types.h"
 #include "game_constants.h"
+#include "ai_jetson.h"
 #include <cmath>
 
 
@@ -18,11 +19,21 @@
 // ---------------------------------------------------------------------------
 
 /**
- * @brief Returns the pins currently stacked on every goal.
+ * @brief Returns the pins currently stacked on every goal the camera can see.
  * @return Map from goal location to its pin colors, ordered bottom to top.
- *         A goal with no pins maps to an empty vector.
+ *         A goal in view with no pins maps to an empty vector. A goal that was
+ *         out of view is left out of the map, so check with find()/count().
+ * @note Blocks for about 0.5 s while it collects frames; call it while stopped.
  */
 PinMap getPinsPerGoal();
+
+/**
+ * @brief The math behind getPinsPerGoal(), run on frames you pass in.
+ *        Split out so it can be tested with made-up frames (see pin_map_test).
+ * @param frames Camera frames, each one distinct.
+ * @param count  Number of frames.
+ */
+PinMap pinsFromFrames(const AI_RECORD frames[], int count);
 
 /**
  * @brief Returns the current color of every toggle on the field.

@@ -1,6 +1,9 @@
 #include "vex.h"
+#include "ai_functions.h"
 #include <cmath>
 #include <vector>
+#include <map>
+#include <algorithm>
 
 //Navigation constants
 const float FRONT_SENSOR_OFFSET = 7.5; 
@@ -42,107 +45,155 @@ double normalizeAngle(double angle) {
 //--------------------------------------------------------------------------------------------------
 // Accessor Functions
 //--------------------------------------------------------------------------------------------------
+// Maps a camera class ID to the two colors of that pin. Returns false for non-pins (cups, etc).
+// NOTE: assumes the OBJECT enum order matches the class IDs the Jetson model was trained with.
+static bool pinColors(int classID, OverrideColor& a, OverrideColor& b) {
+  switch (classID) {
+    case OBJECT::RedBluePin:    a = OverrideColor::Red;    b = OverrideColor::Blue;   return true;
+    case OBJECT::RedYellowPin:  a = OverrideColor::Red;    b = OverrideColor::Yellow; return true;
+    case OBJECT::BlueYellowPin: a = OverrideColor::Blue;   b = OverrideColor::Yellow; return true;
+    case OBJECT::YellowPin:     a = OverrideColor::Yellow; b = OverrideColor::Yellow; return true; // not in game, but helps votes
+    default: return false;   // cups, etc.
+  }
+}
+
+struct PinObs { double z; int classID; };
+
 /**
- * @brief Returns the pins currently stacked on every goal.
+ * @brief Returns the pins currently stacked on every goal the camera can see.
  * @return Map from goal location to its pin colors, ordered bottom to top.
- *         A goal with no pins maps to an empty vector.
+ *         A goal in view with no pins maps to an empty vector. A goal that was
+ *         out of view is left out of the map, so check with find()/count().
+ * @note Blocks for about 0.5 s while it collects frames; call it while stopped.
  */
-// #include <map>
-// #include <vector>
-// #include <algorithm>
+PinMap getPinsPerGoal() {
+  const int FRAMES     = 15;     // distinct camera frames to collect
+  const int TIMEOUT_MS = 1500;   // give up if the Jetson stops sending new frames
 
-// // TODO: swap in your real OBJECT names
-// static bool pinColors(int classID, OverrideColor& a, OverrideColor& b) {
-//   switch (classID) {
-//     case (int) OBJECT::RedBluePin:    a = OverrideColor::Red;    b = OverrideColor::Blue;   return true;
-//     case (int) OBJECT::RedYellowPin:  a = OverrideColor::Red;    b = OverrideColor::Yellow; return true;
-//     case (int) OBJECT::BlueYellowPin: a = OverrideColor::Blue;   b = OverrideColor::Yellow; return true;
-//     case (int) OBJECT::YellowPin:     a = OverrideColor::Yellow; b = OverrideColor::Yellow; return true; // not in game, but helps votes
-//     default: return false;   // cups, etc.
-//   }
-// }
+  static AI_RECORD frames[FRAMES];
+  static AI_RECORD latest;
+  int lastFrame = -1;
+  int count = 0;
+  int waited = 0;
+  while (count < FRAMES && waited < TIMEOUT_MS) {
+    jetson_comms.get_data(&latest);
+    if (latest.pos.framecnt == lastFrame) {   // same frame as last time; don't count it twice
+      this_thread::sleep_for(10);
+      waited += 10;
+      continue;
+    }
+    lastFrame = latest.pos.framecnt;
+    frames[count++] = latest;
+    this_thread::sleep_for(33);
+    waited += 33;
+  }
+  return pinsFromFrames(frames, count);
+}
 
-// struct PinObs { double z; int classID; };
+PinMap pinsFromFrames(const AI_RECORD frames[], int count) {
+  const double INCHES_PER_M      = 39.37;  // Jetson reports meters with origin at field center, same as goal_points
+  const double PIN_SEARCH_RADIUS = 6.0;    // inches from goal center; goal zone is 8x8, plus position error
+  const double PIN_HEIGHT        = 0.05;   // meters per stacked pin. TODO: measure
+  const int    MIN_SEEN          = 4;      // ignore one-off blips
+  const double CONSISTENT        = 0.8;    // same type 80%+ of the time = both halves visible
+  const double MIN_PROBABILITY   = 0.5;    // skip low-confidence detections
+  const double CAMERA_HALF_FOV   = 30.0;   // degrees either side of heading. TODO: confirm for our camera
+  const double CAMERA_MAX_RANGE  = 72.0;   // inches; past this, depth readings are too noisy to trust
 
-// PinMap getPinsPerGoal() {
-//   const int    FRAMES       = 15;     // ~0.5 s
-//   const double FIELD_PER_M  = 39.37;  // meters -> inches. TODO: confirm units + origin
-//   const double GOAL_RADIUS  = 4.0;    // inches
-//   const double Z_GAP        = 0.03;   // meters; bigger height gap = new pin
-//   const int    MIN_SEEN     = 4;      // ignore one-off blips
-//   const double CONSISTENT   = 0.8;    // same type 80%+ of the time = both halves visible
+  std::vector<PinObs> obs[5];
+  bool goalSeen[5] = {false};
 
-//   std::vector<PinObs> obs[5];
-//   static AI_RECORD local_map;
+  // 1. Collect pin guesses near each goal across the frames
+  for (int f = 0; f < count; f++) {
+    const AI_RECORD& local_map = frames[f];
 
-//   // 1. Collect pin guesses near each goal over several frames
-//   for (int f = 0; f < FRAMES; f++) {
-//     jetson_comms.get_data(&local_map);
-//     for (int j = 0; j < local_map.detectionCount; j++) {
-//       DETECTION_OBJECT d = local_map.detections[j];
-//       OverrideColor a, b;
-//       if (!pinColors(d.classID, a, b)) continue;
+    // Mark which goals are inside the camera's view this frame
+    double robotX = local_map.pos.x * INCHES_PER_M;
+    double robotY = local_map.pos.y * INCHES_PER_M;
+    for (int i = 0; i < 5; i++) {
+      double dx = goal_points[i].x - robotX, dy = goal_points[i].y - robotY;
+      double bearing = atan2(dx, dy) * 180.0 / M_PI;   // 0 = +y, clockwise, same as GPS heading
+      double offset = fmod(bearing - local_map.pos.az + 540.0, 360.0) - 180.0;
+      if (fabs(offset) <= CAMERA_HALF_FOV && sqrt(dx*dx + dy*dy) <= CAMERA_MAX_RANGE) goalSeen[i] = true;
+    }
 
-//       double x = d.mapLocation.x * FIELD_PER_M;
-//       double y = d.mapLocation.y * FIELD_PER_M;
-//       for (int i = 0; i < 5; i++) {
-//         double dx = x - goal_points[i].x, dy = y - goal_points[i].y;
-//         if (dx*dx + dy*dy <= GOAL_RADIUS*GOAL_RADIUS) {
-//           obs[i].push_back({d.mapLocation.z, d.classID});
-//           break;
-//         }
-//       }
-//     }
-//     this_thread::sleep_for(33);
-//   }
+    for (int j = 0; j < local_map.detectionCount; j++) {
+      const DETECTION_OBJECT& d = local_map.detections[j];
+      OverrideColor a, b;
+      if (d.probability < MIN_PROBABILITY || !pinColors(d.classID, a, b)) continue;
 
-//   PinMap result;
-//   for (int i = 0; i < 5; i++) {
-//     std::vector<OverrideColor>& chain = result[goal_points[i]];
+      double x = d.mapLocation.x * INCHES_PER_M;
+      double y = d.mapLocation.y * INCHES_PER_M;
+      for (int i = 0; i < 5; i++) {
+        double dx = x - goal_points[i].x, dy = y - goal_points[i].y;
+        if (dx*dx + dy*dy <= PIN_SEARCH_RADIUS*PIN_SEARCH_RADIUS) {
+          obs[i].push_back({d.mapLocation.z, d.classID});
+          goalSeen[i] = true;
+          break;
+        }
+      }
+    }
+  }
 
-//     // 2. Sort bottom to top, then split into pins by height
-//     std::sort(obs[i].begin(), obs[i].end(),
-//               [](const PinObs& p, const PinObs& q) { return p.z < q.z; });
+  PinMap result;
+  for (int i = 0; i < 5; i++) {
+    if (!goalSeen[i]) continue;   // out of view = unknown, so leave it out instead of reporting empty
+    std::vector<OverrideColor>& chain = result[goal_points[i]];
+    if (obs[i].empty()) continue;
 
-//     size_t start = 0;
-//     while (start < obs[i].size()) {
-//       size_t end = start + 1;
-//       while (end < obs[i].size() && obs[i][end].z - obs[i][end-1].z < Z_GAP) end++;
+    // 2. Bucket guesses into stack levels by height above the bottom pin.
+    //    Fixed-size buckets keep depth noise from chaining two pins into one.
+    //    The bottom pin's height is the average of guesses within half a pin of
+    //    the lowest one, so a single low reading doesn't shift every level.
+    double zMin = obs[i][0].z;
+    for (const PinObs& o : obs[i]) zMin = std::min(zMin, o.z);
+    double zSum = 0;
+    int zCount = 0;
+    for (const PinObs& o : obs[i]) {
+      if (o.z < zMin + PIN_HEIGHT / 2) { zSum += o.z; zCount++; }
+    }
+    double zBottom = zSum / zCount;
 
-//       int n = end - start;
-//       if (n >= MIN_SEEN) {
-//         std::map<int, int>  classVotes;   // pin type -> count
-//         std::map<char, int> colorHits;    // color -> guesses containing it
-//         for (size_t k = start; k < end; k++) {
-//           OverrideColor a, b;
-//           pinColors(obs[i][k].classID, a, b);
-//           classVotes[obs[i][k].classID]++;
-//           colorHits[(char)a]++;
-//           if (b != a) colorHits[(char)b]++;
-//         }
+    std::map<int, std::vector<int>> levels;   // level -> class IDs seen there (map keeps it bottom to top)
+    for (const PinObs& o : obs[i]) {
+      levels[(int) std::lround((o.z - zBottom) / PIN_HEIGHT)].push_back(o.classID);
+    }
 
-//         auto top = std::max_element(classVotes.begin(), classVotes.end(),
-//                      [](auto& p, auto& q) { return p.second < q.second; });
+    for (auto& level : levels) {
+      const std::vector<int>& ids = level.second;
+      int n = ids.size();
+      if (n >= MIN_SEEN) {
+        std::map<int, int>  classVotes;   // pin type -> count
+        std::map<char, int> colorHits;    // color -> guesses containing it
+        for (int id : ids) {
+          OverrideColor a, b;
+          pinColors(id, a, b);
+          classVotes[id]++;
+          colorHits[(char)a]++;
+          if (b != a) colorHits[(char)b]++;
+        }
 
-//         // 3a. Steady guess = both halves visible
-//         if (top->second >= CONSISTENT * n) {
-//           OverrideColor a, b;
-//           pinColors(top->first, a, b);
-//           chain.push_back(a);   // TODO: real orientation unknown
-//           chain.push_back(b);
-//         }
-//         // 3b. Flip-flopping = one half visible; the shared color wins
-//         else {
-//           auto best = std::max_element(colorHits.begin(), colorHits.end(),
-//                         [](auto& p, auto& q) { return p.second < q.second; });
-//           chain.push_back((OverrideColor)best->first);
-//         }
-//       }
-//       start = end;
-//     }
-//   }
-//   return result;
-// }
+        auto top = std::max_element(classVotes.begin(), classVotes.end(),
+                     [](const std::pair<const int, int>& p, const std::pair<const int, int>& q) { return p.second < q.second; });
+
+        // 3a. Steady guess = both halves visible
+        if (top->second >= CONSISTENT * n) {
+          OverrideColor a, b;
+          pinColors(top->first, a, b);
+          chain.push_back(a);   // TODO: real orientation unknown
+          chain.push_back(b);
+        }
+        // 3b. Flip-flopping = one half visible; the shared color wins
+        else {
+          auto best = std::max_element(colorHits.begin(), colorHits.end(),
+                        [](const std::pair<const char, int>& p, const std::pair<const char, int>& q) { return p.second < q.second; });
+          chain.push_back((OverrideColor)best->first);
+        }
+      }
+    }
+  }
+  return result;
+}
 
 /**
  * @brief Returns the current color of every toggle on the field.
