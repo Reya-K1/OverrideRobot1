@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "clawclose",
+		"name": "driver control",
 		"slot": 1,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",

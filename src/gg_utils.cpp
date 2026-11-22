@@ -930,8 +930,8 @@ void close_claw(){
   bool passing = false;
 
   while(!passing) {
-    Brain.Screen.clearScreen();
-    Brain.Screen.print(Roller.current(amp));
+    // Bottom line only, no clearScreen, so other screen output (like the pin map tests) stays visible
+    Brain.Screen.printAt(5, 235, "Roller: %.2f A    ", Roller.current(amp));
 
     if (Roller.current(amp) >= 1.5) {
       wait(0.5, seconds);

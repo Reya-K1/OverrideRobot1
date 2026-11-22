@@ -17,5 +17,8 @@ void intake_and_score_test();
 void pin_map_test();
 void pin_map_live_test();   // needs the camera; run in its own thread
 
+//Camera testing (needs the camera; run in its own thread)
+void seen_objects_test();
+
 //Robot Link testing
 void robot_link_test();
