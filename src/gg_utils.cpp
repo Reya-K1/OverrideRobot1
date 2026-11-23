@@ -925,23 +925,32 @@ bool go_to_pos(float x, float y, float heading){
 
 
 void close_claw(){
-  wait(200, msec);
+  while (true){
+    while (fabs(Roller.velocity(rpm)) < 10) wait(20, msec); //waits for roller to start moving
+    wait(300, msec);
+    float baseline = Roller.current(amp);
+    bool passing = false;
 
-  bool passing = false;
+    while(!passing) {
+      if (fabs(Roller.velocity(rpm)) < 10) break;
+      
+      Brain.Screen.clearScreen();
+      Brain.Screen.print(Roller.current(amp));
 
-  while(!passing) {
-    Brain.Screen.clearScreen();
-    Brain.Screen.print(Roller.current(amp));
+      if (Roller.current(amp) > baseline+0.3) {
+        wait(0.1, seconds);
+        claw_in();
+        passing = true;
+        break;
+      }
+      wait(20, msec);
 
-    if (Roller.current(amp) >= 1.5) {
-      wait(0.5, seconds);
-      claw_in();
-      passing = true;
-      break;
     }
-    wait(20, msec);
 
-  }
+    while (Roller.current(amp) > baseline + 0.3) wait(20, msec);
+      wait(300, msec);
+
+}
 
 }
 
