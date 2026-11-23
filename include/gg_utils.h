@@ -29,7 +29,7 @@ PinMap getPinsPerGoal();
 
 /**
  * @brief The math behind getPinsPerGoal(), run on frames you pass in.
- *        Split out so it can be tested with made-up frames (see pin_map_test).
+ *        Split out so it can be tested with made-up frames.
  * @param frames Camera frames, each one distinct.
  * @param count  Number of frames.
  */

@@ -4,12 +4,6 @@
 using namespace vex;
 competition Competition;
 
-// What runs at startup, alongside the normal competition code:
-//   0 = no tests (use this for matches)
-//   1 = pin map test with made-up camera frames (no camera needed)
-//   2 = test 1, then the live pin map test with the real camera, repeating
-#define PIN_TEST_MODE 2
-
 ai::jetson  jetson_comms;
 //JAR-Template Config
 
@@ -56,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-
+  
 }
 
 void auto_Interaction(void) {
@@ -72,7 +66,6 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  thread clawThread(close_claw);
   Controller.ButtonL1.pressed(intake_in);
   Controller.ButtonL1.released(intake_stop);
   Controller.ButtonL2.pressed(cascade_to_ground_pickup);
@@ -85,7 +78,12 @@ void usercontrol(void) {
   Controller.ButtonUp.released(claw_arm_stop);
   Controller.ButtonDown.pressed(claw_arm_down);
   Controller.ButtonDown.released(claw_arm_stop);
-  
+
+  // Drive: left stick = left side, right stick = right side
+  while (true) {
+    chassis.control_arcade();
+    wait(20, msec);
+  }
 }
 
 /*----------------------------------------------------------------------------*/
@@ -124,16 +122,7 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
-
-  // Pin map tests (see PIN_TEST_MODE at the top of this file). Results go to the terminal and Brain screen.
-#if PIN_TEST_MODE >= 1
-  pin_map_test();                       // made-up frames, finishes right away
-#endif
-#if PIN_TEST_MODE >= 2
-  wait(3, sec);                         // time to read the results before the live test clears the screen
-  thread pinTest(pin_map_live_test);    // own thread so the loop below keeps requesting camera frames
-#endif
-
+  
  while(1) {
       // get last map data
       //jetson_comms.get_data( &local_map );
@@ -145,6 +134,10 @@ int main() {
       // request new data    
       // NOTE: This request should only happen in a single task.    
       jetson_comms.request_map();
+
+      // Camera tests from test.cpp: uncomment one (not both, they share the screen)
+      //seen_objects_test();
+      pin_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);
