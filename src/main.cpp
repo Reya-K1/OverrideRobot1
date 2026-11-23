@@ -81,7 +81,7 @@ void usercontrol(void) {
 
   // Drive: left stick = left side, right stick = right side
   while (true) {
-    chassis.control_tank();
+    chassis.control_arcade();
     wait(20, msec);
   }
 }
@@ -134,6 +134,10 @@ int main() {
       // request new data    
       // NOTE: This request should only happen in a single task.    
       jetson_comms.request_map();
+
+      // Camera tests from test.cpp: uncomment one (not both, they share the screen)
+      //seen_objects_test();
+      pin_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);

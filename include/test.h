@@ -13,12 +13,9 @@ void intake_and_score_test();
 
 //Cascade testing
 
-//Pin map testing (no camera needed)
-void pin_map_test();
-void pin_map_live_test();   // needs the camera; run in its own thread
-
-//Camera testing (needs the camera; run in its own thread)
+//Camera testing (call from the while loop in main)
 void seen_objects_test();
+void pin_map_live_test();
 
 //Robot Link testing
 void robot_link_test();

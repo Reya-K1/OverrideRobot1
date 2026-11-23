@@ -72,17 +72,19 @@ PinMap getPinsPerGoal() {
 
   static AI_RECORD frames[FRAMES];
   static AI_RECORD latest;
-  int lastFrame = -1;
+  int lastPacket = -1;
   int count = 0;
   int waited = 0;
   while (count < FRAMES && waited < TIMEOUT_MS) {
-    jetson_comms.get_data(&latest);
-    if (latest.pos.framecnt == lastFrame) {   // same frame as last time; don't count it twice
+    // Use the brain's packet counter to spot new frames; the Jetson's framecnt doesn't always change
+    int packet = jetson_comms.get_packets();
+    if (packet == lastPacket) {   // no new packet yet; don't count the same frame twice
       this_thread::sleep_for(10);
       waited += 10;
       continue;
     }
-    lastFrame = latest.pos.framecnt;
+    lastPacket = packet;
+    jetson_comms.get_data(&latest);
     frames[count++] = latest;
     this_thread::sleep_for(33);
     waited += 33;
