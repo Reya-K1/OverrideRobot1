@@ -151,12 +151,18 @@ void seen_objects_test() {
   Brain.Screen.print("Packets: %d  Errors: %d  Timeouts: %d", (int) jetson_comms.get_packets(),
                      (int) jetson_comms.get_errors(), (int) jetson_comms.get_timeouts());
   Brain.Screen.newLine();
+  Brain.Screen.print("Robot x:%.0f y:%.0f heading:%.0f", chassis.get_X_position(), chassis.get_Y_position(),
+                     chassis.get_absolute_heading());
+  Brain.Screen.newLine();
   Brain.Screen.print("Objects seen: %d", (int) data.detectionCount);
   Brain.Screen.newLine();
   for (int i = 0; i < data.detectionCount; i++) {
     DETECTION_OBJECT obj = data.detections[i];
+    // Field position = camera location turned into field coordinates using the robot's odometry
+    Point p = cameraToField(obj.mapLocation, chassis.get_X_position(), chassis.get_Y_position(),
+                            chassis.get_absolute_heading());
     Brain.Screen.print(objectName(obj.classID));
-    Brain.Screen.print(" x:%.0f y:%.0f z:%.0f", obj.mapLocation.x * 39.37, obj.mapLocation.y * 39.37, obj.mapLocation.z * 39.37);
+    Brain.Screen.print(" x:%.0f y:%.0f z:%.0f", p.x, p.y, obj.mapLocation.z * 39.37);
     Brain.Screen.newLine();
   }
 }
@@ -177,7 +183,8 @@ void pin_map_live_test() {
   if (count < 15) return;
   count = 0;
 
-  PinMap pins = pinsFromFrames(frames, 15);
+  PinMap pins = pinsFromFrames(frames, 15, chassis.get_X_position(), chassis.get_Y_position(),
+                               chassis.get_absolute_heading());
   const char* goalNames[5] = {"center", "blue", "red", "neutral blue", "neutral red"};
   Brain.Screen.clearScreen();
   Brain.Screen.setCursor(1, 1);

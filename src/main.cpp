@@ -122,13 +122,16 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
-  
+
+  // Starting position for odometry (no GPS). Only once: calling it again resets tracking
+  // and starts another odometry task.
+  chassis.set_coordinates(0,-48,180);
+
  while(1) {
       // get last map data
       //jetson_comms.get_data( &local_map );
       // set our location to be sent to partner robot
       link.set_remote_location(local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
-
       //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
 
       // request new data    

@@ -28,12 +28,26 @@
 PinMap getPinsPerGoal();
 
 /**
+ * @brief Converts a camera detection's location to field coordinates (inches).
+ *        Without GPS the Jetson reports locations relative to the camera, which sits
+ *        at the robot's center facing backwards.
+ * @param loc          Detection location from the Jetson (meters, relative to the camera).
+ * @param robotX       Robot field x in inches (from odometry).
+ * @param robotY       Robot field y in inches (from odometry).
+ * @param robotHeading Robot heading in degrees, 0 = +y, clockwise (from odometry).
+ */
+Point cameraToField(const MAP_DETECTION& loc, double robotX, double robotY, double robotHeading);
+
+/**
  * @brief The math behind getPinsPerGoal(), run on frames you pass in.
  *        Split out so it can be tested with made-up frames.
- * @param frames Camera frames, each one distinct.
- * @param count  Number of frames.
+ * @param frames       Camera frames, each one distinct. Object locations are relative to the camera (no GPS).
+ * @param count        Number of frames.
+ * @param robotX       Robot field x in inches (from odometry).
+ * @param robotY       Robot field y in inches (from odometry).
+ * @param robotHeading Robot heading in degrees, 0 = +y, clockwise (from odometry).
  */
-PinMap pinsFromFrames(const AI_RECORD frames[], int count);
+PinMap pinsFromFrames(const AI_RECORD frames[], int count, double robotX, double robotY, double robotHeading);
 
 /**
  * @brief Returns the current color of every toggle on the field.

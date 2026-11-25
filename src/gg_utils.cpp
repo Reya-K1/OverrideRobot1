@@ -89,43 +89,62 @@ PinMap getPinsPerGoal() {
     this_thread::sleep_for(33);
     waited += 33;
   }
-  return pinsFromFrames(frames, count);
+  // No GPS, so the robot's field position comes from odometry
+  return pinsFromFrames(frames, count, chassis.get_X_position(), chassis.get_Y_position(),
+                        chassis.get_absolute_heading());
 }
 
-PinMap pinsFromFrames(const AI_RECORD frames[], int count) {
-  const double INCHES_PER_M      = 39.37;  // Jetson reports meters with origin at field center, same as goal_points
+Point cameraToField(const MAP_DETECTION& loc, double robotX, double robotY, double robotHeading) {
+  // Without GPS the Jetson's locations are relative to the camera, in meters:
+  // x = camera's right, y = straight out of the camera.
+  // The camera is at the robot's center facing backwards, so rotate by (robot heading + 180)
+  // and add the robot's position. Heading: 0 = +y, clockwise.
+  double right   = loc.x * 39.37;
+  double forward = loc.y * 39.37;
+  double camRad  = (robotHeading + 180.0) * M_PI / 180.0;
+  double x = robotX + right * cos(camRad) + forward * sin(camRad);
+  double y = robotY - right * sin(camRad) + forward * cos(camRad);
+  return Point(x, y);
+}
+
+PinMap pinsFromFrames(const AI_RECORD frames[], int count, double robotX, double robotY, double robotHeading) {
   const double PIN_SEARCH_RADIUS = 6.0;    // inches from goal center; goal zone is 8x8, plus position error
   const double PIN_HEIGHT        = 0.05;   // meters per stacked pin. TODO: measure
   const int    MIN_SEEN          = 4;      // ignore one-off blips
-  const double CONSISTENT        = 0.8;    // same type 80%+ of the time = both halves visible
+  const double CONSISTENT        = 0.85;   // same type 85%+ of the time = both halves visible
   const double MIN_PROBABILITY   = 0.5;    // skip low-confidence detections
-  const double CAMERA_HALF_FOV   = 30.0;   // degrees either side of heading. TODO: confirm for our camera
-  const double CAMERA_MAX_RANGE  = 72.0;   // inches; past this, depth readings are too noisy to trust
+  const double CAMERA_HALF_FOV   = 40.0;   // degrees either side of where the camera points
+  const double CAMERA_MAX_RANGE  = 100.0;  // inches; past this, depth readings are too noisy to trust
+  const double MIN_PIN_Z         = 4.0;    // inches; anything lower is the goal itself being mistaken for a pin
 
   std::vector<PinObs> obs[5];
   bool goalSeen[5] = {false};
+
+  // The camera is at the center of the robot, facing backwards (heading: 0 = +y, clockwise)
+  double camX = robotX;
+  double camY = robotY;
+  double camHeading = fmod(robotHeading + 180.0, 360.0);
+
+  // Mark which goals are inside the camera's view (robot assumed still while frames were taken)
+  for (int i = 0; i < 5; i++) {
+    double dx = goal_points[i].x - camX, dy = goal_points[i].y - camY;
+    double bearing = atan2(dx, dy) * 180.0 / M_PI;   // same heading convention as odometry
+    double offset = fmod(bearing - camHeading + 540.0, 360.0) - 180.0;
+    if (fabs(offset) <= CAMERA_HALF_FOV && sqrt(dx*dx + dy*dy) <= CAMERA_MAX_RANGE) goalSeen[i] = true;
+  }
 
   // 1. Collect pin guesses near each goal across the frames
   for (int f = 0; f < count; f++) {
     const AI_RECORD& local_map = frames[f];
 
-    // Mark which goals are inside the camera's view this frame
-    double robotX = local_map.pos.x * INCHES_PER_M;
-    double robotY = local_map.pos.y * INCHES_PER_M;
-    for (int i = 0; i < 5; i++) {
-      double dx = goal_points[i].x - robotX, dy = goal_points[i].y - robotY;
-      double bearing = atan2(dx, dy) * 180.0 / M_PI;   // 0 = +y, clockwise, same as GPS heading
-      double offset = fmod(bearing - local_map.pos.az + 540.0, 360.0) - 180.0;
-      if (fabs(offset) <= CAMERA_HALF_FOV && sqrt(dx*dx + dy*dy) <= CAMERA_MAX_RANGE) goalSeen[i] = true;
-    }
-
     for (int j = 0; j < local_map.detectionCount; j++) {
       const DETECTION_OBJECT& d = local_map.detections[j];
       OverrideColor a, b;
       if (d.probability < MIN_PROBABILITY || !pinColors(d.classID, a, b)) continue;
+      if (d.mapLocation.z * 39.37 <= MIN_PIN_Z) continue;   // too low to be a pin on a goal
 
-      double x = d.mapLocation.x * INCHES_PER_M;
-      double y = d.mapLocation.y * INCHES_PER_M;
+      Point p = cameraToField(d.mapLocation, robotX, robotY, robotHeading);
+      double x = p.x, y = p.y;
       for (int i = 0; i < 5; i++) {
         double dx = x - goal_points[i].x, dy = y - goal_points[i].y;
         if (dx*dx + dy*dy <= PIN_SEARCH_RADIUS*PIN_SEARCH_RADIUS) {
