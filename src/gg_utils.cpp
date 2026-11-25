@@ -946,33 +946,42 @@ bool go_to_pos(float x, float y, float heading){
 
 
 void close_claw(){
+  const int   POLL_MS      = 10;    // how often to check the roller current
+  const float TRIGGER_AMPS = 0.2;   // spike above baseline that counts as a piece
+  const float CLEAR_AMPS   = 0.08;  // back within this of baseline = piece has cleared
+  const int   TRIGGER_HITS = 2;     // consecutive samples over trigger, filters out noise
+
+  while (fabs(Roller.velocity(rpm)) < 10) wait(POLL_MS, msec); //waits for roller to start moving
+  wait(300, msec);
+  // average a few samples while the roller is empty
+  float baseline = 0;
+  for (int i = 0; i < 20; i++) { baseline += Roller.current(amp); wait(POLL_MS, msec); }
+  baseline /= 20;
+  Brain.Screen.clearScreen();
+
+  int hits = 0;
   while (true){
-    while (fabs(Roller.velocity(rpm)) < 10) wait(20, msec); //waits for roller to start moving
-    wait(300, msec);
-    float baseline = Roller.current(amp);
-    bool passing = false;
+    while (fabs(Roller.velocity(rpm)) < 10) wait(POLL_MS, msec);
+    float cur = Roller.current(amp);
+    Brain.Screen.printAt(5,20, "baseline: %f   ", baseline);
+    Brain.Screen.printAt(5,40, "current: %f   ", cur);
 
-    while(!passing) {
-      if (fabs(Roller.velocity(rpm)) < 10) break;
-      
-      Brain.Screen.clearScreen();
-      Brain.Screen.print(Roller.current(amp));
+    if (cur > baseline + TRIGGER_AMPS) hits++;
+    else hits = 0;
 
-      if (Roller.current(amp) > baseline+0.3) {
-        wait(0.1, seconds);
-        claw_in();
-        passing = true;
-        break;
-      }
-      wait(20, msec);
-
-    }
-
-    while (Roller.current(amp) > baseline + 0.3) wait(20, msec);
+    if (hits >= TRIGGER_HITS) {
+      hits = 0;
+      wait(0.4, seconds);
+      claw_in();
+      // wait for the piece to fully clear (back near baseline, not just under the threshold)
+      while (Roller.current(amp) > baseline + CLEAR_AMPS) wait(POLL_MS, msec);
       wait(300, msec);
-
-}
-
+    } else if (cur < baseline + CLEAR_AMPS) {
+      // only let the baseline drift when clearly idle (handles motor warm-up)
+      baseline = 0.99f * baseline + 0.01f * cur;
+    }
+    wait(POLL_MS, msec);
+  }
 }
 
  

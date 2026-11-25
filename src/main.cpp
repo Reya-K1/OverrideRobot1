@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  
+  close_claw();
 }
 
 void auto_Interaction(void) {
@@ -127,6 +127,9 @@ int main() {
   // and starts another odometry task.
   chassis.set_coordinates(0,-48,180);
 
+  intake_in();
+  thread clawThread(close_claw);
+
  while(1) {
       // get last map data
       //jetson_comms.get_data( &local_map );
@@ -140,7 +143,7 @@ int main() {
 
       // Camera tests from test.cpp: uncomment one (not both, they share the screen)
       //seen_objects_test();
-      pin_map_live_test();
+      //pin_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);
