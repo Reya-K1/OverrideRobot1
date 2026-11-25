@@ -124,6 +124,25 @@ void show_and_tell(){
   claw_out();
 }
 
+void intake_score_test(){
+  thread clawThread(close_claw);
+
+  cascade_to_intake_pickup();
+  intake_in();
+  chassis.drive_distance(10);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(10);
+  cascade_up();
+  wait(2, seconds);
+  cascade_stop();
+  claw_arm_up();
+  claw_out();
+
+}
+//Pin Map Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+// Runs pinsFromFrames() on made-up camera frames and checks the result. No camera, pins or field needed.
+// Results print to the Brain screen and the VEXcode terminal.
+
 //Camera Tests - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // Call these from the while loop in main(), after jetson_comms.request_map().
 // Each call does one quick update and returns, so no thread is needed.
