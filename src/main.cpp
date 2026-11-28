@@ -51,7 +51,6 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   chassis.drive_distance(24);
-  
 }
 
 void auto_Interaction(void) {
@@ -123,14 +122,6 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
-
-  // Starting position for odometry (no GPS). Only once: calling it again resets tracking
-  // and starts another odometry task.
-  chassis.set_coordinates(0,-48,180);
-
-  intake_in();
-  thread clawThread(close_claw);
-  thread fieldMapThread(field_map_task);
 
  while(1) {
       // get last map data
