@@ -16,6 +16,10 @@ void intake_and_score_test();
 //Camera testing (call from the while loop in main)
 void seen_objects_test();
 void pin_map_live_test();
+void field_map_live_test();
+
+//Field map testing (needs fieldMapThread running in main)
+void go_see_goal_test();
 
 //Robot Link testing
 void robot_link_test();

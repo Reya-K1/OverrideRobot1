@@ -49,6 +49,56 @@ Point cameraToField(const MAP_DETECTION& loc, double robotX, double robotY, doub
  */
 PinMap pinsFromFrames(const AI_RECORD frames[], int count, double robotX, double robotY, double robotHeading);
 
+// ---------------------------------------------------------------------------
+// Live field map (goal index = position in goal_points[])
+// ---------------------------------------------------------------------------
+
+/// A goal sighting older than this is wiped from the field map.
+const unsigned long FIELD_MAP_STALE_MS = 5000;
+
+/**
+ * @brief Keeps the field map up to date from the camera. Never returns, so
+ *        start it in its own thread: `thread fieldMapThread(field_map_task);`
+ * @note A goal only updates while the robot holds still for ~0.7 s with the
+ *       goal in the camera's view; frames taken while moving are thrown away.
+ */
+void field_map_task();
+
+/**
+ * @brief Pins on every goal seen in the last FIELD_MAP_STALE_MS.
+ * @return Same format as getPinsPerGoal(); stale or never-seen goals are left out.
+ *         Doesn't block, so it's safe to call from a control loop.
+ */
+PinMap getFieldMap();
+
+/// true if the goal was seen in the last FIELD_MAP_STALE_MS.
+bool goalIsFresh(int goalIndex);
+
+/// Milliseconds since the goal was last seen, or -1 if it's stale / never seen.
+int goalAgeMs(int goalIndex);
+
+/// Where to park so the camera can see a goal.
+struct ViewPose {
+    float x, y;      ///< Field position, inches
+    float heading;   ///< Robot heading, degrees (camera faces backwards, so this points away from the goal)
+    bool ok;         ///< false if no reachable spot has a clear view
+};
+
+/**
+ * @brief Finds the closest reachable spot with a clear camera view of a goal.
+ *        Tries points on circles around the goal, skipping ones that are off
+ *        the field, in a goal/loader zone, on another robot, or whose line of
+ *        sight to the goal passes through another goal or robot.
+ */
+ViewPose goal_view_pose(int goalIndex);
+
+/**
+ * @brief If the goal is stale, drives to goal_view_pose() and waits for the
+ *        field map to see it.
+ * @return true if the goal is fresh in the field map afterwards.
+ */
+bool go_see_goal(int goalIndex);
+
 /**
  * @brief Returns the current color of every toggle on the field.
  * @return Map from toggle location to its color.

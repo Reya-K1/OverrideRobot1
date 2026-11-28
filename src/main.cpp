@@ -50,7 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  close_claw();
+  chassis.drive_distance(24);
+  
 }
 
 void auto_Interaction(void) {
@@ -129,6 +130,7 @@ int main() {
 
   intake_in();
   thread clawThread(close_claw);
+  thread fieldMapThread(field_map_task);
 
  while(1) {
       // get last map data
@@ -144,6 +146,7 @@ int main() {
       // Camera tests from test.cpp: uncomment one (not both, they share the screen)
       //seen_objects_test();
       //pin_map_live_test();
+      //field_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);

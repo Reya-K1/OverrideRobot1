@@ -220,3 +220,58 @@ void pin_map_live_test() {
     Brain.Screen.newLine();
   }
 }
+
+static const char* goalNames[5] = {"center", "blue", "red", "neut blue", "neut red"};
+
+// Shows the live field map from field_map_task (needs fieldMapThread running in main).
+// Fresh goals show their pins and how old the sighting is; stale goals show where
+// goal_view_pose() would send the robot to see them. Watch a goal go stale 5 s after
+// you turn the camera away from it.
+void field_map_live_test() {
+  static int calls = 0;
+  calls++;
+  if (calls % 15 != 0) return;   // only redraw about twice a second so it's readable
+
+  PinMap map = getFieldMap();
+  Brain.Screen.clearScreen();
+  Brain.Screen.setCursor(1, 1);
+  Brain.Screen.print("Robot x:%.0f y:%.0f heading:%.0f", chassis.get_X_position(), chassis.get_Y_position(),
+                     chassis.get_absolute_heading());
+  Brain.Screen.newLine();
+  for (int i = 0; i < 5; i++) {
+    Brain.Screen.print("%s: ", goalNames[i]);
+    int age = goalAgeMs(i);
+    if (age >= 0 && map.count(goal_points[i])) {
+      Brain.Screen.print("%.1fs ago  ", age / 1000.0);
+      if (map[goal_points[i]].empty()) Brain.Screen.print("no pins");
+      for (OverrideColor c : map[goal_points[i]]) Brain.Screen.print("%c ", (char) c);
+    } else {
+      ViewPose vp = goal_view_pose(i);
+      if (vp.ok) Brain.Screen.print("STALE  look from x:%.0f y:%.0f h:%.0f", vp.x, vp.y, vp.heading);
+      else       Brain.Screen.print("STALE  no clear view spot");
+    }
+    Brain.Screen.newLine();
+  }
+}
+
+// Drives to see every goal the field map doesn't know about, one at a time.
+// Needs fieldMapThread running and the robot's coordinates set. Blocks until done.
+void go_see_goal_test() {
+  Brain.Screen.clearScreen();
+  for (int i = 0; i < 5; i++) {
+    Brain.Screen.setCursor(i + 1, 1);
+    Brain.Screen.print("%s: ", goalNames[i]);
+    if (goalIsFresh(i)) { Brain.Screen.print("already fresh"); continue; }
+
+    ViewPose vp = goal_view_pose(i);
+    if (!vp.ok) { Brain.Screen.print("no clear view spot"); continue; }
+    Brain.Screen.print("going to x:%.0f y:%.0f h:%.0f... ", vp.x, vp.y, vp.heading);
+
+    bool seen = go_see_goal(i);
+    PinMap map = getFieldMap();
+    if (!seen) { Brain.Screen.print("NOT SEEN"); Controller.rumble("-"); continue; }
+    Brain.Screen.print("seen: ");
+    if (map[goal_points[i]].empty()) Brain.Screen.print("no pins");
+    for (OverrideColor c : map[goal_points[i]]) Brain.Screen.print("%c ", (char) c);
+  }
+}

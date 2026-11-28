@@ -277,7 +277,7 @@ Point getNearestPinLocation(){
 Point calculateNearestGoalLocation(){
     Point nearestPoint = Point(-300,-300); //random off-field point -> can't be chosen
     double nearestDistance = 300; //random large value -> good lowest dist
-    for(int i = 0; i < 9; i++) {
+    for(int i = 0; i < 5; i++) {
         double distance = std::hypot((goal_points[i].x - chassis.get_X_position()), (goal_points[i].y - chassis.get_Y_position()));
         if(distance < nearestDistance){
             nearestDistance = distance;
@@ -625,7 +625,7 @@ bool point_out_of_range(float x, float y, float buffer){
       return true;
     }
   }
-  for(int i = 0; i < 9; i++){
+  for(int i = 0; i < 5; i++){
     if(x < goal_zones[i].maxX + buffer && x > goal_zones[i].minX - buffer &&
        y < goal_zones[i].maxY + buffer && y > goal_zones[i].minY - buffer){
       return true;
@@ -871,7 +871,7 @@ bool closest_safe_point(float& x, float& y) {
  
   navTryCandidate(t, t.x, t.y);                        // just clamp onto the field
   for (int i = 0; i < 4; i++) navTryZoneSides(t, loader_zones[i]);
-  for (int i = 0; i < 9; i++) navTryZoneSides(t, goal_zones[i]);
+  for (int i = 0; i < 5; i++) navTryZoneSides(t, goal_zones[i]);
  
   // Other robots: push straight away from each robot's center.
   for (int i = 0; i < t.nRobots; i++) {
@@ -971,7 +971,7 @@ void close_claw(){
 
     if (hits >= TRIGGER_HITS) {
       hits = 0;
-      wait(0.4, seconds);
+      wait(0.15, seconds);
       claw_in();
       // wait for the piece to fully clear (back near baseline, not just under the threshold)
       while (Roller.current(amp) > baseline + CLEAR_AMPS) wait(POLL_MS, msec);
@@ -985,3 +985,171 @@ void close_claw(){
 }
 
  
+//--------------------------------------------------------------------------------------------------
+// Live Field Map
+//--------------------------------------------------------------------------------------------------
+namespace {
+
+// What we last saw on each goal, indexed like goal_points[]
+struct GoalState {
+  std::vector<OverrideColor> pins;   // bottom to top
+  unsigned long lastSeenMs = 0;      // brain time of the last sighting
+  bool known = false;                // false = never seen, or wiped because it went stale
+};
+
+GoalState goalStates[5];
+vex::mutex fieldMapLock;   // field_map_task writes while other threads read
+
+// Smallest difference between two headings, in degrees [0, 180]
+double headingDiff(double a, double b) {
+  return fabs(fmod(a - b + 540.0, 360.0) - 180.0);
+}
+
+// Forgets any goal that hasn't been seen in FIELD_MAP_STALE_MS. Call with fieldMapLock held.
+void expireStaleGoals(unsigned long now) {
+  for (int i = 0; i < 5; i++) {
+    if (goalStates[i].known && now - goalStates[i].lastSeenMs > FIELD_MAP_STALE_MS) {
+      goalStates[i].known = false;
+      goalStates[i].pins.clear();
+    }
+  }
+}
+
+}  // namespace
+
+void field_map_task() {
+  const int    BATCH_FRAMES = 10;    // frames per pinsFromFrames() call (~0.7 s at 15 Hz)
+  const double MAX_MOVE_IN  = 1.5;   // inches; more movement than this mid-batch restarts the batch
+  const double MAX_TURN_DEG = 4.0;   // degrees; same idea for turning
+
+  static AI_RECORD frames[BATCH_FRAMES];
+  int count = 0;
+  int lastPacket = -1;
+  double x0 = 0, y0 = 0, h0 = 0;   // robot pose when the batch started
+
+  while (true) {
+    fieldMapLock.lock();
+    expireStaleGoals(vex::timer::system());
+    fieldMapLock.unlock();
+
+    // Use the brain's packet counter to spot new frames; the Jetson's framecnt doesn't always change
+    int packet = jetson_comms.get_packets();
+    if (packet == lastPacket) { this_thread::sleep_for(10); continue; }
+    lastPacket = packet;
+
+    // pinsFromFrames() assumes one robot pose for the whole batch, so start over if we moved
+    double x = chassis.get_X_position(), y = chassis.get_Y_position();
+    double h = chassis.get_absolute_heading();
+    if (count > 0 && (std::hypot(x - x0, y - y0) > MAX_MOVE_IN || headingDiff(h, h0) > MAX_TURN_DEG)) count = 0;
+    if (count == 0) { x0 = x; y0 = y; h0 = h; }
+
+    jetson_comms.get_data(&frames[count++]);
+    if (count < BATCH_FRAMES) continue;
+
+    PinMap seen = pinsFromFrames(frames, count, x0, y0, h0);
+    count = 0;
+
+    // Goals in the result were in view this batch (possibly with no pins); refresh only those
+    unsigned long now = vex::timer::system();
+    fieldMapLock.lock();
+    for (int i = 0; i < 5; i++) {
+      auto it = seen.find(goal_points[i]);
+      if (it == seen.end()) continue;
+      goalStates[i].pins = it->second;
+      goalStates[i].lastSeenMs = now;
+      goalStates[i].known = true;
+    }
+    fieldMapLock.unlock();
+  }
+}
+
+PinMap getFieldMap() {
+  PinMap result;
+  fieldMapLock.lock();
+  expireStaleGoals(vex::timer::system());
+  for (int i = 0; i < 5; i++) {
+    if (goalStates[i].known) result[goal_points[i]] = goalStates[i].pins;
+  }
+  fieldMapLock.unlock();
+  return result;
+}
+
+bool goalIsFresh(int goalIndex) {
+  fieldMapLock.lock();
+  expireStaleGoals(vex::timer::system());
+  bool known = goalStates[goalIndex].known;
+  fieldMapLock.unlock();
+  return known;
+}
+
+int goalAgeMs(int goalIndex) {
+  fieldMapLock.lock();
+  expireStaleGoals(vex::timer::system());
+  int age = goalStates[goalIndex].known ? (int)(vex::timer::system() - goalStates[goalIndex].lastSeenMs) : -1;
+  fieldMapLock.unlock();
+  return age;
+}
+
+ViewPose goal_view_pose(int goalIndex) {
+  // Distances to try, best first: close enough for good depth readings, far enough to fit the stack in view
+  const double VIEW_DISTANCES[] = {36, 30, 48, 24, 60};
+  const int    ANGLE_STEPS      = 24;   // try every 15 degrees around the goal
+
+  NavCircle obs[NAV_MAX_OBS];
+  const int nobs = navBuildObstacles(obs);   // goals first (same order as goal_points), then other robots
+  const double gx = goal_points[goalIndex].x, gy = goal_points[goalIndex].y;
+  const double rx = chassis.get_X_position(), ry = chassis.get_Y_position();
+
+  ViewPose best = {0, 0, 0, false};
+  for (double dist : VIEW_DISTANCES) {
+    double bestD = 1e18;
+    for (int k = 0; k < ANGLE_STEPS; k++) {
+      // Candidate on a circle around the goal (heading convention: 0 = +y, clockwise)
+      double a  = toRadians(k * 360.0 / ANGLE_STEPS);
+      double px = gx + dist * sin(a);
+      double py = gy + dist * cos(a);
+
+      // Must be on the field, out of goal/loader zones and clear of other robots
+      if (!navEndpointValid(px, py, obs + NAV_MAX_STATIC, nobs - NAV_MAX_STATIC)) continue;
+
+      // Camera's line of sight to the goal can't pass through another goal or robot.
+      // obs[j].r includes our robot's radius, which doesn't matter for sight, so take it back off.
+      bool blocked = false;
+      for (int j = 0; j < nobs && !blocked; j++) {
+        if (j == goalIndex) continue;
+        double t;
+        double sightR = obs[j].r - ROBOT_RADIUS;
+        if (navDistSqPointSeg(obs[j].x, obs[j].y, px, py, gx, gy, t) < navSq(sightR)) blocked = true;
+      }
+      if (blocked) continue;
+
+      // Prefer the spot closest to where the robot is now
+      double d = navSq(px - rx) + navSq(py - ry);
+      if (d < bestD) {
+        bestD = d;
+        // The camera faces backwards, so point the robot's front away from the goal
+        double heading = atan2(px - gx, py - gy) * 180.0 / M_PI;
+        best = {(float)px, (float)py, (float)normalizeAngle(heading), true};
+      }
+    }
+    if (best.ok) return best;   // found one at this distance; don't fall back to a worse distance
+  }
+  return best;
+}
+
+bool go_see_goal(int goalIndex) {
+  const int WAIT_FOR_VIEW_MS = 1500;   // time for field_map_task to collect a batch once we stop
+
+  if (goalIsFresh(goalIndex)) return true;
+  ViewPose vp = goal_view_pose(goalIndex);
+  if (!vp.ok) return false;
+  if (!go_to_pos(vp.x, vp.y, vp.heading, 50, 0, 0)) return false;
+
+  unsigned long start = vex::timer::system();
+  while (vex::timer::system() - start < WAIT_FOR_VIEW_MS) {
+    int age = goalAgeMs(goalIndex);
+    if (age >= 0 && age < (int)(vex::timer::system() - start)) return true;   // seen since we arrived
+    wait(20, msec);
+  }
+  return false;
+}
