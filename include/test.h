@@ -10,6 +10,7 @@ void show_and_tell();
 
 //Intake and claw testing
 void intake_and_score_test();
+void intake_drive_score_test();
 
 //Cascade testing
 

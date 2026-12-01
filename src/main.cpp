@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.drive_distance(24);
+  intake_drive_score_test();
 }
 
 void auto_Interaction(void) {
@@ -66,24 +66,24 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  Controller.ButtonL1.pressed(intake_in);
-  Controller.ButtonL1.released(intake_stop);
-  Controller.ButtonL2.pressed(cascade_to_ground_pickup);
-  Controller.ButtonL2.released(cascade_to_intake_pickup);
-  Controller.ButtonR1.pressed(claw_rightside_up);
-  Controller.ButtonR2.pressed(claw_upside_down);
-  Controller.ButtonLeft.pressed(claw_in);
-  Controller.ButtonRight.pressed(claw_out);
-  Controller.ButtonUp.pressed(claw_arm_up);
-  Controller.ButtonUp.released(claw_arm_stop);
-  Controller.ButtonDown.pressed(claw_arm_down);
-  Controller.ButtonDown.released(claw_arm_stop);
+  // Controller.ButtonL1.pressed(intake_in);
+  // Controller.ButtonL1.released(intake_stop);
+  // Controller.ButtonL2.pressed(cascade_to_ground_pickup);
+  // Controller.ButtonL2.released(cascade_to_intake_pickup);
+  // Controller.ButtonR1.pressed(claw_rightside_up);
+  // Controller.ButtonR2.pressed(claw_upside_down);
+  // Controller.ButtonLeft.pressed(claw_in);
+  // Controller.ButtonRight.pressed(claw_out);
+  // Controller.ButtonUp.pressed(claw_arm_up);
+  // Controller.ButtonUp.released(claw_arm_stop);
+  // Controller.ButtonDown.pressed(claw_arm_down);
+  // Controller.ButtonDown.released(claw_arm_stop);
 
-  // Drive: left stick = left side, right stick = right side
-  while (true) {
-    chassis.control_arcade();
-    wait(20, msec);
-  }
+  // // Drive: left stick = left side, right stick = right side
+  // while (true) {
+  //   chassis.control_arcade();
+  //   wait(20, msec);
+  // }
 }
 
 /*----------------------------------------------------------------------------*/
@@ -122,10 +122,14 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
+  chassis.set_coordinates(-48, 0, -90);
+
+  // Keeps the field map up to date from the camera (field_map_live_test and go_see_goal need it)
+  thread fieldMapThread(field_map_task);
 
  while(1) {
-      // get last map data
-      //jetson_comms.get_data( &local_map );
+      //get last map data
+      //jetson_comms.get_data(&local_map);
       // set our location to be sent to partner robot
       link.set_remote_location(local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
       //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
@@ -137,7 +141,7 @@ int main() {
       // Camera tests from test.cpp: uncomment one (not both, they share the screen)
       //seen_objects_test();
       //pin_map_live_test();
-      //field_map_live_test();
+      field_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);

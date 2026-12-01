@@ -124,10 +124,11 @@ void show_and_tell(){
   claw_out();
 }
 
-void intake_score_test(){
-  thread clawThread(close_claw);
 
-  cascade_to_intake_pickup();
+void intake_drive_score_test(){
+  close_claw();
+
+  cascade_to_intake_pickup(); //if it doenst work use 1.5 in cascade to height
   intake_in();
   chassis.drive_distance(10);
   chassis.turn_to_angle(90);

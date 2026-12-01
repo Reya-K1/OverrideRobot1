@@ -108,7 +108,8 @@ Point cameraToField(const MAP_DETECTION& loc, double robotX, double robotY, doub
 }
 
 PinMap pinsFromFrames(const AI_RECORD frames[], int count, double robotX, double robotY, double robotHeading) {
-  const double PIN_SEARCH_RADIUS = 6.0;    // inches from goal center; goal zone is 8x8, plus position error
+  const double PIN_LOCATION_ERROR = 4.0;   // inches of camera/odometry error to allow
+  const double PIN_SEARCH_RADIUS = 4.0 + PIN_LOCATION_ERROR;  // inches from goal center: half the 8x8 goal zone, plus error
   const double PIN_HEIGHT        = 0.05;   // meters per stacked pin. TODO: measure
   const int    MIN_SEEN          = 4;      // ignore one-off blips
   const double CONSISTENT        = 0.85;   // same type 85%+ of the time = both halves visible
