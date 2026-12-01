@@ -488,11 +488,6 @@ void claw_arm_to_ground_pickup(){
 // Other Util Functions
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-//utility functions:
-//--------------------------------------------------------------------------------------------------
-
-
 bool robot_in_range(float x, float y, float dist){
   if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
     return true;

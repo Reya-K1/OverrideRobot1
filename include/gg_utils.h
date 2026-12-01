@@ -171,6 +171,8 @@ Point getNearestRobotPosition();
 // ---------------------------------------------------------------------------
 void cascade_up();
 void cascade_stop();
+void cascade_down();
+
 /**
  * @brief Raises or lowers the cascade lift to its scoring height.
  * @note Blocks until the lift reaches the target height.
@@ -229,7 +231,9 @@ void claw_out();
 
 void claw_rightside_up();
 void claw_upside_down();
-
+void claw_arm_to_score();
+void claw_arm_to_intake_pickup();
+void claw_arm_to_ground_pickup();
 
 //Testing scenarios
 void odom_constants();
