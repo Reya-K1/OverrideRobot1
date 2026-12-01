@@ -8,31 +8,31 @@ brain  Brain;
 controller Controller = controller();
 
 //Drivetrain motors
-motor LeftFront = motor(PORT19, ratio6_1, true);
-motor LeftBackBottom = motor(PORT8, ratio6_1, true);
-motor LeftBackTop = motor(PORT7, ratio6_1, false);
-motor RightFront = motor(PORT11, ratio6_1, false);
-motor RightBackBottom = motor(PORT5, ratio6_1, false);
-motor RightBackTop = motor(PORT4, ratio6_1, true);
+motor LeftFront = motor(PORT19, ratio6_1, true); //checked
+motor LeftBackBottom = motor(PORT8, ratio6_1, true); //checked
+motor LeftBackTop = motor(PORT7, ratio6_1, false);//checked
+motor RightFront = motor(PORT11, ratio6_1, false); //checked
+motor RightBackBottom = motor(PORT5, ratio6_1, false); //checked
+motor RightBackTop = motor(PORT4, ratio6_1, true); //checked
 
 //Scoring motors 
-motor LeftCascade = motor(PORT10, ratio6_1, false);
+motor LeftCascade = motor(PORT10, ratio6_1, false); 
 motor RightCascade = motor(PORT2, ratio6_1, true);
-motor Intake = motor(PORT17, ratio6_1, true);
-motor ClawArm = motor(PORT9, ratio6_1, true);
-motor Roller = motor(PORT20, ratio6_1, false);
+motor Intake = motor(PORT17, ratio6_1, true);  //checked
+motor ClawArm = motor(PORT9, ratio6_1, true); //checked
+motor Roller = motor(PORT20, ratio6_1, false); //checked
 
 //Pistons
 digital_out ClawSpinner = digital_out(Brain.ThreeWirePort.G);
 digital_out Claw = digital_out(Brain.ThreeWirePort.H);
 
 //Sensors
-gps GPSSensor = gps(PORT21, 0.00, -7.00, inches, 180.00);
+gps GPSSensor = gps(PORT16, 0.00, -7.00, inches, 180.00);
 distance FrontDistance = distance(PORT1);
 distance BackDistance = distance(PORT1);
 distance LeftDistance = distance(PORT1);
 distance RightDistance = distance(PORT1);
-inertial InertialSensor = inertial(PORT1);
+inertial InertialSensor = inertial(PORT18);
 rotation CascadeRotation = rotation(PORT12, true); 
 rotation ArmRotation = rotation(PORT1, true);
 
