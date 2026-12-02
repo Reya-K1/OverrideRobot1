@@ -50,7 +50,12 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
+<<<<<<< HEAD
   skills_robot1();
+=======
+  intake_drive_score_test();
+  
+>>>>>>> 8b0da47dcebf5e9b9461c67a02c6c3ca6477bbb6
 }
 
 void auto_Interaction(void) {
@@ -99,7 +104,7 @@ void usercontrol(void) {
 
 #if defined(MANAGER_ROBOT)
 #pragma message("building for the manager")
-ai::robot_link       link( PORT19, "robot_32456_1", linkType::manager );
+ai::robot_link       link( PORT14, "robot_32456_1", linkType::manager );
 #else
 #pragma message("building for the worker")
 ai::robot_link       link( PORT6, "robot_32456_1", linkType::worker );
