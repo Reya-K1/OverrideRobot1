@@ -51,6 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   intake_drive_score_test();
+  
 }
 
 void auto_Interaction(void) {
@@ -99,7 +100,7 @@ void usercontrol(void) {
 
 #if defined(MANAGER_ROBOT)
 #pragma message("building for the manager")
-ai::robot_link       link( PORT19, "robot_32456_1", linkType::manager );
+ai::robot_link       link( PORT14, "robot_32456_1", linkType::manager );
 #else
 #pragma message("building for the worker")
 ai::robot_link       link( PORT6, "robot_32456_1", linkType::worker );

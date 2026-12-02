@@ -126,13 +126,15 @@ void show_and_tell(){
 
 
 void intake_drive_score_test(){
-  close_claw();
+  claw_out(); 
+  thread clawThread(close_claw);
 
   cascade_to_intake_pickup(); //if it doenst work use 1.5 in cascade to height
   intake_in();
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
+  chassis.drive_distance(7);
+  wait(1, seconds);
+  chassis.drive_distance(-7);
+  chassis.drive_distance(-15);
   cascade_up();
   wait(2, seconds);
   cascade_stop();
