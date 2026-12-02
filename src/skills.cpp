@@ -6,12 +6,13 @@ extern const float skills_drive_settle_time = 150;
 
 void skills_robot1() {
     // Start at (58, 0), zipties touching wall, claw with preload, facing 180
-
-    //spins toggle to red
-    chassis.drive_distance(8); 
-    chassis.drive_distance(-8); //back away
+    
     chassis.set_coordinates(58, 0, 180);
-    go_to_pos(-50, 24, 135); //go to red goal
+    //spins toggle to red
+    chassis.drive_distance(4); 
+    chassis.drive_distance(-4); //back away
+    chassis.set_coordinates(58, 0, 180);
+    go_to_pos(-50, -20, 255); //go to red goal
 
     //score preload + set up for next pickup
     claw_arm_to_score();

@@ -28,10 +28,10 @@ digital_out Claw = digital_out(Brain.ThreeWirePort.H);
 
 //Sensors
 gps GPSSensor = gps(PORT16, 0.00, -7.00, inches, 180.00);
-distance FrontDistance = distance(PORT1);
-distance BackDistance = distance(PORT1);
-distance LeftDistance = distance(PORT1);
-distance RightDistance = distance(PORT1);
+//distance FrontDistance = distance(PORT1); //none yet
+distance BackDistance = distance(PORT3);
+distance LeftDistance = distance(PORT15);
+distance RightDistance = distance(PORT13);
 inertial InertialSensor = inertial(PORT18);
 rotation CascadeRotation = rotation(PORT12, true); 
 rotation ArmRotation = rotation(PORT1, true);
