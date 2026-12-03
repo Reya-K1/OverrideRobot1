@@ -23,7 +23,7 @@ void skills_robot1() {
     chassis.drive_distance(4); 
     chassis.drive_distance(-4); //back away
     set_robot_dist_pos(58, 0, 270);
-    chassis.set_coordinates(58, 0, 180);
+    chassis.set_coordinates(58, 0, 270);
     go_to_pos_skills(-50, -20, 255); //go to red goal
 
     //score preload + set up for next pickup
@@ -35,12 +35,12 @@ void skills_robot1() {
     claw_out();
 
     //go to red loader + score on red goal
-    go_to_pos_skills(-60, -60, 180);
+    go_to_pos_skills(-60, -60, 270);
     chassis.drive_distance(-5);
     claw_in(); //pin picked
     chassis.drive_distance(5);
 
-    go_to_pos_skills(-48, -28, 180); //at red goal
+    go_to_pos_skills(-48, -28, 0); //at red goal
     claw_arm_to_score();
     cascade_to_height(9);
     claw_out(); //might need to angle claw back down to avoid hitting pins?? test and see
