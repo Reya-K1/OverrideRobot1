@@ -165,12 +165,7 @@ Point getNearestRobotPosition();
   //@param y y coordinate in inches
   bool go_to_pos(float x, float y, float velocity);
 
-// ---------------------------------------------------------------------------
-// Positions
-// ---------------------------------------------------------------------------
-
-void set_robot_dist_pos(float x, float y, float heading);
-
+  void set_robot_dist_pos(float maxDist, float xRange, float yRange);
 
 // ---------------------------------------------------------------------------
 // Cascade lift
