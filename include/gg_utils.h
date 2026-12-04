@@ -242,3 +242,7 @@ void odom_constants();
 void claw_spin(bool direction, double velocity);
 
 void close_claw();
+
+void go_to_pos_iso(float x, float y);
+
+void go_to_pos_iso(float x, float y, float heading);
