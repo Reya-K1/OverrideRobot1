@@ -9,6 +9,7 @@
 const float FRONT_SENSOR_OFFSET = 7.5; 
 const float LEFT_SENSOR_OFFSET  = 7.5;
 const float RIGHT_SENSOR_OFFSET = 6.8;
+const float BACK_SENSOR_OFFSET  = 7.5;
 
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
@@ -521,7 +522,7 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
     };
 
     Sensor sensors[] = {
-        {FrontDistance.objectDistance(inches),   0.0, FRONT_SENSOR_OFFSET}, // Front
+        {BackDistance.objectDistance(inches),   180.0, BACK_SENSOR_OFFSET}, // Back
         {LeftDistance.objectDistance(inches),  -90.0, LEFT_SENSOR_OFFSET},  // Left points -90 relative to front
         {RightDistance.objectDistance(inches),  90.0, RIGHT_SENSOR_OFFSET}  // Right points +90 relative to front
     };
@@ -598,7 +599,7 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", newX);
     Brain.Screen.printAt(5,100, "new y: %f", newY);
-    Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,120, "back dist %f", BackDistance.objectDistance(inches));
     Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
     Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
     wait(0.1,sec);
