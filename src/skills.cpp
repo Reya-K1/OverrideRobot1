@@ -22,7 +22,7 @@ void skills_robot1() {
     //spins toggle to red
     chassis.drive_distance(4); 
     chassis.drive_distance(-4); //back away
-    set_robot_dist_pos(58, 0, 270);
+    set_robot_dist_pos(58, 0, 270); //verify robot position
     chassis.set_coordinates(58, 0, 270);
     go_to_pos_skills(-50, -20, 255); //go to red goal
 
