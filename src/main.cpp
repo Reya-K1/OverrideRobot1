@@ -15,9 +15,9 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 //Right Motors:
 motor_group(RightFront, RightBackBottom, RightBackTop),
 //Inertial Sensor Port
-PORT16,
+PORT18,
 //Wheel Diameter:
-3.24,
+3.22,
 //Gear Ratio:
 0.667,
 //Gyro Scale:
