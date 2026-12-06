@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "square",
+		"name": "isolation",
 		"slot": 4,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",
