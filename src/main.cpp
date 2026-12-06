@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  skills_robot1();
+  chassis.turn_to_angle(45);
 }
 
 void auto_Interaction(void) {
