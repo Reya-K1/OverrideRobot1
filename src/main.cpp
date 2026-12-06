@@ -15,9 +15,9 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 //Right Motors:
 motor_group(RightFront, RightBackBottom, RightBackTop),
 //Inertial Sensor Port
-PORT16,
+PORT18,
 //Wheel Diameter:
-3.24,
+3.22,
 //Gear Ratio:
 0.667,
 //Gyro Scale:
@@ -50,7 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.turn_to_angle(45);
+  chassis.set_coordinates(-48,24,0);
+  chassis.turn_to_angle(-45);
 }
 
 void auto_Interaction(void) {
