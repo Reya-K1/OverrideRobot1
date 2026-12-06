@@ -50,16 +50,15 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-<<<<<<< HEAD
-  skills_robot1();
-=======
-  intake_drive_score_test();
+  thread clawThread(close_claw);
   
->>>>>>> 8b0da47dcebf5e9b9461c67a02c6c3ca6477bbb6
+  claw_out();
+  cascade_to_intake_pickup();
+  intake_in();
 }
 
 void auto_Interaction(void) {
-  
+
 }
 
 void autonomous(void) {
@@ -71,24 +70,24 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  Controller.ButtonL1.pressed(intake_in);
-  Controller.ButtonL1.released(intake_stop);
-  Controller.ButtonL2.pressed(cascade_to_ground_pickup);
-  Controller.ButtonL2.released(cascade_to_intake_pickup);
-  Controller.ButtonR1.pressed(claw_rightside_up);
-  Controller.ButtonR2.pressed(claw_upside_down);
-  Controller.ButtonLeft.pressed(claw_in);
-  Controller.ButtonRight.pressed(claw_out);
-  Controller.ButtonUp.pressed(claw_arm_up);
-  Controller.ButtonUp.released(claw_arm_stop);
-  Controller.ButtonDown.pressed(claw_arm_down);
-  Controller.ButtonDown.released(claw_arm_stop);
+  // Controller.ButtonL1.pressed(intake_in);
+  // Controller.ButtonL1.released(intake_stop);
+  // Controller.ButtonL2.pressed(cascade_to_ground_pickup);
+  // Controller.ButtonL2.released(cascade_to_intake_pickup);
+  // Controller.ButtonR1.pressed(claw_rightside_up);
+  // Controller.ButtonR2.pressed(claw_upside_down);
+  // Controller.ButtonLeft.pressed(claw_in);
+  // Controller.ButtonRight.pressed(claw_out);
+  // Controller.ButtonUp.pressed(claw_arm_up);
+  // Controller.ButtonUp.released(claw_arm_stop);
+  // Controller.ButtonDown.pressed(claw_arm_down);
+  // Controller.ButtonDown.released(claw_arm_stop);
 
-  // // Drive: left stick = left side, right stick = right side
-  while (true) {
-    chassis.control_arcade();
-    wait(20, msec);
-  }
+  // // // Drive: left stick = left side, right stick = right side
+  // while (true) {
+  //   chassis.control_arcade();
+  //   wait(20, msec);
+  // }
 }
 
 /*----------------------------------------------------------------------------*/

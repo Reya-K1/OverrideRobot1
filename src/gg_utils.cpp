@@ -354,11 +354,11 @@ void intake_spin(bool direction, double velocity){
 }
 
 void claw_out(){
-  Claw.set(false);
+  Claw.set(true);
 }
 
 void claw_in(){
-  Claw.set(true);
+  Claw.set(false);
 }
 
 void claw_rightside_up(){
@@ -967,7 +967,7 @@ void close_claw(){
 
     if (hits >= TRIGGER_HITS) {
       hits = 0;
-      wait(0.15, seconds);
+      wait(0.2, seconds);
       claw_in();
       // wait for the piece to fully clear (back near baseline, not just under the threshold)
       while (Roller.current(amp) > baseline + CLEAR_AMPS) wait(POLL_MS, msec);
