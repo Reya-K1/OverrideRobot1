@@ -50,11 +50,10 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  thread clawThread(close_claw);
-  
   claw_out();
-  cascade_to_intake_pickup();
-  intake_in();
+  cascade_to_height(5);
+  cascade_down();
+
 }
 
 void auto_Interaction(void) {
