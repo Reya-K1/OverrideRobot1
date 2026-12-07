@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "intake_test",
+		"name": "intake_drive_score",
 		"slot": 2,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",

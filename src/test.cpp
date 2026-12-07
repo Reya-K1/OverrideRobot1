@@ -136,9 +136,10 @@ void intake_drive_score_test(){
   chassis.drive_distance(-7);
   chassis.drive_distance(-15);
   cascade_up();
-  wait(2, seconds);
+  wait(1.5, seconds);
   cascade_stop();
   claw_arm_up();
+  wait(0.5, seconds);
   claw_out();
 
 }

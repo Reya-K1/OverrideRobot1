@@ -979,7 +979,7 @@ void close_claw(){
 
     if (hits >= TRIGGER_HITS) {
       hits = 0;
-      wait(0.2, seconds);
+      wait(0.25, seconds);
       claw_in();
       // wait for the piece to fully clear (back near baseline, not just under the threshold)
       while (Roller.current(amp) > baseline + CLEAR_AMPS) wait(POLL_MS, msec);
