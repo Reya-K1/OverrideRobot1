@@ -18,13 +18,12 @@ void skills_robot1() {
 
     set_robot_dist_pos(-54, 0, 270);
     chassis.set_coordinates(-54, 0, 270);
-    chassis.turn_to_angle(295); //face red goal
-    go_to_pos_iso(-50, -15, 295); //go to red goal
+    go_to_pos_iso(-50, -10, 340); //go to red goal
 
     //score preload + set up for next pickup
     claw_arm_to_score();
     cascade_to_height(2);
-    chassis.drive_distance(-5); //drive into goal
+    chassis.drive_distance(-6); //drive into goal
     claw_out(); //scored
     cascade_down(); //bring down
     claw_arm_to_ground_pickup();
