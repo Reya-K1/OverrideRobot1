@@ -397,8 +397,7 @@ void claw_arm_setup_start_of_game(){
 }
 
 void cascade_to_ground_pickup(){
-  cascade_to_height(0);
-  
+  cascade_to_height(0); 
 }
 
 void cascade_to_intake_pickup(){
@@ -416,37 +415,32 @@ void cascade_stop(){
 }
 
 void cascade_down(){
-  while(CascadeRotation.position(degrees) > 5){
   LeftCascade.spin(reverse);
   RightCascade.spin(reverse);
-  wait(0.01,sec);
-  }
 }
 
+// Moves the cascade to an absolute height in inches, measured from its starting height (0).
+// The starting height is wherever the cascade was when cascade_setup_start_of_game() ran at startup.
 void cascade_to_height(float height){
   const float SPOOL_CIRCUM = 0.35 * M_PI;
-  float spool_degrees = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages 
+  float target_pos = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages
   float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-  float target_pos = current_pos + spool_degrees;
-  
-  Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
-  Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-  Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
-  while (std::abs(current_pos - target_pos) > 10)
+  bool goingUp = target_pos > current_pos;
+
+  // Stop once we reach or pass the target, so we can't oscillate around it
+  while (goingUp ? (target_pos - current_pos > 10) : (current_pos - target_pos > 10))
   {
     Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
+    Brain.Screen.printAt(5,20, "target_pos: %f", target_pos);
     Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-    Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
-    current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-    cascade_up();
+    if (goingUp) cascade_up();
+    else         cascade_down();
     wait(0.01, sec);
+    current_pos = -1*CascadeRotation.position(rotationUnits::deg);
   }
-  cascade_up();
-  wait(0.2, seconds);
-  cascade_stop();
-  Brain.Screen.printAt(5,20, "Done!");
-  
+  LeftCascade.stop(hold);   // hold so the lift doesn't slide back down under its own weight
+  RightCascade.stop(hold);
+  Brain.Screen.printAt(5,60, "Done!");
 }
 
 
