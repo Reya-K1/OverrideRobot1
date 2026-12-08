@@ -51,6 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   skills_robot1();
+
 }
 
 void auto_Interaction(void) {
