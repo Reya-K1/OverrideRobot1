@@ -16,8 +16,8 @@ motor RightBackBottom = motor(PORT5, ratio6_1, false); //checked
 motor RightBackTop = motor(PORT4, ratio6_1, true); //checked
 
 //Scoring motors 
-motor LeftCascade = motor(PORT10, ratio6_1, false); 
-motor RightCascade = motor(PORT2, ratio6_1, true);
+motor LeftCascade = motor(PORT10, ratio6_1, false); //checked
+motor RightCascade = motor(PORT2, ratio6_1, true); //checked
 motor Intake = motor(PORT17, ratio6_1, true);  //checked
 motor ClawArm = motor(PORT9, ratio6_1, true); //checked
 motor Roller = motor(PORT20, ratio6_1, false); //checked

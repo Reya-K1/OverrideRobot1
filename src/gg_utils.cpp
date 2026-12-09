@@ -466,7 +466,7 @@ void arm_to_angle(float target_angle) {
     i++;
     wait(0.01, sec);
   }
-  ClawArm.stop(); // Stop the motor once reached
+  ClawArm.stop(hold); // Stop the motor once reached
 }
 
 void claw_arm_to_score(){
