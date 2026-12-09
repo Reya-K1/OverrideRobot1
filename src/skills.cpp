@@ -62,3 +62,36 @@ void skills_robot1() {
     claw_arm_to_ground_pickup();
     claw_out();
 }
+
+void skills_robot2(){
+    chassis.set_coordinates(0, -58, 180);
+
+    //spins toggle to red
+    chassis.drive_distance(-2);
+    chassis.drive_distance(3,270,12,12); 
+    chassis.drive_distance(-4);
+    chassis.drive_distance(5,270,12,12); 
+    chassis.drive_distance(-7); 
+
+    set_robot_dist_pos(0, -53, 180);
+    chassis.set_coordinates(0, -53, 180);
+    go_to_pos_iso(-12, -48, 270);
+    claw_arm_to_ground_pickup();
+    chassis.drive_distance(3);
+    claw_in();
+    
+
+    set_robot_dist_pos(-15, -48 , 270);
+    cascade_to_height(2);
+    chassis.drive_distance(9);
+    go_to_pos(-39, -33, 315);
+    cascade_to_height(8);
+    chassis.drive_distance(3);
+    claw_out();
+
+
+
+
+
+
+}
