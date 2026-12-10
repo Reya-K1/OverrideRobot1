@@ -81,7 +81,7 @@ void usercontrol(void) {
 
   // Drive: left stick = left side, right stick = right side
   while (true) {
-    chassis.control_tank();
+    chassis.control_arcade();
     wait(20, msec);
   }
 }
