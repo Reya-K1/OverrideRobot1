@@ -50,13 +50,17 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  claw_out();
   cascade_to_height(5);
-  cascade_down();
+  Brain.Screen.clearScreen();
+  Brain.Screen.print("Cascade to height 5");
+  wait(5,sec);
+  cascade_to_height(0);
+  Brain.Screen.clearScreen();
+  Brain.Screen.print("Cascade down");
 }
 
 void auto_Interaction(void) {
-
+  
 }
 
 void autonomous(void) {
@@ -144,7 +148,7 @@ int main() {
       // Camera tests from test.cpp: uncomment one (not both, they share the screen)
       //seen_objects_test();
       //pin_map_live_test();
-      field_map_live_test();
+      //field_map_live_test();
 
       // Allow other tasks to run
       this_thread::sleep_for(loop_time);

@@ -415,8 +415,7 @@ void cascade_stop(){
 }
 
 void cascade_down(){
-  LeftCascade.spin(reverse);
-  RightCascade.spin(reverse);
+  cascade_to_height(0);
 }
 
 // Moves the cascade to an absolute height in inches, measured from its starting height (0).
