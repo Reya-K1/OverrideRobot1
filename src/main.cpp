@@ -50,7 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  skills_robot2();
+  skills_robot1();
 
 }
 

@@ -11,7 +11,7 @@ void skills_robot1() {
     chassis.set_coordinates(-56, 0, 270);
     //spins toggle to red
     chassis.drive_distance(-2);
-    chassis.drive_distance(4,270,12,12); 
+    chassis.drive_distance(5,270,12,12); 
     chassis.drive_distance(-4);
     chassis.drive_distance(5,270,12,12); 
     chassis.drive_distance(-7); 
@@ -22,24 +22,23 @@ void skills_robot1() {
 
     //score preload + set up for next pickup
     claw_arm_to_score();
-    cascade_to_height(2);
-    chassis.drive_distance(-6); //drive into goal
+    chassis.drive_distance(-3); //drive into goal
     claw_out(); //scored
     cascade_down(); //bring down
     claw_arm_to_ground_pickup();
 
-    //go to wall pin + pick up
-    chassis.drive_distance(3); //back away from goal
-    chassis.turn_to_angle(245); //face wall pin
-    chassis.drive_distance(-5);
-    go_to_pos_iso(-60, -25, 90); //go to wall pin
-    claw_in(); //pin picked
-    chassis.drive_distance(5); //back away from wall pin
+    //go to left loader
+    go_to_pos_iso(-58,60,90);
+    chassis.drive_distance(-6);
+    claw_in();
+    chassis.drive_distance(4);
+    set_robot_dist_pos(-60, 60, 270);
+    chassis.set_coordinates(-60, 0, 270);
 
     //score + set up
-    go_to_pos_iso(-23, 48, 270); //go to next goal
-    claw_arm_to_score(); //maybe comment this out
-    cascade_to_height(8);
+    go_to_pos_iso(-28, 48, 270); //go to next goal
+    claw_arm_to_score();
+    cascade_to_height(4);
     chassis.drive_distance(-3); //drive into goal
     //add cascade_to_height(4) if needs to go lower to not drop pin
     claw_out(); //scored
@@ -48,19 +47,19 @@ void skills_robot1() {
     claw_out();
 
     //go to left loader
-    go_to_pos_iso(60,60,90);
+    go_to_pos_iso(-60,60,90);
     chassis.drive_distance(-4);
     claw_in();
+    chassis.drive_distance(4);
 
-    //score
-    go_to_pos_iso(23, 48, 90); //at goal
-    claw_arm_to_score();
-    cascade_to_height(12);
-    claw_out(); 
-    //might need to angle claw back down to avoid hitting pins here?? test
-    cascade_to_ground_pickup();
-    claw_arm_to_ground_pickup();
-    claw_out();
+    // //score 2nd time
+    // claw_arm_to_score();
+    // cascade_to_height(8); //change this value depending
+    // claw_out(); 
+    // //might need to angle claw back down to avoid hitting pins here?? test
+    // cascade_to_ground_pickup();
+    // claw_arm_to_ground_pickup();
+    // claw_out();
 }
 
 void skills_robot2(){
