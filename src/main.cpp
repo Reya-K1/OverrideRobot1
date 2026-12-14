@@ -128,7 +128,6 @@ int main() {
   // set default constants here
   vexcodeInit();
   default_constants();
-  cascade_setup_start_of_game();   // the cascade's height right now becomes 0; every cascade_to_height() is measured from here
   chassis.set_coordinates(-48, 0, -90);
 
   // Keeps the field map up to date from the camera (field_map_live_test and go_see_goal need it)
