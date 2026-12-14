@@ -416,11 +416,7 @@ void cascade_stop(){
 }
 
 void cascade_down(){
-  while(CascadeRotation.position(degrees) > 5){
-  LeftCascade.spin(reverse);
-  RightCascade.spin(reverse);
-  wait(0.01,sec);
-  }
+  cascade_to_height(0);
 }
 
 void cascade_to_height(float height){
@@ -1160,4 +1156,15 @@ bool go_see_goal(int goalIndex) {
     wait(20, msec);
   }
   return false;
+}
+
+
+void print_robot_pos() {
+  Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+  Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+  Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
+  Brain.Screen.printAt(5,120, "back dist %f", BackDistance.objectDistance(inches));
+  Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
+  Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
+  wait(0.1,sec);
 }

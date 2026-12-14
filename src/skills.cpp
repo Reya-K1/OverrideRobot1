@@ -8,23 +8,23 @@ extern const float skills_drive_settle_time = 150;
 void skills_robot1() {
     // Start at (58, 0), zipties touching wall, claw with preload, facing 270
     
-    chassis.set_coordinates(-56, 0, 270);
+    chassis.set_coordinates(-61, 0, 270);
     //spins toggle to red
-    chassis.drive_distance(-2);
-    chassis.drive_distance(5,270,12,12); 
-    chassis.drive_distance(-4);
-    chassis.drive_distance(5,270,12,12); 
-    chassis.drive_distance(-7); 
+    chassis.drive_distance(-7);
+    chassis.drive_distance(9,270,12,12); 
+    chassis.drive_distance(-7);
+    chassis.drive_distance(8,270,12,12); 
+    chassis.drive_distance(-7, 270,12,12);
 
-    set_robot_dist_pos(-54, 0, 270);
-    chassis.set_coordinates(-54, 0, 270);
-    go_to_pos_iso(-50, -10, 340); //go to red goal
+    set_robot_dist_pos(-56, 0, 270);
+    chassis.set_coordinates(-56, 0, 270);
+    go_to_pos_iso(-54, -10, 340); //go to red goal
+
 
     //score preload + set up for next pickup
     claw_arm_to_score();
-    chassis.drive_distance(-3); //drive into goal
+    chassis.drive_distance(-5); //drive into goal
     claw_out(); //scored
-    cascade_down(); //bring down
     claw_arm_to_ground_pickup();
 
     //go to left loader
@@ -36,15 +36,15 @@ void skills_robot1() {
     chassis.set_coordinates(-60, 0, 270);
 
     //score + set up
-    go_to_pos_iso(-28, 48, 270); //go to next goal
+    go_to_pos_iso(-28, 48, 90); //go to next goal
     claw_arm_to_score();
-    cascade_to_height(4);
+    cascade_to_height(5);
+    chassis.turn_to_angle(270); //claw facing goal
     chassis.drive_distance(-3); //drive into goal
     //add cascade_to_height(4) if needs to go lower to not drop pin
     claw_out(); //scored
-    cascade_to_ground_pickup(); //bring down
+    cascade_down(); //bring down
     claw_arm_to_ground_pickup();
-    claw_out();
 
     //go to left loader
     go_to_pos_iso(-60,60,90);
