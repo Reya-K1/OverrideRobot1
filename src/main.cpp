@@ -50,9 +50,9 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  cascade_to_height(5);
+  cascade_to_height(10);
   Brain.Screen.clearScreen();
-  Brain.Screen.print("Cascade to height 5");
+  Brain.Screen.print("Cascade to height 10");
   wait(5,sec);
   cascade_to_height(0);
   Brain.Screen.clearScreen();
