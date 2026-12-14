@@ -67,10 +67,10 @@ void skills_robot2(){
 
     //spins toggle to red
     chassis.drive_distance(-2);
-    chassis.drive_distance(3,180,12,12); 
-    chassis.drive_distance(-4);
     chassis.drive_distance(5,180,12,12); 
-    chassis.drive_distance(-7); 
+    chassis.drive_distance(-4);
+    chassis.drive_distance(3,180,12,12); 
+    chassis.drive_distance(-17); 
 
     set_robot_dist_pos(0, -53, 180);
     chassis.set_coordinates(0, -53, 180);
@@ -80,7 +80,6 @@ void skills_robot2(){
     chassis.drive_distance(3);
     claw_in();
     
-
     set_robot_dist_pos(-15, -48 , 270);
     cascade_to_height(2);
     chassis.drive_distance(9);
