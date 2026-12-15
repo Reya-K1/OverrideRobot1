@@ -50,8 +50,14 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  skills_robot2();
-
+  
+  cascade_to_height(5);
+  Brain.Screen.clearScreen();
+  Brain.Screen.print("Cascade at height 5");
+  wait(5,sec);
+  cascade_to_height(0);
+  Brain.Screen.clearScreen();
+  Brain.Screen.print("Cascade down");
 }
 
 void auto_Interaction(void) {
@@ -67,24 +73,24 @@ void autonomous(void) {
 }
 
 void usercontrol(void) {
-  // Controller.ButtonL1.pressed(intake_in);
-  // Controller.ButtonL1.released(intake_stop);
-  // Controller.ButtonL2.pressed(cascade_to_ground_pickup);
-  // Controller.ButtonL2.released(cascade_to_intake_pickup);
-  // Controller.ButtonR1.pressed(claw_rightside_up);
-  // Controller.ButtonR2.pressed(claw_upside_down);
-  // Controller.ButtonLeft.pressed(claw_in);
-  // Controller.ButtonRight.pressed(claw_out);
-  // Controller.ButtonUp.pressed(claw_arm_up);
-  // Controller.ButtonUp.released(claw_arm_stop);
-  // Controller.ButtonDown.pressed(claw_arm_down);
-  // Controller.ButtonDown.released(claw_arm_stop);
+  Controller.ButtonL1.pressed(cascade_up);
+  Controller.ButtonL1.released(cascade_down);
+  Controller.ButtonL2.pressed(cascade_to_ground_pickup);
+  Controller.ButtonL2.released(cascade_to_intake_pickup);
+  Controller.ButtonR1.pressed(claw_rightside_up);
+  Controller.ButtonR2.pressed(claw_upside_down);
+  Controller.ButtonLeft.pressed(claw_in);
+  Controller.ButtonRight.pressed(claw_out);
+  Controller.ButtonUp.pressed(claw_arm_up);
+  Controller.ButtonUp.released(claw_arm_stop);
+  Controller.ButtonDown.pressed(claw_arm_down);
+  Controller.ButtonDown.released(claw_arm_stop);
 
-  // // // Drive: left stick = left side, right stick = right side
-  // while (true) {
-  //   chassis.control_arcade();
-  //   wait(20, msec);
-  // }
+  // // Drive: left stick = left side, right stick = right side
+  while (true) {
+    chassis.control_arcade();
+    wait(20, msec);
+  }
 }
 
 /*----------------------------------------------------------------------------*/
