@@ -13,15 +13,22 @@ void blue_goal_iso(){
     //spins toggle to blue
     chassis.drive_distance(-2);
     chassis.drive_with_voltage(0, 12);
-    wait(0.3, seconds);
+    wait(0.2, seconds);
     chassis.drive_distance(-2,90);
+    print_robot_pos();
+    wait(3, seconds);
+
     chassis.drive_with_voltage(0, 12);
-    wait(0.3, seconds);
+    wait(0.2, seconds);
     chassis.drive_distance(-2);
+
     print_robot_pos();
     wait(3, seconds);
     set_robot_dist_pos(65, 0.2, 75);
     chassis.set_coordinates(65, 0.2, 75);
+    print_robot_pos();
+    wait(3, seconds);
+
     wait(0.1, seconds);
     go_to_pos_iso(54, 10, 160); //go to blue goal
 
