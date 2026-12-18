@@ -10,14 +10,17 @@ void skills_robot1() {
     
     chassis.set_coordinates(-61, 0, 270);
     //spins toggle to red
-    chassis.drive_distance(-7);
-    chassis.drive_distance(9,270,12,12); 
-    chassis.drive_distance(-7);
-    chassis.drive_distance(8,270,12,12); 
-    chassis.drive_distance(-7, 270,12,12);
+    chassis.drive_distance(-2);
+    chassis.drive_with_voltage(0, 12);
+    wait(0.3, seconds);
+    chassis.drive_distance(-2,270);
+    chassis.drive_with_voltage(0, 12);
+    wait(0.3, seconds);
+    chassis.drive_distance(-2);
 
-    set_robot_dist_pos(-56, 0, 270);
+    //set_robot_dist_pos(-65, 0, 270);
     chassis.set_coordinates(-56, 0, 270);
+
     go_to_pos_iso(-54, -10, 340); //go to red goal
 
 
@@ -28,7 +31,7 @@ void skills_robot1() {
     claw_arm_to_ground_pickup();
 
     //go to left loader
-    go_to_pos_iso(-58,60,90);
+    go_to_pos_iso(-52,45,90); //originally was (-58,60,90)
     chassis.drive_distance(-6);
     claw_in();
     chassis.drive_distance(4);
@@ -38,6 +41,7 @@ void skills_robot1() {
     //score + set up
     go_to_pos_iso(-28, 48, 90); //go to next goal
     claw_arm_to_score();
+    Controller.rumble("...");
     cascade_to_height(5);
     chassis.turn_to_angle(270); //claw facing goal
     chassis.drive_distance(-3); //drive into goal
