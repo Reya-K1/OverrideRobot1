@@ -30,6 +30,6 @@ extern distance LeftDistance;
 extern distance RightDistance;
 extern rotation CascadeRotation;
 extern rotation ArmRotation;
-
+extern aivision AIVision;
 
 void vexcodeInit(void);
