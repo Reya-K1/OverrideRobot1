@@ -50,9 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  //claw_arm_to_score();
-  //wait(5, seconds);
-  skills_robot1();
+  blue_goal_iso();
 }
 
 void auto_Interaction(void) {
