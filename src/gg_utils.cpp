@@ -1094,6 +1094,8 @@ int goalAgeMs(int goalIndex) {
   return age;
 }
 
+
+
 ViewPose goal_view_pose(int goalIndex) {
   // Distances to try, best first: close enough for good depth readings, far enough to fit the stack in view
   const double VIEW_DISTANCES[] = {36, 30, 48, 24, 60};
@@ -1158,6 +1160,46 @@ bool go_see_goal(int goalIndex) {
   return false;
 }
 
+ std::array<bool, 2> checkToggles(OverrideColor allianceColor) {
+  bool spin1 = false;
+  bool spin2 = false;
+  if (allianceColor == OverrideColor::Blue) {
+    // 1. Check Front Toggle (0, 72) - stop 18 in away at y = 54
+    go_to_pos(0, 54, 0, 60, 0, 0);
+    wait(250, msec);
+    spin1 = (getToggleColor() != allianceColor);
+
+    // 2. Check Right Toggle (72, 0) - stop 18 in away at x = 54
+    go_to_pos(54, 0, 90, 60, 0, 0);
+    wait(250, msec);
+    spin2 = (getToggleColor() != allianceColor);
+  } else {
+    // 1. Check Back Toggle (0, -72) - stop 18 in away at y = -54
+    go_to_pos(0, -54, 180, 60, 0, 0);
+    wait(250, msec);
+    spin1 = (getToggleColor() != allianceColor);
+
+    // 2. Check Left Toggle (-72, 0) - stop 18 in away at x = -54
+    go_to_pos(-54, 0, 270, 60, 0, 0);
+    wait(250, msec);
+    spin2 = (getToggleColor() != allianceColor);
+  }
+  return {spin1, spin2};
+}
+
+void check_toggles_test(OverrideColor testColor) {
+  std::array<bool, 2> spins = checkToggles(testColor);
+  bool spin1 = spins[0];
+  bool spin2 = spins[1];
+  Brain.Screen.clearScreen();
+  if (testColor == OverrideColor::Blue) {
+    Brain.Screen.printAt(5, 20, true, "Spin Front Toggle: %s", spin1 ? "YES" : "NO");
+    Brain.Screen.printAt(5, 45, true, "Spin Right Toggle: %s", spin2 ? "YES" : "NO");
+  } else {
+    Brain.Screen.printAt(5, 20, true, "Spin Back Toggle:  %s", spin1 ? "YES" : "NO");
+    Brain.Screen.printAt(5, 45, true, "Spin Left Toggle:  %s", spin2 ? "YES" : "NO");
+  }
+}
 
 void print_robot_pos() {
   Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
