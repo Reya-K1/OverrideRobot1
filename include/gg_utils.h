@@ -235,6 +235,7 @@ void claw_upside_down();
 void claw_arm_to_score();
 void claw_arm_to_intake_pickup();
 void claw_arm_to_ground_pickup();
+void arm_to_angle(float target_angle);
 
 //Testing scenarios
 void odom_constants();
