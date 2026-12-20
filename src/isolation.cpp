@@ -14,7 +14,7 @@ void blue_goal_iso(){
     chassis.drive_distance(-2);
     chassis.drive_with_voltage(0, 12);
     wait(0.2, seconds);
-    chassis.drive_distance(-2,90); //accurate up to here
+    chassis.drive_distance(-2,90);
     wait(0.2, seconds);
     //spins to blue
     chassis.drive_with_voltage(0, 12);
@@ -24,7 +24,7 @@ void blue_goal_iso(){
     chassis.set_coordinates(60, 0, 75);
     set_robot_dist_pos(6, 6, 6);
     wait(0.1, seconds);
-    go_to_pos_iso(50, 9, 165); //go to blue goal
+    go_to_pos_iso(50, 9, 168); //go to blue goal
 
     //score preload + set up for next pickup
     arm_to_angle(90);
@@ -32,13 +32,14 @@ void blue_goal_iso(){
     arm_to_angle(70); //places pin
     claw_out(); //scored
 
-    chassis.set_coordinates(48, 15, 165);
-    set_robot_dist_pos(56, 6, 6);
+    chassis.set_coordinates(48, 15, 168);
+    set_robot_dist_pos(53, 4, 4);
     chassis.drive_distance(5);
-    claw_arm_to_score();
+    arm_to_angle(85);
+
     //pick up pin near midfield
-    go_to_pos_iso(33,0,90);
-    chassis.drive_distance(-3);
+    go_to_pos_iso(36,0,90);
+    chassis.drive_distance(-6);
     claw_in();
 
     //score

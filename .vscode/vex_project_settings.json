@@ -1,6 +1,6 @@
 {
 	"project": {
-		"name": "blue iso",
+		"name": "isolation",
 		"slot": 2,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",
