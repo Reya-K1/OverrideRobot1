@@ -35,7 +35,7 @@ distance RightDistance = distance(PORT13);
 inertial InertialSensor = inertial(PORT18);
 rotation CascadeRotation = rotation(PORT21, true); 
 rotation ArmRotation = rotation(PORT1, false);
-aivision AIVision = aivision(PORT14, AIVision_Yellow, AIVision_Red, AIVision_Blue);
+// aivision AIVision = aivision(PORT14, AIVision_Yellow, AIVision_Red, AIVision_Blue);
 
 //Colors
 aivision::colordesc AIVision_Yellow(1, 246, 255, 168, 13, 0.6);
