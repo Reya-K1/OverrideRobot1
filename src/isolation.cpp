@@ -34,21 +34,20 @@ void blue_goal_iso(){
 
     chassis.set_coordinates(48, 15, 168);
     set_robot_dist_pos(53, 4, 4);
-    chassis.drive_distance(5);
-    //arm_to_angle(85);
+    wait(0.1, seconds);
+    chassis.drive_distance(5,168,12,12);
+    arm_to_angle(85);
 
     //pick up pin near midfield
     go_to_pos_iso(36,0,90);
-    chassis.drive_distance(-6);
+    chassis.drive_distance(-6,90);
     claw_in();
 
     //score
-    go_to_pos_iso(37, 15, 215); //go to blue goal
+    go_to_pos_iso(37, 13, 215); //go to blue goal
     //cascade_to_height(3);
-    arm_to_angle(90);
-    chassis.drive_distance(-7); //drive into goal
+    chassis.drive_distance(-6); //drive into goal
     claw_out(); //scored
-    //chassis.drive_distance(13); //midfield
 }
 
 
