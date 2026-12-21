@@ -46,6 +46,7 @@ void blue_goal_iso(){
     //score
     go_to_pos_iso(37, 13, 215); //go to blue goal
     //cascade_to_height(3);
+    arm_to_angle(90);
     chassis.drive_distance(-6); //drive into goal
     claw_out(); //scored
 }
