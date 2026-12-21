@@ -39,7 +39,7 @@ void blue_goal_iso(){
     arm_to_angle(85);
 
     //pick up pin near midfield
-    go_to_pos_iso(36,0,90);
+    go_to_pos_iso(36,-1,90);
     chassis.drive_distance(-6,90);
     claw_in();
 
