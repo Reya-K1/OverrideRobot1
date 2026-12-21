@@ -33,14 +33,6 @@ void skills_robot1() {
     //claw_arm_to_ground_pickup();
     wait(0.5, seconds);
 
-
-    //score preload + set up for next pickup
-   //arm_to_angle(90);
-    //chassis.drive_distance(-5); //drive into goal
-    //arm_to_angle(70); //places pin
-    //claw_out(); //scored
-
-
     //go to left loader
     go_to_pos_iso(-52,45,90); //originally was (-58,60,90)
     chassis.drive_distance(-5);
