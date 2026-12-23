@@ -33,7 +33,7 @@ distance BackDistance = distance(PORT3);
 distance LeftDistance = distance(PORT15);
 distance RightDistance = distance(PORT13);
 inertial InertialSensor = inertial(PORT18);
-rotation CascadeRotation = rotation(PORT21, true); 
+rotation CascadeRotation = rotation(PORT12, true); 
 rotation ArmRotation = rotation(PORT1, false);
 // aivision AIVision = aivision(PORT14, AIVision_Yellow, AIVision_Red, AIVision_Blue);
 
@@ -43,6 +43,7 @@ aivision::colordesc AIVision_Red(2, 185, 24, 60, 13, 0.6);
 aivision::colordesc AIVision_Blue(3, 44, 125, 161, 13, 0.6);
 
 void vexcodeInit( void ) {
+  CascadeRotation.resetPosition(); //cascade must be all the way down when the program starts
   LeftCascade.setVelocity(90, percent);
   RightCascade.setVelocity(90, percent);
   Intake.setVelocity(100, percent);

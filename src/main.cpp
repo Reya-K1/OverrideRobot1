@@ -50,7 +50,9 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  skills_robot1();
+  cascade_to_height(4);
+  wait(1,sec);
+  cascade_down();
 }
 
 void auto_Interaction(void) {

@@ -420,29 +420,31 @@ void cascade_down(){
 }
 
 void cascade_to_height(float height){
-  const float SPOOL_CIRCUM = 0.35 * M_PI;
+  const float SPOOL_CIRCUM = 0.28 * M_PI;
   float spool_degrees = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages 
   float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-  float target_pos = current_pos + spool_degrees;
-  
-  Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
-  Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-  Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
-  while (std::abs(current_pos - target_pos) > 10)
+  float target_pos = spool_degrees; //absolute height
+  bool going_up = target_pos > current_pos;
+  int elapsed_ms = 0;
+
+  while ((going_up ? target_pos - current_pos : current_pos - target_pos) > 10 && elapsed_ms < 3000)
   {
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
-    Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-    Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
+    if (going_up) {
+      cascade_up();
+    } else {
+      LeftCascade.spin(reverse);
+      RightCascade.spin(reverse);
+    }
+    wait(10, msec);
+    elapsed_ms += 10;
     current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-    cascade_up();
-    wait(0.01, sec);
+    Brain.Screen.printAt(5,40, "current_pos: %f   ", current_pos);
+    Brain.Screen.printAt(5,60, "target_pos: %f   ", target_pos);
   }
-  cascade_up();
-  wait(0.2, seconds);
-  cascade_stop();
-  Brain.Screen.printAt(5,20, "Done!");
-  
+  LeftCascade.stop(hold);
+  RightCascade.stop(hold);
+  Brain.Screen.printAt(5,20, elapsed_ms < 3000 ? "Done!    " : "TIMEOUT! ");
+
 }
 
 
