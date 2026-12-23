@@ -896,6 +896,12 @@ void go_to_pos_iso(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
+void go_to_pos_iso(float x, float y, float heading, float drive_max_voltage, float heading_max_voltage){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()), drive_max_voltage, heading_max_voltage);
+  chassis.turn_to_angle(heading);
+}
+
 //Drivetrain Functions
 /**
  * @brief Drives to (x, y) then turns to `heading`, routing around goals and
