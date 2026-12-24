@@ -426,9 +426,16 @@ void cascade_to_height(float height){
   float target_pos = spool_degrees; //absolute height
   bool going_up = target_pos > current_pos;
   int elapsed_ms = 0;
+  float start_pos = current_pos;
+  bool wrong_way = false;
 
   while ((going_up ? target_pos - current_pos : current_pos - target_pos) > 10 && elapsed_ms < 3000)
   {
+    //If the sensor counts away from the target, its direction is wrong, so stop instead of running away
+    if ((going_up ? start_pos - current_pos : current_pos - start_pos) > 90) {
+      wrong_way = true;
+      break;
+    }
     if (going_up) {
       cascade_up();
     } else {
@@ -443,7 +450,7 @@ void cascade_to_height(float height){
   }
   LeftCascade.stop(hold);
   RightCascade.stop(hold);
-  Brain.Screen.printAt(5,20, elapsed_ms < 3000 ? "Done!    " : "TIMEOUT! ");
+  Brain.Screen.printAt(5,20, wrong_way ? "WRONG WAY!" : elapsed_ms < 3000 ? "Done!     " : "TIMEOUT!  ");
 
 }
 

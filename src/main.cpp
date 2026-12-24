@@ -50,6 +50,7 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
+  claw_arm_to_score();
   cascade_to_height(4);
   wait(1,sec);
   cascade_down();
