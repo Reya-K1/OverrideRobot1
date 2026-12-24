@@ -6,6 +6,11 @@ void go_to_pos_timeout(float x, float y){
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),2500);
 }
 
+int cascade_up_3(){
+  cascade_to_height(3);
+  return 0;
+}
+
 void blue_goal_iso(){
     // Start at (61, 0), zipties touching wall, claw with preload, facing 90
     
@@ -25,7 +30,7 @@ void blue_goal_iso(){
     chassis.set_coordinates(60, 0, 75);
     set_robot_dist_pos(6, 6, 6);
     wait(0.1, seconds);
-    go_to_pos_iso(50, 9, 168); //go to blue goal
+    go_to_pos_iso(50, 9, 168,12,12); //go to blue goal
 
     //score preload + set up for next pickup
     arm_to_angle(90);
@@ -42,10 +47,10 @@ void blue_goal_iso(){
     go_to_pos_iso(36,-3,90);
     chassis.drive_distance(-4,90);
     claw_in();
-
+    vex::task cascade_task(cascade_up_3); //moves cascade up while driving
     //score
-    go_to_pos_iso(37, 13, 215); //go to blue goal
-    cascade_to_height(3);
+    go_to_pos_iso(37, 13, 215,12,12); //go to blue goal
+    //cascade_to_height(3);
     //arm_to_angle(90);
     chassis.drive_distance(-6); //drive into goal
     claw_out(); //scored
