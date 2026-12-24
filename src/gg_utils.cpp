@@ -1175,7 +1175,7 @@ bool go_see_goal(int goalIndex) {
   return false;
 }
 
- std::array<bool, 2> checkToggles(OverrideColor allianceColor) {
+std::array<bool, 2> checkToggles(OverrideColor allianceColor) {
   bool spin1 = false;
   bool spin2 = false;
   if (allianceColor == OverrideColor::Blue) {
