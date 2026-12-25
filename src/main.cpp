@@ -50,7 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  blue_goal_iso();
+  chassis.set_coordinates(61, 0, 90);
+  spin_toggle_until_color(calculateNearestToggleLocation(), OverrideColor::Red);
 }
 
 void auto_Interaction(void) {
