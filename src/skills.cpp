@@ -6,22 +6,28 @@ extern const float skills_drive_settle_time = 150;
 
 
 void skills_robot1() {
-    // Start at (58, 0), zipties touching wall, claw with preload, facing 270
+    // Start at (61, 0), zipties touching wall, claw with preload, facing 270
     
+    //action: spin toggle
     chassis.set_coordinates(-61, 0, 270);
     //spins toggle to red
     chassis.drive_distance(-2);
     chassis.drive_with_voltage(0, 12);
-    wait(0.3, seconds);
+    wait(0.2, seconds);
     chassis.drive_distance(-2,270);
+    wait(0.2, seconds);
+    //spins to blue
     chassis.drive_with_voltage(0, 12);
-    wait(0.3, seconds);
+    wait(0.2, seconds);
     chassis.drive_distance(-2);
 
-    //set_robot_dist_pos(-65, 0, 270);
-    chassis.set_coordinates(-56, 0, 270);
+    chassis.set_coordinates(-60, 0, 270);
+    set_robot_dist_pos(72, 6, 6);
+    wait(0.1, seconds);
 
-    go_to_pos_iso(-55, -11, 333); //go to red goal (originally (-54, -10, 340))
+    go_to_pos_iso(-57, -11, 336); //go to red goal (originally (-54, -10, 340))
+    //go_to_pos_iso(-52, -9, 348); //go to red goal
+
 
 
     //score preload + set up for next pickup
@@ -34,14 +40,19 @@ void skills_robot1() {
 
      //score preload + set up for next pickup
     arm_to_angle(90);
-    chassis.drive_distance(-6.7); //drive into goal
-    arm_to_angle(70); //places pin
+    chassis.drive_distance(-6); //drive into goal (originally -6)
+    arm_to_angle(80); //places pin (orginally 70)
     claw_out(); //scored
-    chassis.drive_distance(-4); 
-    wait(0.5, seconds);
+    
+    chassis.set_coordinates(-55,-13,337);
+    set_robot_dist_pos(53,4,4);
+    chassis.drive_distance(4); 
+    
+    
+    //wait(0.5, seconds);
 
     //go to left loader
-    go_to_pos_iso(-52,45,90); //originally was (-58,60,90)
+    go_to_pos_iso(-44,63,90); //originally was (-58,60,90)
     chassis.drive_distance(-5);
     claw_in();
     chassis.drive_distance(4);
