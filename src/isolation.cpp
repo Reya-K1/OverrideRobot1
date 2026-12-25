@@ -6,8 +6,8 @@ void go_to_pos_timeout(float x, float y){
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()),chassis.get_absolute_heading(),2500);
 }
 
-int cascade_up_6(){
-  cascade_to_height(6);
+int cascade_up_5(){
+  cascade_to_height(5);
   return 0;
 }
 
@@ -44,12 +44,12 @@ void blue_goal_iso(){
     arm_to_angle(80);
 
     //pick up pin near midfield
-    go_to_pos_iso(37,-3,90);
+    go_to_pos_iso(37,-2,90);
     chassis.drive_distance(-4.5);
     claw_in();
-    vex::task cascade_task(cascade_up_6); //moves cascade up while driving
+    vex::task cascade_task(cascade_up_5); //moves cascade up while driving
     //score
-    go_to_pos_iso(39, 17, 220); //go to blue goal
+    go_to_pos_iso(36, 15, 220); //go to blue goal
     chassis.drive_distance(-6); //drive into goal
     claw_out(); //scored
 }
