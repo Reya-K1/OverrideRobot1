@@ -420,29 +420,38 @@ void cascade_down(){
 }
 
 void cascade_to_height(float height){
-  const float SPOOL_CIRCUM = 0.35 * M_PI;
+  const float SPOOL_CIRCUM = 0.28 * M_PI;
   float spool_degrees = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages 
   float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-  float target_pos = current_pos + spool_degrees;
-  
-  Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
-  Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-  Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
-  while (std::abs(current_pos - target_pos) > 10)
+  float target_pos = spool_degrees; //absolute height
+  bool going_up = target_pos > current_pos;
+  int elapsed_ms = 0;
+  float start_pos = current_pos;
+  bool wrong_way = false;
+
+  while ((going_up ? target_pos - current_pos : current_pos - target_pos) > 10 && elapsed_ms < 3000)
   {
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "spool_deg: %f", spool_degrees);
-    Brain.Screen.printAt(5,40, "current_pos: %f", current_pos);
-    Brain.Screen.printAt(5,60, "target_pos: %f", target_pos);
+    //If the sensor counts away from the target, its direction is wrong, so stop instead of running away
+    if ((going_up ? start_pos - current_pos : current_pos - start_pos) > 90) {
+      wrong_way = true;
+      break;
+    }
+    if (going_up) {
+      cascade_up();
+    } else {
+      LeftCascade.spin(reverse);
+      RightCascade.spin(reverse);
+    }
+    wait(10, msec);
+    elapsed_ms += 10;
     current_pos = -1*CascadeRotation.position(rotationUnits::deg);
-    cascade_up();
-    wait(0.01, sec);
+    Brain.Screen.printAt(5,40, "current_pos: %f   ", current_pos);
+    Brain.Screen.printAt(5,60, "target_pos: %f   ", target_pos);
   }
-  cascade_up();
-  wait(0.2, seconds);
-  cascade_stop();
-  Brain.Screen.printAt(5,20, "Done!");
-  
+  LeftCascade.stop(hold);
+  RightCascade.stop(hold);
+  Brain.Screen.printAt(5,20, wrong_way ? "WRONG WAY!" : elapsed_ms < 3000 ? "Done!     " : "TIMEOUT!  ");
+
 }
 
 
@@ -896,6 +905,12 @@ void go_to_pos_iso(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
+void go_to_pos_iso(float x, float y, float heading, float voltage){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()), heading, voltage, 10);
+  chassis.turn_to_angle(heading);
+}
+
 //Drivetrain Functions
 /**
  * @brief Drives to (x, y) then turns to `heading`, routing around goals and
@@ -1160,46 +1175,74 @@ bool go_see_goal(int goalIndex) {
   return false;
 }
 
- std::array<bool, 2> checkToggles(OverrideColor allianceColor) {
-  bool spin1 = false;
-  bool spin2 = false;
-  if (allianceColor == OverrideColor::Blue) {
-    // 1. Check Front Toggle (0, 72) - stop 18 in away at y = 54
-    go_to_pos(0, 54, 0, 60, 0, 0);
-    wait(250, msec);
-    spin1 = (getToggleColor() != allianceColor);
-
-    // 2. Check Right Toggle (72, 0) - stop 18 in away at x = 54
-    go_to_pos(54, 0, 90, 60, 0, 0);
-    wait(250, msec);
-    spin2 = (getToggleColor() != allianceColor);
-  } else {
-    // 1. Check Back Toggle (0, -72) - stop 18 in away at y = -54
-    go_to_pos(0, -54, 180, 60, 0, 0);
-    wait(250, msec);
-    spin1 = (getToggleColor() != allianceColor);
-
-    // 2. Check Left Toggle (-72, 0) - stop 18 in away at x = -54
-    go_to_pos(-54, 0, 270, 60, 0, 0);
-    wait(250, msec);
-    spin2 = (getToggleColor() != allianceColor);
+static int toggleSnapshot(const aivision::colordesc& desc, Point expected) {
+  AIVision.takeSnapshot(desc);
+  int best = 0;
+  for (int i = 0; i < AIVision.objectCount; i++) {
+    int width  = AIVision.objects[i].width;
+    int height = AIVision.objects[i].height;
+    bool xMatches = std::fabs(AIVision.objects[i].centerX - expected.x) <= width / 2.0 + 40; //40 is bc we want some leeway for detection
+    bool yMatches = std::fabs(AIVision.objects[i].centerY - expected.y) <= height / 2.0 + 40;
+    if (xMatches && yMatches && width * height > best) {
+      best = width * height;
+    }
   }
-  return {spin1, spin2};
+  return best;
 }
 
-void check_toggles_test(OverrideColor testColor) {
-  std::array<bool, 2> spins = checkToggles(testColor);
-  bool spin1 = spins[0];
-  bool spin2 = spins[1];
-  Brain.Screen.clearScreen();
-  if (testColor == OverrideColor::Blue) {
-    Brain.Screen.printAt(5, 20, true, "Spin Front Toggle: %s", spin1 ? "YES" : "NO");
-    Brain.Screen.printAt(5, 45, true, "Spin Right Toggle: %s", spin2 ? "YES" : "NO");
-  } else {
-    Brain.Screen.printAt(5, 20, true, "Spin Back Toggle:  %s", spin1 ? "YES" : "NO");
-    Brain.Screen.printAt(5, 45, true, "Spin Left Toggle:  %s", spin2 ? "YES" : "NO");
+static bool toggleIsColor(Point toggle, OverrideColor color) {
+  // Where the camera is on the field. Heading: 0 = +y, clockwise
+  double heading = chassis.get_absolute_heading();
+  double h = heading * M_PI / 180.0;
+  double camX = chassis.get_X_position() + 5 * cos(h) + 0.5 * sin(h);
+  double camY = chassis.get_Y_position() - 5 * sin(h) + 0.5 * cos(h);
+
+  // Angle of the toggle relative to where the camera points, from -180 to 180
+  double dx = toggle.x - camX;
+  double dy = toggle.y - camY;
+  double distance = std::hypot(dx, dy);
+  double bearing = atan2(dx, dy) * 180.0 / M_PI;
+  double relative = std::remainder(bearing - (heading), 360.0);
+  if (distance > 40 || std::fabs(relative) > 32) { //40 inches and 32 degrees threshold
+    return false;
+  }
+
+  // Image is 320 x 240 with a focal length of about 212 px. Screen y increases downward
+  double forward = distance * cos(relative * M_PI / 180.0);
+  double elevation = atan2(-1.5, forward);
+  double expectedX = 160.0 + 212.0 * tan(relative * M_PI / 180.0);
+  double expectedY = 120.0 - 212.0 * tan(elevation);
+
+  int matches = 0;
+  for (int check = 0; check < 5; check++) {
+    int red    = toggleSnapshot(AIVision_Red, toggle);
+    int blue   = toggleSnapshot(AIVision_Blue, toggle);
+    int yellow = toggleSnapshot(AIVision_Yellow, toggle);
+
+    int wanted = color == OverrideColor::Red  ? red
+               : color == OverrideColor::Blue ? blue
+                                              : yellow;
+
+    if (wanted >= 300 && wanted >= red && wanted >= blue && wanted >= yellow) { //300 is the minimum area threshold
+      matches++;
+    }
+    wait(50, msec);  // give the sensor time to get a new frame
+  }
+  return matches >= 3; //if 3 out of 5 checks pass, consider it a match
+}
+
+//assumes the robot is right in front of the toggle, facing it directly
+void spin_toggle_until_color(Point toggle, OverrideColor color){
+  float straight_angle = chassis.get_absolute_heading();
+  chassis.drive_distance(-2);
+  while(!toggleIsColor(toggle, color)){
+    chassis.drive_with_voltage(0, 12);
+    wait(0.2, seconds);
+    chassis.drive_distance(-2, straight_angle);
+    wait(0.2, seconds);
   }
 }
+
 
 void print_robot_pos() {
   Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
