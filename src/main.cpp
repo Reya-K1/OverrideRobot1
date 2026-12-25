@@ -50,8 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  chassis.set_coordinates(61, 0, 90);
-  spin_toggle_until_color(calculateNearestToggleLocation(), OverrideColor::Red);
+  chassis.set_coordinates(-24,24,0);
+  get_from_loader(top_left_loader_point);
 }
 
 void auto_Interaction(void) {
@@ -69,8 +69,8 @@ void autonomous(void) {
 void usercontrol(void) {
   Controller.ButtonL1.pressed(cascade_up);
   Controller.ButtonL1.released(cascade_down);
-  Controller.ButtonL2.pressed(cascade_to_ground_pickup);
-  Controller.ButtonL2.released(cascade_to_intake_pickup);
+  //Controller.ButtonL2.pressed(cascade_to_ground_pickup);
+  //Controller.ButtonL2.released(cascade_to_intake_pickup);
   Controller.ButtonR1.pressed(claw_rightside_up);
   Controller.ButtonR2.pressed(claw_upside_down);
   Controller.ButtonLeft.pressed(claw_in);
