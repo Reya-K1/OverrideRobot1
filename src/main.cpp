@@ -54,7 +54,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  
+  red_loader_interaction();
 }
 
 void autonomous(void) {
