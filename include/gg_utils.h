@@ -252,3 +252,6 @@ void go_to_pos_iso(float x, float y, float heading, float drive_max_voltage, flo
 
 
 void print_robot_pos();
+
+//Toggles
+void spin_toggle_until_color(Point toggle, OverrideColor color);

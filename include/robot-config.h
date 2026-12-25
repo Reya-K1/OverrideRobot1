@@ -31,6 +31,9 @@ extern distance RightDistance;
 extern rotation CascadeRotation;
 extern rotation ArmRotation;
 extern aivision AIVision;
+extern aivision::colordesc AIVision_Yellow;
+extern aivision::colordesc AIVision_Red;
+extern aivision::colordesc AIVision_Blue;
 
 
 void vexcodeInit(void);
