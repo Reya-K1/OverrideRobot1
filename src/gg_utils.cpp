@@ -1294,6 +1294,11 @@ void get_from_loader(Point loader){
     claw_in();
     wait(0.2, seconds);
     chassis.drive_distance(6);
+    vex::task cascade_up(cascade_to_intake_pickup);
+    wait(0.5, seconds);
+    set_robot_dist_pos(150,5,3);
+    wait(0.5, seconds);
+    cascade_up.stop();
   }
 }
 
