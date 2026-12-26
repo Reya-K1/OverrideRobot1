@@ -1325,8 +1325,6 @@ void score_on_goal(Point goal, float height){
   wait(0.2, seconds);
 }
 
-
-//for iso
 void go_to_pos_backwards(float x, float y, float heading){
   go_to_pos_backwards(x, y);
   chassis.turn_to_angle(heading);
