@@ -13,9 +13,9 @@ const float BACK_SENSOR_OFFSET  = 7.5;
 
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
-const double ROBOT_RADIUS   = 10;  //Both our drivetrains are the same size
-const double CLEARANCE      = 1;   // extra safety margin
-const double GOAL_RADIUS    = 3;  
+const double ROBOT_RADIUS   = 9;  //Both our drivetrains are the same size
+const double CLEARANCE      = 0;   // extra safety margin
+const double GOAL_RADIUS    = 2.5;  
 const double OPPONENT_RADIUS = 10;   // assuming 18 inch drivetrains
 
 // Off-field sentinel meaning "nothing found / unknown"
@@ -396,13 +396,15 @@ void claw_arm_setup_start_of_game(){
   ArmRotation.resetPosition();
 }
 
-void cascade_to_ground_pickup(){
+int cascade_to_ground_pickup(){
   cascade_to_height(0);
+  return 0;
   
 }
 
-void cascade_to_intake_pickup(){
+int cascade_to_intake_pickup(){
   cascade_to_height(1.5);
+  return 0;
 }
 
 void cascade_up(){
@@ -474,16 +476,19 @@ void arm_to_angle(float target_angle) {
   ClawArm.stop(hold); // Stop the motor once reached
 }
 
-void claw_arm_to_score(){
+int claw_arm_to_score(){
   arm_to_angle(85);
+  return 0;
 }
 
-void claw_arm_to_intake_pickup(){
+int claw_arm_to_intake_pickup(){
   arm_to_angle(0);
+  return 0;
 }
 
-void claw_arm_to_ground_pickup(){
-  arm_to_angle(80);
+int claw_arm_to_ground_pickup(){
+  arm_to_angle(78);
+  return 0;
 }
 
 
@@ -1175,7 +1180,7 @@ bool go_see_goal(int goalIndex) {
   return false;
 }
 
-static int toggleSnapshot(const aivision::colordesc& desc, Point expected) {
+int toggleSnapshot(const aivision::colordesc& desc, Point expected) {
   AIVision.takeSnapshot(desc);
   int best = 0;
   for (int i = 0; i < AIVision.objectCount; i++) {
@@ -1187,10 +1192,11 @@ static int toggleSnapshot(const aivision::colordesc& desc, Point expected) {
       best = width * height;
     }
   }
+  Brain.Screen.printAt(5,20, "Toggle snapshot best: %d", best);
   return best;
 }
 
-static bool toggleIsColor(Point toggle, OverrideColor color) {
+bool toggleIsColor(Point toggle, OverrideColor color) {
   // Where the camera is on the field. Heading: 0 = +y, clockwise
   double heading = chassis.get_absolute_heading();
   double h = heading * M_PI / 180.0;
@@ -1215,9 +1221,9 @@ static bool toggleIsColor(Point toggle, OverrideColor color) {
 
   int matches = 0;
   for (int check = 0; check < 5; check++) {
-    int red    = toggleSnapshot(AIVision_Red, toggle);
-    int blue   = toggleSnapshot(AIVision_Blue, toggle);
-    int yellow = toggleSnapshot(AIVision_Yellow, toggle);
+    int red    = toggleSnapshot(AIVision_Red, Point(expectedX, expectedY));
+    int blue   = toggleSnapshot(AIVision_Blue, Point(expectedX, expectedY));
+    int yellow = toggleSnapshot(AIVision_Yellow, Point(expectedX, expectedY));
 
     int wanted = color == OverrideColor::Red  ? red
                : color == OverrideColor::Blue ? blue
@@ -1228,6 +1234,7 @@ static bool toggleIsColor(Point toggle, OverrideColor color) {
     }
     wait(50, msec);  // give the sensor time to get a new frame
   }
+  Brain.Screen.printAt(5,20, "Toggle matches: %d", matches);
   return matches >= 3; //if 3 out of 5 checks pass, consider it a match
 }
 
@@ -1252,4 +1259,63 @@ void print_robot_pos() {
   Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
   Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
   wait(0.1,sec);
+}
+
+void match_load_loop(Point goal, Point loader, float height){
+
+}
+
+void get_from_loader(Point loader){
+  float x = loader.x;
+  float y = loader.y;
+  Controller.rumble(".");
+  if(x>0){
+    vex::task cascade_task(cascade_to_ground_pickup);
+    claw_arm_to_ground_pickup();
+    claw_rightside_up();
+    claw_out();
+    go_to_pos_iso(x-11.5, y, 270);
+    chassis.drive_distance(-4);
+    cascade_task.stop();
+    wait(0.2, seconds);
+    claw_in();
+    wait(0.2, seconds);
+    chassis.drive_distance(6);
+  }
+  else{
+    vex::task cascade_task(cascade_to_ground_pickup);
+    claw_arm_to_ground_pickup();
+    claw_rightside_up();
+    claw_out();
+    go_to_pos_iso(x+11.5, y, 90);
+    chassis.drive_distance(-4);
+    cascade_task.stop();
+    wait(0.2, seconds);
+    claw_in();
+    wait(0.2, seconds);
+    chassis.drive_distance(6);
+    vex::task cascade_up(cascade_to_intake_pickup);
+    wait(0.5, seconds);
+    set_robot_dist_pos(150,5,3);
+    wait(0.5, seconds);
+    cascade_up.stop();
+  }
+}
+
+void score_on_goal(Point goal, float height){
+  float x = goal.x;
+  float y = goal.y;
+  claw_in();
+  cascade_to_height(height);
+
+  float dx = x - chassis.get_X_position();
+  float dy = y - chassis.get_Y_position();
+  float angle_to_goal = atan2(dx, dy) * 180.0 / M_PI; //0 = +y, clockwise
+  float distance_to_goal = hypot(dx, dy);
+
+  chassis.turn_to_angle(angle_to_goal + 180); //claw is on the back, so point the back at the goal
+  chassis.drive_distance(-(distance_to_goal - 4)); //stop 4 in short, at the goal's radius
+  wait(0.2, seconds);
+  claw_out();
+  wait(0.2, seconds);
 }

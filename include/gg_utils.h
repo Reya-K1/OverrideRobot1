@@ -181,8 +181,8 @@ void cascade_down();
 void cascade_to_height(float height);
 void cascade_setup_start_of_game();
 
-void cascade_to_intake_pickup();
-void cascade_to_ground_pickup();
+int cascade_to_intake_pickup();
+int cascade_to_ground_pickup();
 
 // ---------------------------------------------------------------------------
 // Intake
@@ -232,9 +232,9 @@ void claw_out();
 
 void claw_rightside_up();
 void claw_upside_down();
-void claw_arm_to_score();
-void claw_arm_to_intake_pickup();
-void claw_arm_to_ground_pickup();
+int claw_arm_to_score();
+int claw_arm_to_intake_pickup();
+int claw_arm_to_ground_pickup();
 void arm_to_angle(float target_angle);
 
 //Testing scenarios
@@ -254,3 +254,8 @@ void print_robot_pos();
 
 //Toggles
 void spin_toggle_until_color(Point toggle, OverrideColor color);
+bool toggleIsColor(Point toggle, OverrideColor color);
+int toggleSnapshot(const aivision::colordesc& desc, Point expected);
+
+//Interaction
+void get_from_loader(Point toggle);

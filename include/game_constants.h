@@ -57,16 +57,16 @@ inline const GameObjectZone toggle_zones[] = {
 
 // -------------------------------------------------------------- Loaders
 // TODO: bottom/left loaders are mirrored from the top-right loader.
-inline const Point top_right_loader_point(69, 60);
+inline const Point top_right_loader_point(69, 57.3);
 inline const GameObjectZone top_right_loader_zone(top_right_loader_point, 6, 6);
 
-inline const Point bottom_right_loader_point(69, -60);
+inline const Point bottom_right_loader_point(69, -57.3);
 inline const GameObjectZone bottom_right_loader_zone(bottom_right_loader_point, 6, 6);
 
-inline const Point top_left_loader_point(-69, 60);
+inline const Point top_left_loader_point(-69, 57.3);
 inline const GameObjectZone top_left_loader_zone(top_left_loader_point, 6, 6);
 
-inline const Point bottom_left_loader_point(-69, -60);
+inline const Point bottom_left_loader_point(-69, -57.3);
 inline const GameObjectZone bottom_left_loader_zone(bottom_left_loader_point, 6, 6);
 
 inline const Point loader_points[] = {
