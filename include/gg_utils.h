@@ -235,6 +235,7 @@ int claw_arm_to_score();
 int claw_arm_to_intake_pickup();
 int claw_arm_to_ground_pickup();
 void arm_to_angle(float target_angle);
+void arm_to_angle(float target_angle, float percent_velocity);
 
 //Testing scenarios
 void odom_constants();

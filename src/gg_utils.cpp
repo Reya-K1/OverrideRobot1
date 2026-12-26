@@ -466,14 +466,32 @@ void arm_to_angle(float target_angle) {
     current_pos = ArmRotation.position(rotationUnits::deg);
     
     if (current_pos < target_angle) {
-      ClawArm.spin(forward);   // Replace with your motor move command if named differently
+      ClawArm.spin(forward);   
     } else {
-      ClawArm.spin(reverse); // Replace with your motor reverse command if named differently
+      ClawArm.spin(reverse); 
     }
     i++;
     wait(0.01, sec);
   }
-  ClawArm.stop(hold); // Stop the motor once reached
+  ClawArm.stop(hold); 
+}
+
+void arm_to_angle(float target_angle, float percent_velocity) {
+  float current_pos = ArmRotation.position(rotationUnits::deg);
+  int i = 0;
+  
+  // Loop until the arm is within 4 degrees of the target (with a 500-iteration timeout safety)
+  while (std::abs(current_pos - target_angle) > 4.0 && i < 500) {
+    current_pos = ArmRotation.position(rotationUnits::deg);
+    if (current_pos < target_angle) {
+      ClawArm.spin(forward,percent_velocity,percent);  
+    } else {
+      ClawArm.spin(reverse,percent_velocity, percent); 
+    }
+    i++;
+    wait(0.01, sec);
+  }
+  ClawArm.stop(hold); 
 }
 
 int claw_arm_to_score(){
