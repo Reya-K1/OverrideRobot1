@@ -51,7 +51,7 @@ int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
   chassis.set_coordinates(-24,24,0);
-  get_from_loader(top_left_loader_point);
+  
 }
 
 void auto_Interaction(void) {

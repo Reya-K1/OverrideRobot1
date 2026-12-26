@@ -1261,8 +1261,13 @@ void print_robot_pos() {
   wait(0.1,sec);
 }
 
-void match_load_loop(Point goal, Point loader, float height){
-
+void match_load_loop(Point goal, Point loader, float height, float time){
+  while(time > 0) {
+    get_from_loader(loader);
+    score_on_goal(goal, height);
+    time -= 10;
+    height += 6.75;
+  }
 }
 
 void get_from_loader(Point loader){

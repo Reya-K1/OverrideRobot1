@@ -13,7 +13,6 @@
 #include "ai_jetson.h"
 #include <cmath>
 
-
 // ---------------------------------------------------------------------------
 // Accessors
 // ---------------------------------------------------------------------------
@@ -260,3 +259,5 @@ int toggleSnapshot(const aivision::colordesc& desc, Point expected);
 
 //Interaction
 void get_from_loader(Point toggle);
+void match_load_loop(Point goal, Point loader, float height, float time);
+void score_on_goal(Point goal, float height);
