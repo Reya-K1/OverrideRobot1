@@ -33,6 +33,8 @@ void blue_goal_iso(){
     chassis.drive_with_voltage(0, 12);
     wait(0.2, seconds);
     chassis.drive_distance(-2);
+    print_robot_pos();
+    wait(5,seconds);
     chassis.set_coordinates(61, 0, 80); //checked
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
@@ -44,6 +46,8 @@ void blue_goal_iso(){
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
+    print_robot_pos();
+    wait(5,seconds);
     chassis.set_coordinates(50, 14, 163); //y-val diff from actual
     set_robot_dist_pos(53, 4, 4);    
     wait(0.1, seconds);
@@ -58,7 +62,7 @@ void blue_goal_iso(){
     //score
     go_to_pos_backwards(43, 16, 212); //go to blue goal
     cascade_task.stop();
-    chassis.drive_distance(-2);
+    chassis.drive_distance(-1.5);
     claw_out(); //scored
 }
 
