@@ -54,7 +54,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  red_loader_interaction();
+  blue_goal_iso();
 }
 
 void autonomous(void) {
