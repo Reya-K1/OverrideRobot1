@@ -1337,6 +1337,6 @@ void go_to_pos_backwards(float x, float y){
   float dy = y - chassis.get_Y_position();
   float angle_to_goal = atan2(dx, dy) * 180.0 / M_PI; //0 = +y, clockwise
   float distance_to_goal = hypot(dx, dy);
-  chassis.turn_to_angle(angle_to_goal + 180); 
+  chassis.turn_to_angle(angle_to_goal+180); 
   chassis.drive_distance(-distance_to_goal); 
 }

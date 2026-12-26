@@ -249,6 +249,9 @@ void go_to_pos_iso(float x, float y, float heading);
 
 void go_to_pos_iso(float x, float y, float heading, float voltage);
 
+void go_to_pos_backwards(float x, float y);
+void go_to_pos_backwards(float x, float y, float heading);
+
 void print_robot_pos();
 
 //Toggles
