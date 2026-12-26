@@ -54,6 +54,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
+  chassis.set_coordinates(60, 0, 90);
   blue_goal_iso();
 }
 
