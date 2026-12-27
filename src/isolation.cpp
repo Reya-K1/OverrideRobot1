@@ -7,8 +7,8 @@ void go_to_pos_timeout(float x, float y){
 }
 
 int cascade_up_6(){
-  wait(0.5, seconds);
-  cascade_to_height(6.5);
+  //wait(0.6, seconds);
+  cascade_to_height(6);
   arm_to_angle(90,70);
   return 0;
 }
@@ -37,27 +37,27 @@ void blue_goal_iso(){
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_arm_90); //moves claw arm up while driving
-    go_to_pos_backwards(50, 16, 163); //go to blue goal with claw facing
-    chassis.drive_distance(-1);
+    go_to_pos_backwards(55, 14, 145); //go to blue goal with claw facing
+    chassis.drive_distance(-4);
 
     //score preload + set up for next pickup
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
     
-    chassis.set_coordinates(50, 14, 163); //y-val diff from actual
+    chassis.set_coordinates(53, 14, 145); //val diff from actual
     set_robot_dist_pos(53, 4, 4);    
     wait(0.1, seconds);
-    chassis.drive_distance(4,163,12,12); //to keep pin scored
+    chassis.drive_distance(4,145,12,12); //to keep pin scored
 
     //pick up pin near midfield
     arm_to_angle(76,70); //pick up anglle
     go_to_pos_backwards(36,-2,90);
-    chassis.drive_distance(-4.5);
+    chassis.drive_distance(-5);
     claw_in(); //pin picked
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
     //score
-    go_to_pos_backwards(43, 16, 212); //go to blue goal
+    go_to_pos_backwards(45, 14, 208); //go to blue goal
     cascade_task.stop();
     chassis.drive_distance(-1.5);
     claw_out(); //scored
