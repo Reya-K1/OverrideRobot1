@@ -44,8 +44,9 @@ void blue_goal_iso(){
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    
-    chassis.set_coordinates(53, 14, 145); //val diff from actual
+    print_robot_pos();
+    wait(5,seconds);
+    chassis.set_coordinates(55, 14, 145); //val diff from actual
     set_robot_dist_pos(53, 4, 4);    
     wait(0.1, seconds);
     chassis.drive_distance(4,145,12,12); //to keep pin scored

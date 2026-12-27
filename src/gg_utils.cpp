@@ -6,10 +6,9 @@
 #include <algorithm>
 
 //Navigation constants
-const float FRONT_SENSOR_OFFSET = 7.5; 
-const float LEFT_SENSOR_OFFSET  = 7.5;
-const float RIGHT_SENSOR_OFFSET = 6.8;
-const float BACK_SENSOR_OFFSET  = 7.5;
+const float LEFT_SENSOR_OFFSET  = 4.5;
+const float RIGHT_SENSOR_OFFSET = 4.5;
+const float BACK_SENSOR_OFFSET  = 6.5;
 
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
