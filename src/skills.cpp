@@ -4,6 +4,12 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
+int cascade_up_task(){
+  //wait(0.6, seconds);
+  cascade_to_height(6);
+  arm_to_angle(90,70);
+  return 0;
+}
 
 void skills_robot1() {
     // Start at (61, 0), zipties touching wall, claw with preload, facing 270
@@ -56,7 +62,7 @@ void skills_robot1() {
     chassis.drive_distance(4.5);
     claw_in(); //pin gets picked
     chassis.set_coordinates(-48,24.5,0);
-    vex::task cascade_task(cascade_up_6); //moves cascade up while driving to the short black goal
+    vex::task cascade_task(cascade_up_task); //moves cascade up while driving to the short black goal
     //why does the task show an error?^^ (red underlines)
 
     //score on short black goal (coordinates of goal: (-24,48))
