@@ -5,7 +5,7 @@ void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
   chassis.set_drive_constants(10, 1.5, 0, 10, 0);
   chassis.set_heading_constants(6, .4, 0.002, 1, 15);
-  chassis.set_turn_constants(10, .29, 0.025, 2.5, 15); //ki was .025
+  chassis.set_turn_constants(7, .33, 0.01, 3, 10);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).

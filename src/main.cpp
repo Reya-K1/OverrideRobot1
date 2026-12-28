@@ -38,7 +38,7 @@ PORT3,     -PORT4,
 //Input Forward Tracker center distance (a positive distance corresponds to a tracker on the right side of the robot, negative is left.)
 //For a zero tracker tank drive with odom, put the positive distance from the center of the robot to the right side of the drive.
 //This distance is in inches:
-6.25,
+0,
 //Sideways Tracker Port
 1,
 //Sideways Tracker Diameter:
