@@ -398,7 +398,6 @@ void claw_arm_setup_start_of_game(){
 int cascade_to_ground_pickup(){
   cascade_to_height(0);
   return 0;
-  
 }
 
 int cascade_to_intake_pickup(){
@@ -421,7 +420,7 @@ void cascade_down(){
 }
 
 void cascade_to_height(float height){
-  const float SPOOL_CIRCUM = 0.28 * M_PI;
+  const float SPOOL_CIRCUM = 0.43 * M_PI;
   float spool_degrees = (height/(SPOOL_CIRCUM*2)) * 360; //Because 2 stages 
   float current_pos = -1*CascadeRotation.position(rotationUnits::deg);
   float target_pos = spool_degrees; //absolute height
