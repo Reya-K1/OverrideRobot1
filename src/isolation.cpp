@@ -59,7 +59,7 @@ void blue_goal_iso(){
     cascade_to_height(1);
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score
-    go_to_pos_backwards(45, 15, 216); //go to blue goal
+    go_to_pos_backwards(45, 15, 208); //go to blue goal
     cascade_task.stop();
     chassis.drive_distance(-3,216,12,12);
     claw_out(); //scored
