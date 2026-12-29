@@ -35,15 +35,15 @@ void blue_goal_iso(){
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_arm_90); //moves claw arm up while driving
-    go_to_pos_backwards(51, 19, 151); //go to blue goal with claw facing
+    go_to_pos_backwards(55, 14, 145); //go to blue goal with claw facing
+    chassis.drive_distance(-4.5); //drive into goal
 
   //score preload + set up for next pickup
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    print_robot_pos();
-    wait(5,seconds);
-    chassis.set_coordinates(52, 18, 151); //val diff from actual
+
+    chassis.set_coordinates(53.5, 16, 145); //val diff from actual
     set_robot_dist_pos(53, 6, 6);    
     wait(0.1, seconds);
     chassis.drive_distance(4,145,12,12); //to keep pin scored
