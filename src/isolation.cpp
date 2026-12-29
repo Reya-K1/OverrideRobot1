@@ -38,7 +38,7 @@ void blue_goal_iso(){
     wait(0.1, seconds);
     vex::task claw_task(claw_arm_90); //moves claw arm up while driving
     go_to_pos_backwards(55, 14, 145); //go to blue goal with claw facing
-    chassis.drive_distance(-4.5);
+    chassis.drive_distance(-4.5); //drive into goal
 
   //score preload + set up for next pickup
     claw_task.stop();
@@ -58,7 +58,7 @@ void blue_goal_iso(){
     cascade_to_height(2); //get pin off field so its straight
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score
-    go_to_pos_backwards(46, 20, 209); //go to blue goal
+    go_to_pos_backwards(46, 20.5, 209); //go to blue goal
     cascade_task.stop();
     //chassis.drive_distance(-3,216,12,12);
     claw_out(); //scored
