@@ -8,8 +8,8 @@ void go_to_pos_timeout(float x, float y){
 
 int cascade_up_6(){
   //wait(0.5, seconds);
-  cascade_to_height(7);
-  arm_to_angle(90,70);
+  arm_to_angle(92,70);
+  cascade_to_height(9);
   return 0;
 }
 
@@ -44,24 +44,23 @@ void blue_goal_iso(){
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    print_robot_pos();
-    wait(5,seconds);
+    
     chassis.set_coordinates(53.5, 16, 145); //val diff from actual
     set_robot_dist_pos(53, 6, 6);    
     wait(0.1, seconds);
     chassis.drive_distance(4,145,12,12); //to keep pin scored
 
   //pick up pin near midfield
-    arm_to_angle(76,70); //pick up angle
+    arm_to_angle(74,70); //pick up angle
     go_to_pos_backwards(39,-1,90);
     chassis.drive_distance(-5);
     claw_in(); //pin picked
-    cascade_to_height(1);
+    cascade_to_height(2); //get pin off field so its straight
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score
-    go_to_pos_backwards(45, 15, 208); //go to blue goal
+    go_to_pos_backwards(46, 20, 209); //go to blue goal
     cascade_task.stop();
-    chassis.drive_distance(-3,216,12,12);
+    //chassis.drive_distance(-3,216,12,12);
     claw_out(); //scored
 }
 
