@@ -54,7 +54,7 @@ void blue_goal_iso(){
     cascade_to_height(2); //get pin off field so its straight
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score
-    go_to_pos_backwards(45, 20, 209); //go to blue goal
+    go_to_pos_backwards(46, 20, 215); //go to blue goal
     cascade_task.stop();
     claw_out(); //scored
 }
