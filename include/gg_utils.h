@@ -244,12 +244,12 @@ void claw_spin(bool direction, double velocity);
 
 void close_claw();
 
+/* goes to position, does not count obstacles */
 void go_to_pos_iso(float x, float y);
-
 void go_to_pos_iso(float x, float y, float heading);
-
 void go_to_pos_iso(float x, float y, float heading, float voltage);
 
+/* goes to position, does not count obstacles */
 void go_to_pos_backwards(float x, float y);
 void go_to_pos_backwards(float x, float y, float heading);
 

@@ -17,7 +17,7 @@ int claw_arm_task(){
 }
 
 int claw_90_task(){
-  arm_to_angle(95,70);
+  arm_to_angle(98,70);
   return 0;
 }
 
@@ -27,32 +27,32 @@ void skills_robot1() {
     //action: spin toggle
     chassis.set_coordinates(-60.5,0,270);
     spin_toggle_until_color(left_toggle_point,OverrideColor::Red);
-    chassis.set_coordinates(-60, 0, 260);
+    chassis.set_coordinates(-60, 0, 270); //checked
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_90_task); //arm while moving
-    go_to_pos_backwards(-51, -17, 331);    
+    go_to_pos_backwards(-51, -15, 332);    
 
-    //score preload + set up for next pickup
+    //score preload
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-
-    print_robot_pos();
-    wait(5,seconds);
-
-    chassis.set_coordinates(-51,-14,331); //chang ehere
-    set_robot_dist_pos(53,4,4);
+    chassis.set_coordinates(-51,-15,332);
     chassis.drive_distance(4); //back away from goal
 
-    //pick up yellow pin on the field
+    //set pos safely
     claw_arm_to_ground_pickup();
-    go_to_pos_backwards(-45, 15); //go to yellow pin with claw facing (location: (-48,24))
-    wait(0.1, seconds);
-    chassis.drive_distance(-3); //drive into pin - originally (-3, 8 ,8)
+    go_to_pos_backwards(-50,14,180); //in front of pin
+    chassis.set_coordinates(-50,14,180);
+    set_robot_dist_pos(50,4,4);
+    wait(0.1,seconds);
+
+    //pick up pin on field
+    chassis.drive_distance(-4); //drive into pin
     claw_in(); //pin gets picked
     chassis.set_coordinates(-48,18,0);
     set_robot_dist_pos(60,6,6);
+    wait(0.1, seconds);
 
     print_robot_pos();
     wait(5, seconds);
@@ -118,37 +118,4 @@ void skills_robot1() {
     // cascade_to_ground_pickup();
     // claw_arm_to_ground_pickup();
     // claw_out();
-}
-
-void skills_robot2(){
-    chassis.set_coordinates(0, -58, 180);
-
-    //spins toggle to red
-    chassis.drive_distance(-2);
-    chassis.drive_distance(5,180,12,12); 
-    chassis.drive_distance(-4);
-    chassis.drive_distance(3,180,12,12); 
-    chassis.drive_distance(-17); 
-
-    set_robot_dist_pos(0, -53, 180);
-    chassis.set_coordinates(0, -53, 180);
-    go_to_pos_iso(-12, -48, 90);
-    claw_out();
-    claw_arm_to_ground_pickup();
-    chassis.drive_distance(3);
-    claw_in();
-    
-    set_robot_dist_pos(-15, -48 , 270);
-    cascade_to_height(2);
-    chassis.drive_distance(9);
-    go_to_pos(-39, -33, 315);
-    cascade_to_height(8);
-    chassis.drive_distance(3);
-    claw_out();
-
-
-
-
-
-
 }
