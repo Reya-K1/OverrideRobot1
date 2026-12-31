@@ -1335,10 +1335,20 @@ void score_on_goal(Point goal, float height){
   float distance_to_goal = hypot(dx, dy);
 
   chassis.turn_to_angle(angle_to_goal + 180); //claw is on the back, so point the back at the goal
-  chassis.drive_distance(-(distance_to_goal - 4)); //stop 4 in short, at the goal's radius
-  wait(0.2, seconds);
+ //put in height detection here
+
+  //Distance from the robot's center to the goal's center when it stops.
+  chassis.drive_distance(-(distance_to_goal - 7.9));
+  claw_arm_to_score();
+  ClawArm.stop(hold);
+  claw_arm_up();
+  wait(0.3, seconds);
   claw_out();
-  wait(0.2, seconds);
+  wait(0.4, seconds);
+  claw_arm_stop();
+  chassis.drive_distance(4.5); //move back a bit after scoring
+  set_robot_dist_pos(75,2,2);
+  wait(0.2,sec);
 }
 
 void go_to_goal(Point goal, float height){
@@ -1353,7 +1363,10 @@ void go_to_goal(Point goal, float height){
   float distance_to_goal = hypot(dx, dy);
 
   chassis.turn_to_angle(angle_to_goal + 180); //claw is on the back, so point the back at the goal
-  chassis.drive_distance(-(distance_to_goal - 4)); //stop 4 in short, at the goal's radius
+ //put in height detection here
+
+  //Distance from the robot's center to the goal's center when it stops.
+  chassis.drive_distance(-(distance_to_goal - 7.9));
   wait(0.2, seconds);
 }
 
