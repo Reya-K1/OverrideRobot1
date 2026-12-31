@@ -27,22 +27,22 @@ void skills_robot1() {
     //action: spin toggle
     chassis.set_coordinates(-60.5,0,270);
     spin_toggle_until_color(left_toggle_point,OverrideColor::Red);
-
-    chassis.set_coordinates(-61, 0, 260);
+    chassis.set_coordinates(-60, 0, 260);
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_90_task); //arm while moving
+    go_to_pos_backwards(-51, -17, 331);    
 
     //score preload + set up for next pickup
-    go_to_goal(red_goal_point,0);
+    claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
 
     print_robot_pos();
     wait(5,seconds);
 
-    chassis.set_coordinates(-52,-17,chassis.get_absolute_heading()); //chang ehere
-    //set_robot_dist_pos(53,4,4);
+    chassis.set_coordinates(-51,-14,331); //chang ehere
+    set_robot_dist_pos(53,4,4);
     chassis.drive_distance(4); //back away from goal
 
     //pick up yellow pin on the field
