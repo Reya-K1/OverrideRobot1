@@ -1341,6 +1341,23 @@ void score_on_goal(Point goal, float height){
   wait(0.2, seconds);
 }
 
+void go_to_goal(Point goal, float height){
+  float x = goal.x;
+  float y = goal.y;
+  claw_in();
+  cascade_to_height(height);
+
+  float dx = x - chassis.get_X_position();
+  float dy = y - chassis.get_Y_position();
+  float angle_to_goal = atan2(dx, dy) * 180.0 / M_PI; //0 = +y, clockwise
+  float distance_to_goal = hypot(dx, dy);
+
+  chassis.turn_to_angle(angle_to_goal + 180); //claw is on the back, so point the back at the goal
+  chassis.drive_distance(-(distance_to_goal - 4)); //stop 4 in short, at the goal's radius
+  wait(0.2, seconds);
+}
+
+
 void go_to_pos_backwards(float x, float y, float heading){
   go_to_pos_backwards(x, y);
   chassis.turn_to_angle(heading);

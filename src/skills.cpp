@@ -11,62 +11,57 @@ int cascade_up_task(){
   return 0;
 }
 
+int claw_arm_task(){
+  arm_to_angle(74,70);
+  return 0;
+}
+
+int claw_90_task(){
+  arm_to_angle(95,70);
+  return 0;
+}
+
 void skills_robot1() {
     // Start at (61, 0), zipties touching wall, claw with preload, facing 270
     
     //action: spin toggle
-    chassis.set_coordinates(-61, 0, 270);
-    //spins toggle to red
-    chassis.drive_distance(-2);
-    chassis.drive_with_voltage(0, 12);
-    wait(0.2, seconds);
-    chassis.drive_distance(-2,270);
-    wait(0.2, seconds);
-    //spins to blue
-    chassis.drive_with_voltage(0, 12);
-    wait(0.2, seconds);
-    chassis.drive_distance(-2);
+    chassis.set_coordinates(-60.5,0,270);
+    spin_toggle_until_color(left_toggle_point,OverrideColor::Red);
 
-    chassis.set_coordinates(-60, 0, 270);
-    set_robot_dist_pos(72, 6, 6);
+    chassis.set_coordinates(-61, 0, 260);
+    set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
+    vex::task claw_task(claw_90_task); //arm while moving
 
-    go_to_pos_iso(-57, -11, 333); //go to red goal (originally (-54, -10, 340))
-    //go_to_pos_iso(-52, -9, 348); //go to red goal
-
-
-     //score preload + set up for next pickup
-    arm_to_angle(90); //originally 90
-    wait(0.5, seconds);
-    chassis.drive_distance(-6.8); //drive into goal (originally -6)
-    //cascade_to_height(1);
-    arm_to_angle(80); //places pin (orginally 70/80)
+    //score preload + set up for next pickup
+    go_to_goal(neutral_red_goal_point,0);
+    arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    
-    chassis.set_coordinates(-55,-13,chassis.get_absolute_heading());
-    set_robot_dist_pos(53,4,4);
-    chassis.drive_distance(4);
+
+    print_robot_pos();
+    wait(5,seconds);
+
+    chassis.set_coordinates(-52,-17,chassis.get_absolute_heading()); //chang ehere
+    //set_robot_dist_pos(53,4,4);
+    chassis.drive_distance(4); //back away from goal
 
     //pick up yellow pin on the field
-    vex::task claw_task(claw_arm_90); //moves claw arm up while driving
-    wait(1, seconds);
-    go_to_pos_backwards(-45, 15); //go to yellow pin with claw facing (location: (-48,24))
-    wait(2, seconds);
     claw_arm_to_ground_pickup();
-    wait(1, seconds);
-    chassis.drive_distance(-3); //drive into goal - originally (-3, 8 ,8)
+    go_to_pos_backwards(-45, 15); //go to yellow pin with claw facing (location: (-48,24))
+    wait(0.1, seconds);
+    chassis.drive_distance(-3); //drive into pin - originally (-3, 8 ,8)
     claw_in(); //pin gets picked
-    wait(1, seconds);
     chassis.set_coordinates(-48,18,0);
     set_robot_dist_pos(60,6,6);
+
     print_robot_pos();
     wait(5, seconds);
+    
     vex::task cascade_task(cascade_up_task); //moves cascade up while driving to the short black goal
 
     //score on short black goal (coordinates of goal: (-24,48))
     go_to_pos_iso(-32,40,45); //alternative function: score_on_goal() (cascade height: 2)
     cascade_task.stop();
-    claw_task.stop();
     chassis.drive_distance(2);
     claw_out(); //scored
     // don't include: chassis.set_coordinates(-24,48,45) <- should it not be set to the exact coordinates of the goal?
