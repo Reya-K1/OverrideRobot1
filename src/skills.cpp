@@ -31,21 +31,24 @@ void skills_robot1() {
     set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_90_task); //arm while moving
-    go_to_pos_backwards(-51, -15, 332);    
+    go_to_pos_backwards(-51.5, -15, 332);    
 
     //score preload
     claw_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    chassis.set_coordinates(-51,-15,332);
+    chassis.set_coordinates(-51.5,-15,332);
+    chassis.drive_distance(-1);
     chassis.drive_distance(4); //back away from goal
 
     //set pos safely
     claw_arm_to_ground_pickup();
-    go_to_pos_backwards(-50,14,180); //in front of pin
+    go_to_pos_backwards(-52,14,180); //in front of pin
     chassis.set_coordinates(-50,14,180);
     set_robot_dist_pos(50,4,4);
     wait(0.1,seconds);
+    print_robot_pos();
+    wait(5,seconds);
 
     //pick up pin on field
     chassis.drive_distance(-4); //drive into pin
