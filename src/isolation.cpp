@@ -61,31 +61,30 @@ void blue_goal_iso(){
 
 
 void safe_blue_goal_iso(){
-    // Start at (60.5, 0), zipties touching wall, claw with preload, facing 90
-    chassis.set_coordinates(60.5, 0, 90);
-    vex::task claw_task2(claw_arm_90); //moves claw arm up while driving
-    go_to_pos_backwards(55, 14, 145); //go to blue goal with claw facing
-    chassis.drive_distance(-4.5);
+    //does not spin toggle, scores 2 pins and goes to midfield
 
-    //score preload + set up for next pickup
-    claw_task2.stop();
+    chassis.set_coordinates(60.5, 0, 90); //starting pos
+    vex::task claw_90_task(claw_arm_90); //moves claw arm up while driving
+    go_to_pos_backwards(52, 18, 151); //go to blue goal with claw facing
+
+  //score preload + set up for next pickup
+    claw_90_task.stop();
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
-    
-    chassis.set_coordinates(53, 15, 145); //val diff from actual
+    chassis.set_coordinates(52, 17, 151); //val diff from actual
     wait(0.1, seconds);
-    chassis.drive_distance(4,145,12,12); //to keep pin scored
+    chassis.drive_distance(5,151,12,12); //to keep pin scored
 
-    //pick up pin near midfield
-    arm_to_angle(76,70); //pick up angle
-    go_to_pos_backwards(35,-2,90);
-    chassis.drive_distance(-4);
+  //pick up pin near midfield
+    arm_to_angle(74,70); //pick up angle
+    go_to_pos_backwards(37,0,90);
+    chassis.drive_distance(-5,90,8,8);
     claw_in(); //pin picked
-    vex::task cascade_task2(cascade_up_6); //moves cascade up while driving
-    //score
-    go_to_pos_backwards(44, 14, 208); //go to blue goal
-    cascade_task2.stop();
-    //chassis.drive_distance(-1.5);
+    cascade_to_height(2); //get pin off field so its straight
+    vex::task casc_task(cascade_up_6); //moves cascade up while driving
+  //score
+    go_to_pos_backwards(46, 20, 215); //go to blue goal
+    casc_task.stop();
     claw_out(); //scored
 
     //go midfield
