@@ -34,7 +34,7 @@ void skills_robot1() {
     vex::task claw_task(claw_90_task); //arm while moving
 
     //score preload + set up for next pickup
-    go_to_goal(neutral_red_goal_point,0);
+    go_to_goal(red_goal_point,0);
     arm_to_angle(70,70); //places pin
     claw_out(); //scored
 
