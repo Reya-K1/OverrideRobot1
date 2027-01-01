@@ -1370,6 +1370,93 @@ void go_to_goal(Point goal, float height){
   wait(0.2, seconds);
 }
 
+void match_load_loop(Point goal, Point loader, float height, float time){
+  while(time > 0) {
+    get_from_loader(loader);
+    wait(0.1,sec);
+    score_on_goal(goal, height);
+    time -= 10;
+    height += 7;
+    wait(0.1,sec);
+  }
+}
+
+void get_from_loader(Point loader){
+  float x = loader.x;
+  float y = loader.y;
+  Controller.rumble(".");
+  if(x>0){
+    vex::task cascade_task(cascade_to_ground_pickup);
+    claw_arm_to_ground_pickup();
+    claw_rightside_up();
+    claw_out();
+    go_to_pos_backwards(x-10.5, y, 270);
+    chassis.drive_distance(-5);
+    cascade_task.stop();
+  }
+  else{
+    vex::task cascade_task(cascade_to_ground_pickup);
+    claw_arm_to_ground_pickup();
+    claw_rightside_up();
+    claw_out();
+    go_to_pos_backwards(x+10.5, y, 90);
+    chassis.drive_distance(-5);
+    cascade_task.stop();
+  }
+  wait(0.2, seconds);
+  claw_in();
+  wait(0.2, seconds);
+  cascade_to_height(0.5);
+  wait(0.1, seconds);
+  chassis.drive_distance(6);
+  cascade_to_height(3); 
+  if(x>0){
+  chassis.set_coordinates(x-13.5,y,chassis.get_absolute_heading());
+  }
+  else{
+    chassis.set_coordinates(x+13.5,y,chassis.get_absolute_heading());
+  }
+  wait(0.1, seconds);
+  set_robot_dist_pos(20,5,3);
+  wait(0.1, seconds);
+}
+
+void score_on_goal(Point goal, float height){
+  claw_in();
+  cascade_to_height(height);
+
+  float dx = goal.x - chassis.get_X_position();
+  float dy = goal.y - chassis.get_Y_position();
+  float dist = hypot(dx, dy);
+  float angle_to_goal = atan2(dx, dy) * 180.0 / M_PI; 
+
+  // angle adjustment for the claw offset
+  float offset_angle = atan2(2, dist) * 180.0 / M_PI;
+
+  chassis.turn_to_angle(angle_to_goal + 180.0 - offset_angle);
+  // put in height detection here
+
+  // Drive back so the claw (8.5" behind center) lands on the goal
+  float drive_dist = dist - 10;
+  chassis.drive_distance(-drive_dist);
+
+  claw_arm_to_score();
+  ClawArm.stop(hold);
+  claw_arm_up();
+  wait(0.3, seconds);
+  claw_out();
+  wait(0.4, seconds);
+  claw_arm_stop();
+  chassis.drive_distance(4.5); // move back a bit after scoring
+  set_robot_dist_pos(75, 2, 2);
+  wait(0.2, sec);
+}
+
+void go_to_pos_backwards(float x, float y, float heading){
+  go_to_pos_backwards(x, y);
+  chassis.turn_to_angle(heading);
+}
+
 
 void go_to_pos_backwards(float x, float y, float heading){
   go_to_pos_backwards(x, y);
