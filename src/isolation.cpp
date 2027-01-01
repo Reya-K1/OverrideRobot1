@@ -13,7 +13,7 @@ int cascade_up_6(){
 }
 
 int claw_arm_90(){
-  arm_to_angle(95,70);
+  arm_to_angle(100,70);
   return 0;
 }
 
@@ -31,11 +31,11 @@ void blue_goal_iso(){
     chassis.drive_with_voltage(0, 12);
     wait(0.2, seconds);
     chassis.drive_distance(-2);
-    chassis.set_coordinates(61, 0, 81); //checked
+    chassis.set_coordinates(60.5, 0, 81); //checked
     //set_robot_dist_pos(75, 6, 6);
     wait(0.1, seconds);
     vex::task claw_task(claw_arm_90); //moves claw arm up while driving
-    go_to_pos_backwards(51, 18, 151); //go to blue goal with claw facing
+    go_to_pos_backwards(51, 18, 152); //go to blue goal with claw facing
 
   //score preload + set up for next pickup
     claw_task.stop();
@@ -43,13 +43,13 @@ void blue_goal_iso(){
     claw_out(); //scored
     print_robot_pos();
     wait(5,seconds);
-    chassis.set_coordinates(51, 16.5, 151); //val diff from actual
+    chassis.set_coordinates(51, 18, 152); //val diff from actual
     wait(0.1, seconds);
     chassis.drive_distance(4,151,12,12); //to keep pin scored
 
   //pick up pin near midfield
     arm_to_angle(80,70); //pick up angle
-    go_to_pos_backwards(37,-1,90);
+    go_to_pos_backwards(36,-1,90);
     chassis.drive_distance(-5);
     claw_in(); //pin picked
     set_robot_dist_pos(75,4,4);
@@ -57,11 +57,10 @@ void blue_goal_iso(){
     cascade_to_height(2); //get pin off field so its straight
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score
-    go_to_pos_backwards(46, 20, 215); //go to blue goal
+    go_to_pos_backwards(46, 20, 215); //go to blue goal fix this after pin pick consistent around 7-8 in away from goal
     cascade_task.stop();
     claw_out(); //scored
 }
-
 
 void safe_blue_goal_iso(){
     //does not spin toggle, scores 2 pins and goes to midfield
