@@ -1277,80 +1277,6 @@ void print_robot_pos() {
   wait(0.1,sec);
 }
 
-void match_load_loop(Point goal, Point loader, float height, float time){
-  while(time > 0) {
-    get_from_loader(loader);
-    score_on_goal(goal, height);
-    time -= 10;
-    height += 6.75;
-  }
-}
-
-void get_from_loader(Point loader){
-  float x = loader.x;
-  float y = loader.y;
-  Controller.rumble(".");
-  if(x>0){
-    vex::task cascade_task(cascade_to_ground_pickup);
-    claw_arm_to_ground_pickup();
-    claw_rightside_up();
-    claw_out();
-    go_to_pos_iso(x-11.5, y, 270);
-    chassis.drive_distance(-4);
-    cascade_task.stop();
-    wait(0.2, seconds);
-    claw_in();
-    wait(0.2, seconds);
-    chassis.drive_distance(6);
-  }
-  else{
-    vex::task cascade_task(cascade_to_ground_pickup);
-    claw_arm_to_ground_pickup();
-    claw_rightside_up();
-    claw_out();
-    go_to_pos_iso(x+11.5, y, 90);
-    chassis.drive_distance(-4);
-    cascade_task.stop();
-    wait(0.2, seconds);
-    claw_in();
-    wait(0.2, seconds);
-    chassis.drive_distance(6);
-    vex::task cascade_up(cascade_to_intake_pickup);
-    wait(0.5, seconds);
-    set_robot_dist_pos(150,5,3);
-    wait(0.5, seconds);
-    cascade_up.stop();
-  }
-}
-
-void score_on_goal(Point goal, float height){
-  float x = goal.x;
-  float y = goal.y;
-  claw_in();
-  cascade_to_height(height);
-
-  float dx = x - chassis.get_X_position();
-  float dy = y - chassis.get_Y_position();
-  float angle_to_goal = atan2(dx, dy) * 180.0 / M_PI; //0 = +y, clockwise
-  float distance_to_goal = hypot(dx, dy);
-
-  chassis.turn_to_angle(angle_to_goal + 180); //claw is on the back, so point the back at the goal
- //put in height detection here
-
-  //Distance from the robot's center to the goal's center when it stops.
-  chassis.drive_distance(-(distance_to_goal - 7.9), angle_to_goal+180);
-  claw_arm_to_score();
-  ClawArm.stop(hold);
-  claw_arm_up();
-  wait(0.3, seconds);
-  claw_out();
-  wait(0.4, seconds);
-  claw_arm_stop();
-  chassis.drive_distance(4.5); //move back a bit after scoring
-  set_robot_dist_pos(75,2,2);
-  wait(0.2,sec);
-}
-
 void go_to_goal(Point goal, float height){
   float x = goal.x;
   float y = goal.y;
@@ -1457,11 +1383,6 @@ void go_to_pos_backwards(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
-
-void go_to_pos_backwards(float x, float y, float heading){
-  go_to_pos_backwards(x, y);
-  chassis.turn_to_angle(heading);
-}
 
 void go_to_pos_backwards(float x, float y){
   float dx = x - chassis.get_X_position();

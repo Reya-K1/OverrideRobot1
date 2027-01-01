@@ -50,7 +50,8 @@ PORT3,     -PORT4,
 int firstAutoFlag = 0;
 
 void auto_Isolation(void) {
-  skills_robot1();
+  chassis.set_coordinates(24, 24, 0);
+  match_load_loop(neutral_red_goal_point, top_left_loader_point, 8, 30);
 }
 
 void auto_Interaction(void) {
