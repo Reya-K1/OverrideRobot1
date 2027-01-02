@@ -1316,8 +1316,10 @@ void get_from_loader(Point loader){
     claw_arm_to_ground_pickup();
     claw_rightside_up();
     claw_out();
-    go_to_pos_backwards(x-10.5, y, 270);
-    chassis.drive_distance(-4.8);
+    go_to_pos_backwards(x-13.5, y, 270);
+    set_robot_dist_pos(30, 1, 1); //right before picking up, set pos to do a final correction if needed
+    wait(10,sec);
+    go_to_pos_backwards(x-5.7, y, 270);
     cascade_task.stop();
   }
   else{
@@ -1325,16 +1327,18 @@ void get_from_loader(Point loader){
     claw_arm_to_ground_pickup();
     claw_rightside_up();
     claw_out();
-    go_to_pos_backwards(x+10.5, y, 90);
-    chassis.drive_distance(-4.8);
+    go_to_pos_backwards(x+13.5, y, 90);
+    set_robot_dist_pos(30, 1, 1); //right before picking up, set pos to do a final correction if needed
+    wait(10,sec);
+    go_to_pos_backwards(x+5.7, y, 90);
     cascade_task.stop();
   }
   wait(0.2, seconds);
   claw_in();
   wait(0.2, seconds);
-  cascade_to_height(0.5);
-  wait(0.1, seconds);
-  chassis.drive_distance(5.8);
+  //cascade_to_height(0.5);
+  //wait(0.1, seconds);
+  chassis.drive_distance(7.8);
   cascade_to_height(3); 
   if(x>0){
   chassis.set_coordinates(x-13.5,y,chassis.get_absolute_heading());
@@ -1344,7 +1348,7 @@ void get_from_loader(Point loader){
   }
   wait(0.1, seconds);
   set_robot_dist_pos(20,5,3);
-  wait(0.1, seconds);
+  wait(10, seconds);
 }
 
 void score_on_goal(Point goal, float height){
@@ -1363,16 +1367,16 @@ void score_on_goal(Point goal, float height){
   // put in height detection here
 
   // Drive back so the claw (8.5" behind center) lands on the goal
-  float drive_dist = dist - 8;
+  float drive_dist = dist - 7.5;
   chassis.drive_distance(-drive_dist);
 
-  arm_to_angle(100);
+  arm_to_angle(110);
   ClawArm.stop(hold);
   wait(0.3, seconds);
   claw_out();
   wait(0.4, seconds);
   claw_arm_stop();
-  chassis.drive_distance(4.5); // move back a bit after scoring
+  chassis.drive_distance(6); // move back a bit after scoring
   set_robot_dist_pos(75, 2, 2);
   wait(0.2, sec);
 }

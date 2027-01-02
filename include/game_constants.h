@@ -20,10 +20,10 @@ inline const GameObjectZone blue_goal_zone(blue_goal_point, 8, 8);
 inline const Point red_goal_point(-48, -24);
 inline const GameObjectZone red_goal_zone(red_goal_point, 8, 8);
 
-inline const Point neutral_blue_goal_point(-24, 48);
+inline const Point neutral_blue_goal_point(24, -48);
 inline const GameObjectZone neutral_blue_goal_zone(neutral_blue_goal_point, 8, 8);
 
-inline const Point neutral_red_goal_point(24, -48);
+inline const Point neutral_red_goal_point(-24, 48);
 inline const GameObjectZone neutral_red_goal_zone(neutral_red_goal_point, 8, 8);
 
 inline const Point goal_points[] = {
@@ -57,16 +57,16 @@ inline const GameObjectZone toggle_zones[] = {
 
 // -------------------------------------------------------------- Loaders
 // TODO: bottom/left loaders are mirrored from the top-right loader.
-inline const Point top_right_loader_point(69, 57.3);
+inline const Point top_right_loader_point(69, 58.7);
 inline const GameObjectZone top_right_loader_zone(top_right_loader_point, 6, 6);
 
-inline const Point bottom_right_loader_point(69, -57.3);
+inline const Point bottom_right_loader_point(69, -59.7);
 inline const GameObjectZone bottom_right_loader_zone(bottom_right_loader_point, 6, 6);
 
-inline const Point top_left_loader_point(-69, 57.3);
+inline const Point top_left_loader_point(-69, 59.7);
 inline const GameObjectZone top_left_loader_zone(top_left_loader_point, 6, 6);
 
-inline const Point bottom_left_loader_point(-69, -57.3);
+inline const Point bottom_left_loader_point(-69, -58.7);
 inline const GameObjectZone bottom_left_loader_zone(bottom_left_loader_point, 6, 6);
 
 inline const Point loader_points[] = {
