@@ -39,20 +39,21 @@ void blue_goal_iso(){
 
   //score preload + set up for next pickup
     claw_task.stop();
-    arm_to_angle(70,70); //places pin
+    arm_to_angle(75,70); //places pin
+    wait(0.1,seconds);
     claw_out(); //scored
-    chassis.set_coordinates(52, 17, 152); //val diff from actual
+    chassis.set_coordinates(52, 17, 152);
     wait(0.1, seconds);
     chassis.drive_distance(4,151,12,12); //to keep pin scored
 
   //pick up pin near midfield
     arm_to_angle(80,70); //pick up angle
-    go_to_pos_backwards(36,0,90);
-    chassis.drive_distance(-7);
+    go_to_pos_backwards(36,-1,90); //offset
+    chassis.drive_distance(-6);
     claw_in(); //pin picked
-    chassis.set_coordinates(29,0,90);
-    set_robot_dist_pos(75,4,4);
-    wait(0.1,seconds);
+    print_robot_pos();
+    wait(5,seconds);
+    chassis.set_coordinates(30, 0, 90);
     cascade_to_height(2); //get pin off field so its straight
     vex::task cascade_task(cascade_up_6); //moves cascade up while driving
   //score

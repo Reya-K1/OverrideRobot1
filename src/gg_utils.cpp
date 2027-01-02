@@ -478,8 +478,8 @@ void arm_to_angle(float target_angle, float percent_velocity) {
   float current_pos = ArmRotation.position(rotationUnits::deg);
   int i = 0;
   
-  // Loop until the arm is within 4 degrees of the target (with a 500-iteration timeout safety)
-  while (std::abs(current_pos - target_angle) > 4.0 && i < 500) {
+  // Loop until the arm is within 6 degrees of the target (with a 500-iteration timeout safety)
+  while (std::abs(current_pos - target_angle) > 6.0 && i < 500) {
     current_pos = ArmRotation.position(rotationUnits::deg);
     if (current_pos < target_angle) {
       ClawArm.spin(forward,percent_velocity,percent);  
